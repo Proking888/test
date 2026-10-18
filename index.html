@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>政治冲刺保60分 - 黄金100题</title>
+    <style>
+        :root {
+            --primary: #e53935;
+            --bg: #f5f7fa;
+            --correct: #4caf50;
+            --wrong: #f44336;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 1.5em;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            background: #fff;
+            padding: 15px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            gap: 10px;
+        }
+
+        .nav button {
+            background: none;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            transition: 0.3s;
+        }
+
+        .nav button.active,
+        .nav button:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 20px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            box-sizing: border-box;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            color: #888;
+            font-size: 1em;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .question {
+            font-size: 1.3em;
+            font-weight: bold;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #222;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #fafafa;
+            font-size: 1.1em;
+        }
+
+        .option:hover {
+            background: #f0f0f0;
+            border-color: #ccc;
+        }
+
+        .option.correct {
+            background: var(--correct);
+            color: white;
+            border-color: var(--correct);
+        }
+
+        .option.wrong {
+            background: var(--wrong);
+            color: white;
+            border-color: var(--wrong);
+        }
+
+        .explanation {
+            margin-top: 25px;
+            padding: 20px;
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            border-radius: 8px;
+            display: none;
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+
+        .explanation strong {
+            color: #d32f2f;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .controls button {
+            background: #444;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: 0.2s;
+        }
+
+        .controls button:hover {
+            background: #222;
+        }
+
+        .controls button:disabled {
+            background: #d5d5d5;
+            cursor: not-allowed;
+            color: #888;
+        }
+
+        #btn-submit {
+            background: var(--primary);
+        }
+
+        #btn-submit:hover {
+            background: #c62828;
+        }
+
+        #result-screen {
+            text-align: center;
+            display: none;
+        }
+
+        #result-screen h1 {
+            color: var(--primary);
+            font-size: 4em;
+            margin: 15px 0;
+        }
+
+        #result-screen button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2em;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 10px;
+                padding: 20px;
+            }
+
+            .nav button {
+                padding: 8px 15px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h2>🎯 成考政治冲刺：保60分必刷100题</h2>
+    </div>
+
+    <div class="nav">
+        <button id="btn-seq" class="active" onclick="switchMode('seq')">顺序刷题(全100题)</button>
+        <button id="btn-mock" onclick="switchMode('mock')">随机模考(抽40题)</button>
+        <button id="btn-mistakes" onclick="switchMode('mistakes')">错题本(<span id="mistake-count">0</span>)</button>
+    </div>
+
+    <div class="container" id="quiz-container">
+        <div class="status-bar">
+            <span id="progress">进度: 1/100</span>
+            <span id="score-display">模式: 顺序练习</span>
+        </div>
+
+        <div class="question" id="question-text">题目加载中...</div>
+
+        <div class="options" id="options-container">
+            <!-- 选项动态生成 -->
+        </div>
+
+        <div class="explanation" id="explanation">
+            <strong>【考点解析】</strong> <span id="exp-text"></span>
+        </div>
+
+        <div class="controls">
+            <button id="btn-prev" onclick="prevQuestion()">上一题</button>
+            <button id="btn-next" onclick="nextQuestion()">下一题</button>
+            <button id="btn-submit" onclick="submitMock()" style="display:none;">交卷打分</button>
+        </div>
+    </div>
+
+    <div class="container" id="result-screen">
+        <h2>🎉 模考结束！您的得分 (满分80分)</h2>
+        <h1 id="final-score">0</h1>
+        <p style="font-size:1.1em; color:#555; line-height:1.6;">
+            💡 注：成考单选题共40题，每题2分。只要选择题拿到 <strong>50分以上</strong>，大题认真写满，总分就能稳超及格线！
+        </p>
+        <button onclick="switchMode('mistakes')" style="margin-right: 10px;">巩固错题</button>
+        <button onclick="switchMode('mock')" style="background:#444;">再考一次</button>
+    </div>
+
+    <script>
+        // 黄金100题库：完全基于《2026年成考专升本政治黄金考点汇编》严谨提取
+        const database = [
+            // --- 第一部分：马哲原理 (1-30) ---
+            { q: "全部哲学，特别是近代哲学的重大的基本问题是？", o: ["物质和意识的关系问题", "人与自然的关系问题", "主观与客观的关系问题", "思维与存在的关系问题"], a: 3, e: "恩格斯明确指出：全部哲学，特别是近代哲学的重大的基本问题，是思维和存在的关系问题。" },
+            { q: "划分唯物主义和唯心主义的唯一标准是？", o: ["是否承认世界的可知性", "对思维和存在何者为第一性问题的不同回答", "是否承认世界的运动", "是否承认物质的统一性"], a: 1, e: "思维和存在谁是第一性（即谁决定谁），是划分唯物主义和唯心主义的根本/唯一标准。" },
+            { q: "马克思主义哲学最显著的特征是？", o: ["科学性", "革命性", "实践性", "阶级性"], a: 2, e: "马哲有四个特征，其中实践性是首要的、最基本的、最显著的特征。" },
+            { q: "物质的唯一特性是？", o: ["运动性", "客观实在性", "可知性", "时空广延性"], a: 1, e: "列宁的物质定义指出，物质是不依赖于意识又能为意识所反映的客观实在。其唯一特性就是客观实在性。" },
+            { q: "物质的根本属性是？", o: ["静止", "客观实在性", "运动", "发展"], a: 2, e: "客观实在性是唯一特性，而运动是物质的根本属性和基本存在形式。" },
+            { q: "唯物辩证法的实质和核心是？", o: ["质量互变规律", "否定之否定规律", "对立统一规律", "联系和发展规律"], a: 2, e: "对立统一规律（即矛盾规律）是唯物辩证法的实质和核心，它揭示了事物发展的内在动力。" },
+            { q: "事物发展的动力和源泉是？", o: ["矛盾", "运动", "联系", "实践"], a: 0, e: "辩证法认为，矛盾是普遍存在的，矛盾（即对立统一）是推动事物发展的动力和源泉。" },
+            { q: "区分量变和质变的根本标志是？", o: ["事物变化是否迅速", "事物变化是否显著", "事物的变化是否超出度的范围", "事物变化是否有新事物产生"], a: 2, e: "量变和质变的界限在于“度”。超出度的范围就是质变，在度的范围内就是量变。" },
+            { q: "“前途是光明的，道路是曲折的”体现了哪个哲学规律？", o: ["质量互变规律", "否定之否定规律", "对立统一规律", "必然与偶然规律"], a: 1, e: "否定之否定规律揭示了事物发展的趋势和道路是前进性与曲折性的统一。" },
+            { q: "检验真理的唯一标准是？", o: ["马列主义", "大多数人的意见", "客观事物", "实践"], a: 3, e: "马克思主义强调，实践是检验真理的唯一标准。主观和客观不能自己检验自己，只能靠实践这根桥梁。" },
+            { q: "认识的本质是？", o: ["大脑对客观世界的被动接受", "主体在实践基础上对客体的能动反映", "人对先天知识的回忆", "客观精神在人脑中的显现"], a: 1, e: "辩证唯物主义认识论认为，认识是主体在实践基础上对客体的能动反映。" },
+            { q: "社会历史观的基本问题是？", o: ["生产力和生产关系的关系问题", "社会存在与社会意识的关系问题", "经济基础和上层建筑的关系问题", "人与自然的关系问题"], a: 1, e: "社会历史观的基本问题是社会存在与社会意识的关系问题。这也是划分唯物史观和唯心史观的标准。" },
+            { q: "社会发展的根本动力是？", o: ["阶级斗争", "科学技术", "社会基本矛盾", "人民群众"], a: 2, e: "社会基本矛盾（生产力与生产关系、经济基础与上层建筑的矛盾）是社会发展的根本动力。" },
+            { q: "在生产方式中，起决定作用的是？", o: ["生产关系", "劳动者", "生产力", "劳动资料"], a: 2, e: "考纲指出，生产方式是生产力和生产关系的统一。在生产方式的矛盾统一体中，生产力决定着生产关系。" },
+            { q: "阶级社会发展的直接动力是？", o: ["社会基本矛盾", "阶级斗争", "科学技术", "社会改革"], a: 1, e: "在阶级社会中，阶级斗争是社会发展的直接动力。" },
+            { q: "历史的真正创造者是？", o: ["杰出人物", "英雄豪杰", "统治阶级", "人民群众"], a: 3, e: "历史唯物主义认为，人民群众是历史的创造者，是物质财富、精神财富的创造者和社会变革的决定力量。" },
+            { q: "时间和空间是物质运动的？", o: ["根本属性", "存在形式", "唯一特性", "内在本质"], a: 1, e: "时间和空间是物质运动的存在形式。时间具有一维性，空间具有三维性。" },
+            { q: "意识的能动作用最突出的表现在它可以？", o: ["创造客观物质", "改变客观规律", "指导实践改造客观世界", "不受客观条件制约"], a: 2, e: "意识的能动作用表现在目的性、创造性、调控性，最突出的表现是指导实践改造客观世界。" },
+            { q: "上层建筑的核心是？", o: ["政治法律思想", "道德和宗教", "国家政权", "哲学"], a: 2, e: "上层建筑包括思想上层建筑和政治上层建筑。在国家、政党、法律等中，国家政权是核心。" },
+            { q: "真理的绝对性和相对性是？", o: ["两个不同的真理", "同一个真理的两种属性", "真理与谬误的界限", "唯心主义的观点"], a: 1, e: "任何真理都既是绝对的，又是相对的，是绝对性与相对性的统一（同一个真理的两重属性）。" },
+            { q: "对立统一规律提供的人们认识和改造世界的根本方法是？", o: ["阶级分析方法", "矛盾分析方法", "历史分析方法", "系统分析方法"], a: 1, e: "对立统一规律揭示了事物联系的根本内容和动力，提供了根本方法——矛盾分析方法。" },
+            { q: "事物的性质主要由什么决定？", o: ["主要矛盾", "次要矛盾", "矛盾的主要方面", "矛盾的次要方面"], a: 2, e: "事物的性质是由主要矛盾的主要方面所规定的。" },
+            { q: "认识过程的两次飞跃是？", o: ["从感性到理性，从理性到实践", "从实践到认识，从认识到理论", "从物质到精神，从精神到物质", "从具体到抽象，从抽象到具体"], a: 0, e: "认识过程的两次飞跃：第一次是从感性认识到理性认识，第二次是从理性认识到实践。" },
+            { q: "在人类社会发展中起决定作用的因素是？", o: ["地理环境", "人口因素", "生产方式", "阶级斗争"], a: 2, e: "自然环境和人口是必要条件，但物质资料的生产方式才是人类社会存在和发展的基础，起决定作用。" },
+            { q: "整个社会意识的核心是？", o: ["艺术与道德", "宗教与哲学", "自然科学与逻辑学", "社会意识形态（即思想上层建筑）"], a: 3, e: "根据考纲，进入上层建筑并反映经济基础的社会意识形态（也称思想上层建筑），是整个社会意识的核心。" },
+            { q: "正确发挥主观能动性的前提是？", o: ["掌握科学理论", "从一切实际出发，尊重客观规律", "具有坚强的意志", "有丰富的经验"], a: 1, e: "主观能动性的发挥必须建立在尊重客观规律的基础上，前提是从一切实际出发。" },
+            { q: "唯心史观的根本缺陷是？", o: ["承认阶级斗争", "否认社会意识的反作用", "否认人民群众创造历史的决定作用", "否认英雄人物的作用"], a: 2, e: "唯心史观只看精神动因，把历史看成是少数杰出人物创造的，根本缺陷之一就是否认广大人民群众创造历史的决定作用。" },
+            { q: "任何科学真理都不能穷尽对事物的认识，这说明真理具有？", o: ["绝对性", "客观性", "相对性", "全面性"], a: 2, e: "真理的相对性是指人的认识在广度和深度上都是有限度的，是近似性的。" },
+            { q: "“透过现象看本质”说明？", o: ["现象是假象", "现象与本质是对立统一的", "现象不需要研究", "本质是无法认识的"], a: 1, e: "现象是入门的向导，把现象和本质区分并联系起来，体现了对立统一，需要透过现象去认识本质。" },
+            { q: "改革在社会发展中的作用是？", o: ["改变社会根本制度", "解决社会基本矛盾，推动社会进步", "阶级社会发展的直接动力", "取代社会革命"], a: 1, e: "改革可以在一定程度上解决社会基本矛盾，促进生产力发展，推动社会进步。我国的改革是社会主义制度的自我完善。" },
+
+            // --- 第二部分：毛泽东思想与中特理论 (31-50) ---
+            { q: "马克思主义中国化时代化的第一个重大理论成果是？", o: ["邓小平理论", "科学发展观", "毛泽东思想", "新时代中国特色社会主义思想"], a: 2, e: "毛泽东思想是马克思主义中国化时代化的第一个重大理论成果。" },
+            { q: "毛泽东思想活的灵魂不包括？", o: ["实事求是", "群众路线", "独立自主", "武装斗争"], a: 3, e: "毛泽东思想活的灵魂是三个：实事求是、群众路线、独立自主。武装斗争是新民主主义革命的三大法宝之一。" },
+            { q: "毛泽东思想的精髓是？", o: ["实事求是", "群众路线", "独立自主", "武装斗争"], a: 0, e: "实事求是是毛泽东思想的基本点，是精髓，也是中国共产党的思想路线。" },
+            { q: "新民主主义革命的核心问题是？", o: ["农民问题", "武装斗争", "无产阶级的领导权", "统一战线"], a: 2, e: "无产阶级的领导是新民主主义革命区别于旧民主主义革命的根本标志，是核心问题。" },
+            { q: "中国革命的首要对象是？", o: ["封建主义", "帝国主义", "官僚资本主义", "民族资本主义"], a: 1, e: "帝国主义是中国革命的首要对象，是中国人民第一个和最凶恶的敌人。" },
+            { q: "新民主主义革命的最基本动力是？", o: ["无产阶级", "农民阶级", "城市小资产阶级", "民族资产阶级"], a: 0, e: "中国无产阶级是革命的领导阶级，是最进步的阶级，是中国革命最基本的动力。农民是主力军。" },
+            { q: "中国革命的三大法宝是？", o: ["统一战线、武装斗争、党的建设", "实事求是、群众路线、独立自主", "理论联系实际、密切联系群众、批评与自我批评", "工人、农民、小资产阶级"], a: 0, e: "毛泽东总结的新民主主义革命三大法宝：统一战线、武装斗争、党的建设。" },
+            { q: "人民军队建军之本、强军之魂是？", o: ["全心全意为人民服务", "坚持中国共产党对军队的绝对领导", "政治工作", "三大纪律八项注意"], a: 1, e: "坚持党对军队的绝对领导是最根本原则，是建军之本、强军之魂。" },
+            { q: "对资本主义工商业社会主义改造采取的创举性方法是？", o: ["无偿没收", "和平赎买", "强行合营", "统购统销"], a: 1, e: "用和平赎买的方法改造资本主义工商业，是中国共产党的一个伟大创举。" },
+            { q: "党在过渡时期总路线的“主体”是？", o: ["农业的社会主义改造", "手工业的改造", "资本主义工商业的改造", "逐步实现社会主义工业化"], a: 3, e: "党在过渡时期的总路线是“一化三改”，“一化”（社会主义工业化）是主体。" },
+            { q: "邓小平理论首要的基本的理论问题是？", o: ["什么是社会主义，怎样建设社会主义", "建设什么样的党，怎样建设党", "实现什么样的发展，怎样发展", "什么是现代化，怎样实现现代化"], a: 0, e: "邓小平理论的首要基本理论问题是“什么是社会主义，怎样建设社会主义”。" },
+            { q: "社会主义的根本任务是？", o: ["消灭剥削", "实现共同富裕", "发展生产力", "消除两极分化"], a: 2, e: "社会主义的本质是解放和发展生产力...其中发展生产力是社会主义的根本任务。" },
+            { q: "邓小平提出“一国两制”构想，其核心是？", o: ["两制并存", "高度自治", "坚持一个中国", "和平统一"], a: 2, e: "坚持一个中国是“和平统一，一国两制”的核心，是发展两岸关系和实现和平统一的基础。" },
+            { q: "“三个代表”重要思想创造性地回答了？", o: ["什么是社会主义", "怎样建设社会主义", "建设什么样的党、怎样建设党", "实现什么样的发展"], a: 2, e: "“三个代表”创造性地回答了“建设什么样的党、怎样建设党”的重大问题。" },
+            { q: "党执政兴国的第一要务是？", o: ["改革", "发展", "稳定", "创新"], a: 1, e: "“三个代表”重要思想指出，必须把发展作为党执政兴国的第一要务。" },
+            { q: "科学发展观的第一要义是？", o: ["以人为本", "发展", "全面协调可持续", "统筹兼顾"], a: 1, e: "科学发展观：第一要义是发展，核心立场是以人为本，基本要求是全面协调可持续，根本方法是统筹兼顾。" },
+            { q: "科学发展观的核心立场是？", o: ["发展", "以人为本", "统筹兼顾", "绿色环保"], a: 1, e: "以人为本是科学发展观的核心立场，坚持全心全意为人民服务。" },
+            { q: "新民主主义革命的根本目的是？", o: ["推翻三座大山", "建立新中国", "从根本上解放被束缚的生产力", "实现共产主义"], a: 2, e: "直接目标是推翻三座大山，根本目的是改变旧的生产关系和上层建筑，从根本上解放被束缚的生产力。" },
+            { q: "标志着社会主义基本制度在我国初步确立的事件是？", o: ["新中国成立", "土地改革完成", "第一届全国人大召开", "1956年社会主义改造基本完成"], a: 3, e: "1956年社会主义改造基本完成，标志着社会主义基本制度确立，我国进入社会主义初级阶段。" },
+            { q: "决定当代中国命运的关键一招是？", o: ["武装斗争", "改革开放", "科技创新", "社会革命"], a: 1, e: "改革开放是决定当代中国命运的关键一招，也是实现中华民族伟大复兴的关键一招。" },
+
+            // --- 第三部分：习近平新时代思想 (51-100) ---
+            { q: "习近平新时代中国特色社会主义思想创立的时代背景不包括？", o: ["世界百年未有之大变局", "中华民族伟大复兴进入关键时期", "科学社会主义在21世纪的中国焕发新的生机", "和平与发展不再是时代主题"], a: 3, e: "和平与发展仍然是时代主题。大背景主要是百年未有之大变局、民族复兴关键期等。" },
+            { q: "“两个结合”是指把马克思主义基本原理同中国具体实际相结合、同（ ）相结合？", o: ["时代特征", "中华优秀传统文化", "中国历史", "科学社会主义"], a: 1, e: "“两个结合”是马克思主义中国化时代化的最大法宝：同中国具体实际相结合、同中华优秀传统文化相结合。" },
+            { q: "新时代我国社会的主要矛盾是人民日益增长的美好生活需要和（ ）之间的矛盾？", o: ["落后的社会生产", "不平衡不充分的发展", "落后的农业国现实", "社会生产力相对低下"], a: 1, e: "十九大明确指出，新时代社会主要矛盾转化为人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾。" },
+            { q: "中国特色社会主义最本质的特征是？", o: ["人民当家作主", "共同富裕", "中国共产党领导", "全面依法治国"], a: 2, e: "明确中国特色社会主义最本质的特征是中国共产党领导，最大优势也是中国共产党领导。" },
+            { q: "全面深化改革的总目标是完善和发展中国特色社会主义制度，推进（ ）现代化？", o: ["经济体制和政治体制", "国家治理体系和治理能力", "科学技术和国防", "社会治理体系"], a: 1, e: "全面深化改革总目标：完善和发展中国特色社会主义制度、推进国家治理体系和治理能力现代化。" },
+            { q: "引领发展的第一动力是？", o: ["协调", "绿色", "创新", "开放"], a: 2, e: "新发展理念中，创新是引领发展的第一动力。" },
+            { q: "新发展格局是以（ ）为主体、国内国际双循环相互促进？", o: ["国际大循环", "国内大循环", "区域经济", "进出口贸易"], a: 1, e: "构建新发展格局：以国内大循环为主体、国内国际双循环相互促进。" },
+            { q: "中国式现代化的本质要求首要的是？", o: ["实现高质量发展", "坚持中国共产党领导", "丰富人民精神世界", "创造人类文明新形态"], a: 1, e: "本质要求的第一句话就是：坚持中国共产党领导。" },
+            { q: "全面建设社会主义现代化国家的首要任务是？", o: ["高质量发展", "科技自立自强", "共同富裕", "绿色发展"], a: 0, e: "高质量发展是全面建设社会主义现代化国家的首要任务，是执政兴国的第一要务。" },
+            { q: "社会主义民主政治的本质属性是？", o: ["人民当家作主", "全过程人民民主", "民主集中制", "多党合作"], a: 1, e: "全过程人民民主是社会主义民主政治的本质属性，是最广泛、最真实、最管用的民主。" },
+            { q: "跳出历史周期率的“第二个答案”是？", o: ["人民监督", "自我革命", "依法治国", "从严治党"], a: 1, e: "毛泽东给出的第一个答案是让人民监督政府。习近平给出了第二个答案是党的自我革命。" },
+            { q: "全面从严治党，基础在全面，关键在严，要害在（ ）？", o: ["管", "治", "惩", "教"], a: 1, e: "全面从严治党，基础在全面，关键在严，要害在治。" },
+            { q: "新时代党的建设的统领是？", o: ["思想建设", "组织建设", "政治建设", "作风建设"], a: 2, e: "党的政治建设是党的根本性建设，新时代党的建设必须以党的政治建设为统领。" },
+            { q: "我国的根本政治制度是？", o: ["人民民主专政", "人民代表大会制度", "多党合作和政治协商制度", "民族区域自治制度"], a: 1, e: "我国的政体（根本政治制度）是人民代表大会制度。" },
+            { q: "实现中华民族伟大复兴的中国梦，本质是国家富强、民族振兴和（ ）？", o: ["经济腾飞", "世界和平", "人民幸福", "社会稳定"], a: 2, e: "中国梦的本质是国家富强、民族振兴、人民幸福。" },
+            { q: "中国特色社会主义事业总体布局是？", o: ["四个全面", "五位一体", "三步走", "两个一百年"], a: 1, e: "总体布局是“五位一体”（经济、政治、文化、社会、生态），战略布局是“四个全面”。" },
+            { q: "统筹发展和安全，解决动力问题的是发展，解决保障问题的是？", o: ["安全", "法治", "改革", "创新"], a: 0, e: "发展解决动力问题，安全解决保障问题。发展是最大的安全。" },
+            { q: "总体国家安全观的首要任务（根本）是？", o: ["维护经济安全", "维护人民安全", "维护政治安全", "维护国土安全"], a: 2, e: "考纲明确：必须把维护政治安全作为应对各领域安全风险挑战的首要任务。政治安全是国家安全的根本。" },
+            { q: "中国特色大国外交的底色和新时代中国外交的基本原则是坚持走（ ）？", o: ["结盟道路", "霸权道路", "和平发展道路", "单边主义道路"], a: 2, e: "坚持走和平发展道路是新时代中国外交的基本原则。" },
+            { q: "反腐败斗争要一体推进不敢腐、不能腐和（ ）？", o: ["不愿腐", "不想腐", "不敢贪", "不易腐"], a: 1, e: "坚持不敢腐（震慑）、不能腐（制度约束）、不想腐（思想觉悟）一体推进。" },
+            { q: "解决台湾问题、实现祖国完全统一的最佳方式是？", o: ["武力统一", "和平统一、一国两制", "维持现状", "两岸协商"], a: 1, e: "“和平统一、一国两制”是实现两岸统一的最佳方式，但决不承诺放弃使用武力。" },
+            { q: "生态文明建设的核心理念是？", o: ["人定胜天", "先污染后治理", "绿水青山就是金山银山", "无为而治"], a: 2, e: "“绿水青山就是金山银山”是生态文明建设的核心理念。" },
+            { q: "全面依法治国的总抓手是？", o: ["建设中国特色社会主义法治体系", "依宪治国", "严格执法", "全民守法"], a: 0, e: "建设中国特色社会主义法治体系是全面推进依法治国的总抓手。" },
+            { q: "中国共产党的根本政治立场是？", o: ["人民立场", "无产阶级立场", "国家立场", "民族立场"], a: 0, e: "江山就是人民，人民就是江山。人民立场是中国共产党的根本政治立场。" },
+            { q: "最大的民生工程是？", o: ["教育", "住房", "就业", "医疗"], a: 2, e: "就业是最基本的民生，是最大的民生工程、民心工程。" },
+            { q: "共建“一带一路”追求的是发展，崇尚的是（ ）？", o: ["竞争", "主导", "共赢", "垄断"], a: 2, e: "共建“一带一路”追求的是发展，崇尚的是共赢，传递的是希望。" },
+            { q: "全面建设社会主义现代化国家的基础性、战略性支撑是？", o: ["农业、农村、农民", "教育、科技、人才", "改革、发展、稳定", "国防、军队、安全"], a: 1, e: "二十大报告重磅论断：教育、科技、人才是全面建设社会主义现代化国家的基础性、战略性支撑。" },
+            { q: "文化自信是一个国家、一个民族发展中最基本、最深沉、（ ）的力量？", o: ["最广泛", "最持久", "最直接", "最革命"], a: 1, e: "文化自信是更基础、更广泛、更深厚、最持久的力量。" },
+            { q: "中国式现代化的重要特征和中国特色社会主义的本质要求是？", o: ["共同富裕", "高速增长", "科技创新", "社会治理"], a: 0, e: "共同富裕是中国特色社会主义的本质要求，是中国式现代化的重要特征。" },
+            { q: "人类命运共同体理念的核心是建设持久和平、普遍安全、共同繁荣、开放包容和（ ）的世界？", o: ["高速发展", "清洁美丽", "消除贫困", "多元竞争"], a: 1, e: "建设清洁美丽的世界是构建人类命运共同体的五大核心内涵之一。" },
+            { q: "贯彻新时代党的组织路线，要以（ ）为重点？", o: ["组织体系建设", "干部队伍建设", "人才工作", "纪律建设"], a: 0, e: "考纲明确：贯彻新时代党的组织路线，以组织体系建设为重点，建设高素质专业化干部队伍。" },
+            { q: "加强和创新社会治理的核心是？", o: ["政府主导", "维护人民群众根本利益", "多元参与", "法治建设"], a: 1, e: "社会治理以维护人民群众根本利益为核心，打造共建共治共享的格局。" },
+            { q: "社会主义法治的最根本保证是？", o: ["人民当家作主", "党的领导", "科学立法", "公正司法"], a: 1, e: "党的领导是中国特色社会主义最本质的特征，也是法治的最根本保证。" },
+            { q: "打赢关键核心技术攻坚战，首要任务是？", o: ["增加科研经费", "加快实现“卡脖子”关键核心技术突破", "引进国外技术", "培养大学生"], a: 1, e: "首要任务是加快实现“卡脖子”关键核心技术突破，把科技命脉掌握在自己手中。" },
+            { q: "民族团结是我国各族人民的生命线，（ ）是民族团结之本。", o: ["经济发展", "中华民族共同体意识", "社会稳定", "文化认同"], a: 1, e: "考纲明确指出：中华民族共同体意识是民族团结之本。" },
+            { q: "在意识形态领域，必须坚持（ ）的根本制度？", o: ["马克思主义指导地位", "百花齐放", "西方文化融合", "传统文化主导"], a: 0, e: "坚持马克思主义在意识形态领域指导地位的根本制度是文化建设的有力保障。" },
+            { q: "立党为公、执政为民的本质要求是？", o: ["经济建设", "增进民生福祉", "科技创新", "国防建设"], a: 1, e: "增进民生福祉是坚持立党为公、执政为民的本质要求，是发展的根本目的。" },
+            { q: "面对世界新动荡变革期，中国方案是？", o: ["结盟对抗", "脱钩断链", "推动构建人类命运共同体", "贸易保护"], a: 2, e: "推动构建人类命运共同体是中国应对百年变局、解决人类问题的中国方案。" },
+            { q: "新时代强军目标的灵魂是？", o: ["能打胜仗", "作风优良", "听党指挥", "科技强军"], a: 2, e: "听党指挥是灵魂，能打胜仗是核心，作风优良是保证。" },
+            { q: "我国的国体是？", o: ["人民民主专政", "人民代表大会制度", "基层群众自治", "政治协商制度"], a: 0, e: "国体是工人阶级领导的、以工农联盟为基础的人民民主专政；政体是人民代表大会制度。" },
+            { q: "全面依法治国必须坚持依法治国和（ ）相结合？", o: ["以德治国", "以言代法", "严刑峻法", "人治"], a: 0, e: "坚持依法治国和以德治国相结合是中国特色社会主义法治道路的基本原则之一。" },
+            { q: "我国社会保障体系的根本出发点和落脚点是？", o: ["经济增长", "社会稳定", "促进社会公平、增进民生福祉", "减轻企业负担"], a: 2, e: "我国社保体系把增进民生福祉、促进社会公平作为根本出发点和落脚点。" },
+            { q: "构建高水平社会主义市场经济体制的关键是处理好？", o: ["国内和国际的关系", "政府和市场的关系", "生产和分配的关系", "工业和农业的关系"], a: 1, e: "关键是处理好政府和市场的关系，使市场在资源配置中起决定性作用，更好发挥政府作用。" },
+            { q: "“一国两制”的最高原则是？", o: ["高度自治", "保持资本主义制度不变", "维护国家主权、安全、发展利益", "港人治港"], a: 2, e: "维护国家主权、安全、发展利益是“一国两制”方针的最高原则。" },
+            { q: "中国共产党区别于其他政党的显著标志是？", o: ["理论联系实际", "密切联系群众", "勇于自我革命", "批评与自我批评"], a: 2, e: "勇于自我革命是中国共产党区别于其他政党的显著标志，也是最大优势。" },
+            { q: "实现碳达峰碳中和是一场广泛而深刻的？", o: ["技术变革", "经济社会系统性变革", "国际外交博弈", "能源短缺危机"], a: 1, e: "推进“双碳”工作是一场广泛而深刻的经济社会系统性变革。" },
+            { q: "爱国统一战线的关键是坚持？", o: ["求同存异", "消灭阶级", "同化思想", "武装斗争"], a: 0, e: "统战工作的关键是要坚持求同存异，找到最大公约数，画出最大同心圆。" },
+            { q: "国家治理体系和治理能力现代化的关键是？", o: ["经济体制改革", "党的领导制度建设", "法治体系建设", "社会保障建设"], a: 1, e: "考纲指出：党的领导制度体系是中国特色社会主义制度体系的核心，是治理体系现代化的关键。" },
+            { q: "实施乡村振兴战略的总目标是？", o: ["农业农村现代化", "产业兴旺", "农民增收", "城乡一体化"], a: 0, e: "考纲明确规定：实施乡村振兴战略的总目标是农业农村现代化。总方针是坚持农业农村优先发展。" },
+            { q: "新时代中国特色社会主义思想，是中华文化和中国精神的（ ）？", o: ["历史缩影", "时代精华", "完美复刻", "西方演化"], a: 1, e: "习近平新时代中国特色社会主义思想是中华文化和中国精神的时代精华。" }
+        ];
+
+        let currentMode = 'seq';
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let mistakes = new Set();
+        let mockQuestions = [];
+
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const expBox = document.getElementById('explanation');
+        const expText = document.getElementById('exp-text');
+        const progressText = document.getElementById('progress');
+        const scoreDisplay = document.getElementById('score-display');
+        const btnNext = document.getElementById('btn-next');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnSubmit = document.getElementById('btn-submit');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultScreen = document.getElementById('result-screen');
+        const mistakeCountText = document.getElementById('mistake-count');
+
+        function switchMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+            document.getElementById('btn-' + mode).classList.add('active');
+
+            quizContainer.style.display = 'block';
+            resultScreen.style.display = 'none';
+            btnSubmit.style.display = 'none';
+            currentQuestionIndex = 0;
+            score = 0;
+
+            if (mode === 'seq') {
+                scoreDisplay.innerText = "模式: 顺序全刷";
+            } else if (mode === 'mock') {
+                scoreDisplay.innerText = "模式: 随机模考 | 当前得分: 0";
+                btnSubmit.style.display = 'block';
+                mockQuestions = [...database].sort(() => 0.5 - Math.random()).slice(0, 40);
+            } else if (mode === 'mistakes') {
+                if (mistakes.size === 0) {
+                    alert("太棒了！当前错题本为空，无需复习！");
+                    switchMode('seq');
+                    return;
+                }
+                scoreDisplay.innerText = "模式: 错题重刷";
+                mockQuestions = Array.from(mistakes).map(index => database[index]);
+            }
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            expBox.style.display = 'none';
+            optionsContainer.innerHTML = '';
+
+            let qData, total;
+            if (currentMode === 'seq') {
+                qData = database[currentQuestionIndex];
+                total = database.length;
+            } else {
+                qData = mockQuestions[currentQuestionIndex];
+                total = mockQuestions.length;
+            }
+
+            progressText.innerText = `进度: ${currentQuestionIndex + 1} / ${total}`;
+            questionText.innerText = `${currentQuestionIndex + 1}. ${qData.q}`;
+
+            qData.o.forEach((opt, index) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                div.innerText = `${String.fromCharCode(65 + index)}. ${opt}`;
+                div.onclick = () => selectOption(div, index, qData);
+                optionsContainer.appendChild(div);
+            });
+
+            btnPrev.disabled = currentQuestionIndex === 0;
+            btnNext.disabled = currentQuestionIndex === total - 1;
+        }
+
+        function selectOption(elem, selectedIndex, qData) {
+            if (optionsContainer.querySelector('.correct') || optionsContainer.querySelector('.wrong')) return;
+
+            const options = optionsContainer.children;
+            const isCorrect = selectedIndex === qData.a;
+
+            if (isCorrect) {
+                elem.classList.add('correct');
+                if (currentMode === 'mock') {
+                    score += 2;
+                    scoreDisplay.innerText = `模式: 随机模考 | 当前得分: ${score}`;
+                }
+            } else {
+                elem.classList.add('wrong');
+                options[qData.a].classList.add('correct');
+
+                // 错题收录
+                let originalIndex = database.indexOf(qData);
+                mistakes.add(originalIndex);
+                mistakeCountText.innerText = mistakes.size;
+            }
+
+            expText.innerText = qData.e;
+            expBox.style.display = 'block';
+        }
+
+        function nextQuestion() {
+            let total = (currentMode === 'seq') ? database.length : mockQuestions.length;
+            if (currentQuestionIndex < total - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+            }
+        }
+
+        function submitMock() {
+            if (!confirm("确定要交卷吗？未做的题目不得分哦！")) return;
+            quizContainer.style.display = 'none';
+            resultScreen.style.display = 'block';
+            document.getElementById('final-score').innerText = score + " 分";
+            document.getElementById('final-score').style.color = (score >= 50) ? "#4caf50" : "#f44336";
+        }
+
+        // 启动
+        loadQuestion();
+    </script>
+</body>
+
+</html>
