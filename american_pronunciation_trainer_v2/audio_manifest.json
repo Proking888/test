@@ -1,0 +1,254 @@
+{
+  "version": "2.1",
+  "target_html": "american_pronunciation_trainer_v2.html",
+  "output_html": "american_pronunciation_trainer_v2_embedded.html",
+  "audio_dir": "audio",
+  "default_voices": {
+    "M": "en-US-AndrewMultilingualNeural",
+    "F": "en-US-AvaMultilingualNeural"
+  },
+  "tracks": [
+    {
+      "id": "s01",
+      "kind": "sentence",
+      "speaker": "M",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "rate": "-4%",
+      "display": "I want to get a cup of water for the trip.",
+      "tts_text": "I wanna get a cup of water for the trip.",
+      "elevenlabs_prompt": "[casual, natural pace] I wanna get a cup of water for the TRIP.",
+      "elevenlabs_note": "确保 want to 读成自然的 /wɑːnə/，get a / water 为轻快闪音，句尾 trip 果断降调。"
+    },
+    {
+      "id": "s02",
+      "kind": "sentence",
+      "speaker": "F",
+      "voice": "en-US-AvaMultilingualNeural",
+      "rate": "-4%",
+      "display": "He checks his emails, washes the dishes, and brings back three bags.",
+      "tts_text": "He checks his emails, washes the dishes, and brings back three bags.",
+      "elevenlabs_prompt": "[natural, crisp conversational pace] He checks his emails, washes the dishes, [pause] and brings back THREE bags.",
+      "elevenlabs_note": "前两项 emails、dishes 用自然未完微升调，最后一项 bags 稳稳落下。"
+    },
+    {
+      "id": "s03",
+      "kind": "sentence",
+      "speaker": "M",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "rate": "-4%",
+      "display": "Last night I packed my bag, called my friend, and waited for a cab.",
+      "tts_text": "Last night I packed my bag, called my friend, and waited for a cab.",
+      "elevenlabs_prompt": "[natural storytelling] Last night, I packed my bag, called my friend, [pause] and waited for a CAB.",
+      "elevenlabs_note": "packed、called 保持单音节不拖出多余元音；waited 自然闪音为两音节。"
+    },
+    {
+      "id": "s04",
+      "kind": "sentence",
+      "speaker": "F",
+      "voice": "en-US-AvaMultilingualNeural",
+      "rate": "-4%",
+      "display": "Did you tell him I would have called? Don't you think that's better?",
+      "tts_text": "Did you tell him I would have called? Don't you think that's better?",
+      "elevenlabs_prompt": "[questioning, warm] Did you tell him I would've called? [pause] Don't you think that's BETTER?",
+      "elevenlabs_note": "前句 Yes/No 问句从 called 明显上扬；后句既可温和上扬征求认同，也可试着降调反诘。"
+    },
+    {
+      "id": "s05",
+      "kind": "sentence",
+      "speaker": "M",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "rate": "-4%",
+      "display": "Go ahead and see if the apple is ready to eat.",
+      "tts_text": "Go ahead and see if the apple is ready to eat.",
+      "elevenlabs_prompt": "[friendly, casual] Go ahead and see if the apple is ready to EAT.",
+      "elevenlabs_note": "注意滑动衔接要轻柔顺带，不要刻意硬塞 /w/ 或 /j/ 音节；句尾 eat 拉紧长音 /iː/。"
+    },
+    {
+      "id": "s06",
+      "kind": "sentence",
+      "speaker": "F",
+      "voice": "en-US-AvaMultilingualNeural",
+      "rate": "-4%",
+      "display": "I really love that we can visit my mother next month.",
+      "tts_text": "I really love that we can visit my mother next month.",
+      "elevenlabs_prompt": "[warmly, genuine smile] I really LOVE that we can visit my mother next month.",
+      "elevenlabs_note": "love 给一个温暖的情感小尖峰（先升后落）；连词 that 与肯定 can 都要轻快弱读。"
+    },
+    {
+      "id": "s07",
+      "kind": "sentence",
+      "speaker": "M",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "rate": "-4%",
+      "display": "You've got to try this; I'm going to have to go soon, though I used to stay all day.",
+      "tts_text": "You gotta try this. I'm gonna have to go soon, though I used to stay all day.",
+      "elevenlabs_prompt": "[casual, relaxed conversational] You gotta try this; [pause] I'm gonna have to go soon, though I used to stay all day.",
+      "elevenlabs_note": "这是口语高频块专项：让 gotta / gonna / hafta / yoosta 全都在自然语速里滑出来。"
+    },
+    {
+      "id": "s08",
+      "kind": "sentence",
+      "speaker": "F",
+      "voice": "en-US-AvaMultilingualNeural",
+      "rate": "-4%",
+      "display": "I can press the button, but I can't climb that mountain today—I didn't sleep.",
+      "tts_text": "I can press the button, but I CAN'T climb that mountain today. I didn't sleep.",
+      "elevenlabs_prompt": "[emphatic contrast] I can press the button, [pause] but I [emphasized] CAN'T climb that mountain today. [sighs] I didn't sleep.",
+      "elevenlabs_note": "突出 unstressed can /kən/ 与 stressed CAN'T /ˈkænt/ 的鲜明对比；button 与 mountain 用自然美音喉塞停顿。"
+    },
+    {
+      "id": "s09",
+      "kind": "sentence",
+      "speaker": "M",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "rate": "-4%",
+      "display": "Where do you want to meet—at the cafe, the park, or the station?",
+      "tts_text": "Where do you wanna meet? At the cafe, the park, or the station?",
+      "elevenlabs_prompt": "[casual, questioning] Where do you wanna meet? [pause] At the cafe, the park, or the station?",
+      "elevenlabs_note": "Where...? 一定要用自然的降调（不要按中文习惯尾音上挑！）；后面三选一用 ↗, ↗, ↘。"
+    },
+    {
+      "id": "s10",
+      "kind": "sentence",
+      "speaker": "F",
+      "voice": "en-US-AvaMultilingualNeural",
+      "rate": "-4%",
+      "display": "It's pretty cold, isn't it? The food was good, though.",
+      "tts_text": "It's pretty cold, isn't it? The food was good, though.",
+      "elevenlabs_prompt": "[conversational] It's pretty cold, isn't it? [pause] [understated, hesitant] The food was GOOD, though.",
+      "elevenlabs_note": "前句用期待附和的降调反义疑问；后句在 good 上做出犹豫的降升调，流露出“但其他一般”的潜台词。"
+    },
+    {
+      "id": "s11",
+      "kind": "sentence",
+      "speaker": "M",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "rate": "-5%",
+      "display": "The girl won't take cool milk back to work; she wants a good bag.",
+      "tts_text": "The girl won't take cool milk back to work; she wants a good bag.",
+      "elevenlabs_prompt": "[clear, deliberate natural pace] The girl won't take cool milk back to work; [pause] she wants a good BAG.",
+      "elevenlabs_note": "专攻美音核心音色：girl/work 饱满 /ɜːr/，won't vs wants，cool vs good，back 短 vs bag 长。"
+    },
+    {
+      "id": "s12",
+      "kind": "sentence",
+      "speaker": "F",
+      "voice": "en-US-AvaMultilingualNeural",
+      "rate": "-4%",
+      "display": "I miss you as you drive to the train—here's twenty minutes to record our first record.",
+      "tts_text": "I miss you as you drive to the train. Here's twenty minutes to record our first record.",
+      "elevenlabs_prompt": "[warm, natural pace] I miss you as you drive to the train. [pause] Here's twenty minutes to reCORD our first REcord.",
+      "elevenlabs_note": "听清两个 record 的重音倒转（动词在后 reCORD / 名词在前 REcord），以及 miss you / as you 的顺滑同化。"
+    },
+    {
+      "id": "d1_1",
+      "kind": "dialogue",
+      "speaker": "M",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "rate": "-2%",
+      "display": "Hey, what are you going to do this Saturday?",
+      "tts_text": "Hey, what are you gonna do this Saturday?",
+      "elevenlabs_prompt": "[friendly, casual] Hey, what are you gonna do this Saturday?",
+      "elevenlabs_note": "Wh- 疑问句收降，Saturday 闪音自然轻快。"
+    },
+    {
+      "id": "d1_2",
+      "kind": "dialogue",
+      "speaker": "F",
+      "voice": "en-US-AvaMultilingualNeural",
+      "rate": "-2%",
+      "display": "Let me check. I can't go in the morning, but I'm free at two.",
+      "tts_text": "Let me check. I CAN'T go in the morning, but I'm free at two.",
+      "elevenlabs_prompt": "[natural, checking phone] Let me check. [pause] I CAN'T go in the morning, but I'm free at TWO.",
+      "elevenlabs_note": "突出对比重音：morning 对比 two，同时 can't 清晰重读。"
+    },
+    {
+      "id": "d1_3",
+      "kind": "dialogue",
+      "speaker": "M",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "rate": "-2%",
+      "display": "Great! Do you want coffee, tea, or lunch?",
+      "tts_text": "Great! Do you want coffee, tea, or lunch?",
+      "elevenlabs_prompt": "[upbeat, friendly] Great! Do you want coffee, tea, or lunch?",
+      "elevenlabs_note": "标准三选一选择疑问句：coffee ↗, tea ↗, lunch ↘。"
+    },
+    {
+      "id": "d1_4",
+      "kind": "dialogue",
+      "speaker": "F",
+      "voice": "en-US-AvaMultilingualNeural",
+      "rate": "-2%",
+      "display": "Coffee works. Give me a ride, though—my car still has to be fixed.",
+      "tts_text": "Coffee works. Give me a ride, though. My car still has to be fixed.",
+      "elevenlabs_prompt": "[casual, slightly wry] Coffee works. Give me a ride, though. [pause] My car still has to be fixed.",
+      "elevenlabs_note": "注意 give me → gimme、has to → hasta 清化、fixed → /fɪkst/ 单音节。"
+    },
+    {
+      "id": "d1_5",
+      "kind": "dialogue",
+      "speaker": "M",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "rate": "-2%",
+      "display": "You'll be ready by two, won't you?",
+      "tts_text": "You'll be ready by two, won't you?",
+      "elevenlabs_prompt": "[checking playfully, questioning] You'll be ready by two, won't you?",
+      "elevenlabs_note": "这是真的向对方确认的反义疑问句，won't you 结尾上扬 ↗。"
+    },
+    {
+      "id": "d2_1",
+      "kind": "dialogue",
+      "speaker": "F",
+      "voice": "en-US-AvaMultilingualNeural",
+      "rate": "-2%",
+      "display": "Didn't you finish the presentation last night?",
+      "tts_text": "Didn't you finish the presentation last night?",
+      "elevenlabs_prompt": "[curious, slightly surprised] Didn't you finish the presentation last night?",
+      "elevenlabs_note": "否定一般疑问句上扬 ↗；didn't you 融合成 /ˈdɪdntʃə/，last night 省 t。"
+    },
+    {
+      "id": "d2_2",
+      "kind": "dialogue",
+      "speaker": "M",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "rate": "-2%",
+      "display": "Not really. The internet kept cutting out, so I couldn't upload it.",
+      "tts_text": "Not really. The internet kept cutting out, so I couldn't upload it.",
+      "elevenlabs_prompt": "[slightly frustrated, natural] Not really. [pause] The internet kept cutting out, so I couldn't upload it.",
+      "elevenlabs_note": "注意短答 Not really、internet 弱化 t、cutting 闪音、upload it 辅元连读。"
+    },
+    {
+      "id": "d2_3",
+      "kind": "dialogue",
+      "speaker": "F",
+      "voice": "en-US-AvaMultilingualNeural",
+      "rate": "-2%",
+      "display": "Oh, I did too! My router wouldn't even turn on.",
+      "tts_text": "Oh, I did too! My router wouldn't even turn on.",
+      "elevenlabs_prompt": "[sympathetic, surprised] Oh, I did TOO! [pause] My router wouldn't even turn ON.",
+      "elevenlabs_note": "接话短答：突出 I 与 TOO 的强烈共鸣，router 闪音，turn on 连读。"
+    },
+    {
+      "id": "d2_4",
+      "kind": "dialogue",
+      "speaker": "M",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "rate": "-2%",
+      "display": "At least we saved the backup. You still want me to record it?",
+      "tts_text": "At least we saved the backup. You still want me to record it?",
+      "elevenlabs_prompt": "[relieved, then casual questioning] At least we saved the backup. [pause] You still want me to reCORD it?",
+      "elevenlabs_note": "saved 保持单音节 /seɪvd/；口语省略句尾上扬 ↗；动词 record 重音在后并连读 it。"
+    },
+    {
+      "id": "d2_5",
+      "kind": "dialogue",
+      "speaker": "F",
+      "voice": "en-US-AvaMultilingualNeural",
+      "rate": "-2%",
+      "display": "Yeah, I do—it's better than starting over, though.",
+      "tts_text": "Yeah, I do. It's better than starting over, though.",
+      "elevenlabs_prompt": "[agreeing, lighthearted shrug] Yeah, I DO. [pause] It's better than starting over, though.",
+      "elevenlabs_note": "强调肯定短答 I DO；两个美音闪音 better / starting；句尾保留轻微转折韵味。"
+    }
+  ]
+}
