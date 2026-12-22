@@ -1,499 +1,2380 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>政治冲刺保60分 - 黄金100题</title>
-    <style>
-        :root {
-            --primary: #e53935;
-            --bg: #f5f7fa;
-            --correct: #4caf50;
-            --wrong: #f44336;
-        }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>美式发音跟读台 · 12 核心句 + 2 情景对话</title>
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --surface: #ffffff;
+    --surface-2: #efede6;
+    --surface-3: #e5e2d8;
+    --border: #dfdbd1;
+    --border-strong: #c8c2b4;
+    --ink: #1e242b;
+    --ink-2: #4b5563;
+    --ink-3: #76808f;
+    --accent: #0f766e;
+    --accent-soft: #e6f4f1;
+    --accent-border: #99d1c9;
+    --warm: #b45309;
+    --warm-soft: #fef3e2;
+    --warm-border: #f5c989;
+    --danger: #b91c1c;
+    --danger-soft: #fdecec;
+    --indigo: #3730a3;
+    --indigo-soft: #eceefc;
+    --ok: #15803d;
+    --ok-soft: #e7f6ec;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+    --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.18);
+    --radius: 16px;
+    --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
 
-        body {
-            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
-            background-color: var(--bg);
-            margin: 0;
-            padding: 0;
-            color: #333;
-        }
+  [data-theme="dark"] {
+    --bg: #11151a;
+    --surface: #181e26;
+    --surface-2: #212933;
+    --surface-3: #2a3441;
+    --border: #2c3643;
+    --border-strong: #404c5d;
+    --ink: #ecf0f4;
+    --ink-2: #b4bfcc;
+    --ink-3: #7d8999;
+    --accent: #2dd4bf;
+    --accent-soft: rgba(45, 212, 191, 0.13);
+    --accent-border: rgba(45, 212, 191, 0.35);
+    --warm: #f59e0b;
+    --warm-soft: rgba(245, 158, 11, 0.14);
+    --warm-border: rgba(245, 158, 11, 0.35);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.14);
+    --indigo: #a5b4fc;
+    --indigo-soft: rgba(165, 180, 252, 0.13);
+    --ok: #4ade80;
+    --ok-soft: rgba(74, 222, 128, 0.14);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.32);
+    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+  }
 
-        .header {
-            background: var(--primary);
-            color: white;
-            padding: 20px;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 84px;
+  }
+  button, input, select { font-family: inherit; color: inherit; }
+  button { cursor: pointer; }
 
-        .header h2 {
-            margin: 0;
-            font-size: 1.5em;
-        }
+  .app {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 16px 18px 28px;
+  }
 
-        .nav {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            background: #fff;
-            padding: 15px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-            gap: 10px;
-        }
+  /* Minimal Topbar */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), #0284c7);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: -0.5px;
+  }
+  .brand h1 {
+    font-size: 17px;
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .brand .sub {
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-top: 2px;
+  }
 
-        .nav button {
-            background: none;
-            border: 2px solid var(--primary);
-            color: var(--primary);
-            padding: 10px 20px;
-            border-radius: 25px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 1em;
-            transition: 0.3s;
-        }
+  .top-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .stat-pill {
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+  .dot.accent { background: var(--accent); }
+  .dot.warn { background: var(--warm); }
 
-        .nav button.active,
-        .nav button:hover {
-            background: var(--primary);
-            color: white;
-        }
+  .layer-toggle {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .layer-btn {
+    border: none;
+    background: transparent;
+    padding: 4px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 7px;
+    color: var(--ink-2);
+  }
+  .layer-btn.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
 
-        .container {
-            max-width: 650px;
-            margin: 20px auto;
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
-            box-sizing: border-box;
-        }
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: 0.14s;
+  }
+  .icon-btn:hover { border-color: var(--border-strong); color: var(--ink); }
 
-        .status-bar {
-            display: flex;
-            justify-content: space-between;
-            color: #888;
-            font-size: 1em;
-            margin-bottom: 25px;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 15px;
-            font-weight: bold;
-        }
+  /* Unified Single-Page Grid */
+  .workspace {
+    display: grid;
+    grid-template-columns: 274px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
 
-        .question {
-            font-size: 1.3em;
-            font-weight: bold;
-            line-height: 1.6;
-            margin-bottom: 25px;
-            color: #222;
-        }
+  /* Sidebar */
+  .sidebar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px;
+    box-shadow: var(--shadow-sm);
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+    position: sticky;
+    top: 14px;
+  }
+  .side-tools {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .side-select {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .side-warmup-btn {
+    border: 1px solid var(--warm-border);
+    background: var(--warm-soft);
+    color: var(--warm);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 9px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .side-warmup-btn.active {
+    background: var(--warm);
+    color: #fff;
+    border-color: var(--warm);
+  }
 
-        .options {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
+  .side-group-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+    padding: 6px 6px 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .side-item {
+    width: 100%;
+    text-align: left;
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 10px;
+    padding: 8px 9px;
+    margin-bottom: 3px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    transition: 0.13s;
+  }
+  .side-item:hover { background: var(--surface-2); }
+  .side-item.active {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+  }
+  .side-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--ink-2);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .side-item.active .side-num {
+    background: var(--accent);
+    color: #fff;
+  }
+  .side-item.dlg .side-num {
+    background: var(--indigo-soft);
+    color: var(--indigo);
+  }
+  .side-item.dlg.active .side-num {
+    background: var(--indigo);
+    color: #fff;
+  }
+  .side-text { min-width: 0; flex: 1; }
+  .side-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .side-sub {
+    font-size: 11px;
+    color: var(--ink-3);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 2px;
+  }
+  .mini-badge {
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .mini-badge.ok { background: var(--ok-soft); color: var(--ok); }
+  .mini-badge.mid { background: var(--indigo-soft); color: var(--indigo); }
+  .mini-badge.new { background: var(--warm-soft); color: var(--warm); }
+  .mini-badge.mp3 { background: var(--accent-soft); color: var(--accent); }
 
-        .option {
-            padding: 15px 20px;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: 0.2s;
-            background: #fafafa;
-            font-size: 1.1em;
-        }
+  /* Slim Context Bar above Main Card */
+  .slim-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  .ctrl-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+  .ctrl-label {
+    font-size: 12px;
+    color: var(--ink-3);
+    font-weight: 600;
+  }
+  select.mini-select {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .toggle-pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink-2);
+    transition: 0.14s;
+  }
+  .toggle-pill.active {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+  .toggle-pill.warm.active {
+    background: var(--warm-soft);
+    border-color: var(--warm-border);
+    color: var(--warm);
+  }
 
-        .option:hover {
-            background: #f0f0f0;
-            border-color: #ccc;
-        }
+  /* Main Practice Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-md);
+  }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .card-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .kicker-num {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .src-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink-2);
+  }
+  .src-badge.embedded { background: var(--ok-soft); color: var(--ok); border-color: rgba(21,128,61,.25); }
+  .src-badge.custom { background: var(--indigo-soft); color: var(--indigo); border-color: rgba(55,48,163,.25); }
+  .card-title { font-size: 15px; font-weight: 700; color: var(--ink); margin: 0; }
 
-        .option.correct {
-            background: var(--correct);
-            color: white;
-            border-color: var(--correct);
-        }
+  .status-pills {
+    display: inline-flex;
+    gap: 3px;
+    background: var(--surface-2);
+    padding: 3px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+  }
+  .status-btn {
+    border: none;
+    background: transparent;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-3);
+  }
+  .status-btn.active.new { background: var(--warm-soft); color: var(--warm); }
+  .status-btn.active.mid { background: var(--indigo-soft); color: var(--indigo); }
+  .status-btn.active.ok { background: var(--ok-soft); color: var(--ok); }
 
-        .option.wrong {
-            background: var(--wrong);
-            color: white;
-            border-color: var(--wrong);
-        }
+  /* Sentence Stage */
+  .stage {
+    position: relative;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 18px 14px;
+    margin: 12px 0;
+  }
+  .blind-curtain {
+    position: absolute;
+    inset: 0;
+    background: rgba(246, 245, 241, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    z-index: 5;
+    cursor: pointer;
+    text-align: center;
+    padding: 16px;
+  }
+  [data-theme="dark"] .blind-curtain { background: rgba(17, 21, 26, 0.94); }
+  .blind-curtain strong { font-size: 14.5px; color: var(--ink); }
+  .blind-curtain span { font-size: 12px; color: var(--ink-3); }
 
-        .explanation {
-            margin-top: 25px;
-            padding: 20px;
-            background: #e3f2fd;
-            border-left: 5px solid #2196f3;
-            border-radius: 8px;
-            display: none;
-            font-size: 1.05em;
-            line-height: 1.6;
-        }
+  .chunks-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 8px;
+    line-height: 1.75;
+  }
+  .chunk-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 2px 7px;
+    border-radius: 8px;
+    transition: 0.13s;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+  }
+  .chunk-btn:hover { background: var(--surface); border-color: var(--border-strong); }
+  .chunk-btn.selected { background: var(--accent-soft); border-color: var(--accent-border); }
+  .chunk-btn.playing { background: var(--warm-soft); border-color: var(--warm-border); box-shadow: 0 0 0 2px rgba(180,83,9,0.12); }
+  .chunk-btn.weak { font-size: 18px; font-weight: 400; color: var(--ink-3); }
+  .chunk-btn.stress { font-size: 22px; font-weight: 700; color: var(--ink); }
+  .chunk-btn.link {
+    font-size: 21px; font-weight: 600; color: var(--ink);
+    border-bottom: 2px dashed var(--accent-border);
+    border-bottom-left-radius: 4px; border-bottom-right-radius: 4px;
+  }
+  .chunk-btn.nuclear {
+    font-size: 25px; font-weight: 800; color: var(--accent);
+    border-bottom: 3px solid var(--accent);
+    border-bottom-left-radius: 4px; border-bottom-right-radius: 4px;
+  }
+  .chunk-arrow { font-size: 15px; color: var(--warm); font-weight: 800; margin-left: 2px; }
+  .clean-text { font-size: 23px; font-weight: 600; color: var(--ink); line-height: 1.5; }
+  .zh-line { font-size: 13.5px; color: var(--ink-2); margin-top: 10px; }
 
-        .explanation strong {
-            color: #d32f2f;
-        }
+  .ipa-box {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ipa-str { font-family: var(--mono); font-size: 13px; color: var(--accent); word-break: break-word; }
+  .rhythm-str { font-family: var(--mono); font-size: 12px; color: var(--ink-2); }
 
-        .controls {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 30px;
-        }
+  /* Pitch Curve */
+  .contour-wrap {
+    margin-top: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 12px 7px;
+  }
+  .contour-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--ink-3);
+    margin-bottom: 4px;
+  }
+  .contour-svg { width: 100%; height: 74px; display: block; }
+  .alt-focus-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+  .alt-focus-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    border-radius: 7px;
+    padding: 3px 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .alt-focus-btn.active { background: var(--indigo-soft); border-color: rgba(55,48,163,.35); color: var(--indigo); }
+  .alt-focus-desc { font-size: 12px; color: var(--indigo); margin-top: 4px; width: 100%; }
 
-        .controls button {
-            background: #444;
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1.1em;
-            transition: 0.2s;
-        }
+  /* Chunk Popover */
+  .chunk-popover {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 12px 0;
+    animation: fadeIn 0.14s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+  .pop-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .pop-word { font-size: 15.5px; font-weight: 800; color: var(--ink); margin-right: 8px; }
+  .pop-ipa { font-family: var(--mono); font-size: 13px; color: var(--accent); font-weight: 700; }
+  .pop-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 5px 0; }
+  .pop-tag { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: var(--surface); color: var(--accent); border: 1px solid var(--accent-border); }
+  .pop-tip { font-size: 13px; color: var(--ink); margin: 0; }
+  .pop-time { font-size: 11px; font-family: var(--mono); color: var(--ink-3); margin-top: 5px; }
 
-        .controls button:hover {
-            background: #222;
-        }
+  /* Audio Progress & Echo Banner */
+  .audio-progress-wrap { margin: 10px 0 12px; }
+  .progress-bar-bg {
+    height: 6px; border-radius: 999px; background: var(--surface-2);
+    overflow: hidden; cursor: pointer;
+  }
+  .progress-bar-fill {
+    height: 100%; width: 0%; background: var(--accent);
+    border-radius: 999px; transition: width 0.06s linear;
+  }
+  .progress-bar-fill.echo { background: var(--warm); }
+  .progress-meta {
+    display: flex; justify-content: space-between; font-size: 11.5px;
+    color: var(--ink-3); margin-top: 5px; font-family: var(--mono);
+  }
+  .echo-banner {
+    display: none; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--warm-soft); border: 1px solid var(--warm-border); color: var(--warm);
+    padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-bottom: 10px;
+  }
+  .echo-banner.show { display: flex; }
 
-        .controls button:disabled {
-            background: #d5d5d5;
-            cursor: not-allowed;
-            color: #888;
-        }
+  /* Buttons */
+  .action-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
+    padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 6px; transition: 0.14s;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--border-strong); background: var(--surface-3); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.06); background: var(--accent); }
+  .btn-rec { background: var(--surface-2); color: var(--danger); border-color: rgba(185,28,28,0.25); }
+  .btn-rec.recording { background: var(--danger); color: #fff; border-color: var(--danger); animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(185,28,28,0.35); } 50% { box-shadow: 0 0 0 6px rgba(185,28,28,0); } }
+  .btn-ab { background: var(--indigo-soft); color: var(--indigo); border-color: rgba(55,48,163,0.25); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+  .kbd { font-family: var(--mono); font-size: 10px; padding: 1px 5px; border-radius: 4px; border: 1px solid rgba(128,128,128,0.35); opacity: 0.8; }
 
-        #btn-submit {
-            background: var(--primary);
-        }
+  /* Checks & Full Drill */
+  .checks-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 11px 14px; margin-bottom: 12px;
+  }
+  .checks-title { font-size: 12px; font-weight: 700; color: var(--ink-2); margin: 0 0 6px; display: flex; justify-content: space-between; }
+  .check-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--ink); padding: 3px 0; cursor: pointer; }
+  .check-item input { margin-top: 3px; accent-color: var(--accent); width: 15px; height: 15px; }
 
-        #btn-submit:hover {
-            background: #c62828;
-        }
+  .drill-all { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 8px; margin-top: 8px; }
+  .drill-tile { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; cursor: pointer; transition: 0.14s; }
+  .drill-tile:hover { border-color: var(--accent-border); }
+  .drill-tile-head { display: flex; justify-content: space-between; font-weight: 700; font-size: 13px; margin-bottom: 3px; }
+  .drill-tile-ipa { font-family: var(--mono); font-size: 11.5px; color: var(--accent); }
+  .drill-tile-tip { font-size: 12px; color: var(--ink-2); margin-top: 3px; }
 
-        #result-screen {
-            text-align: center;
-            display: none;
-        }
+  .card-foot {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--border);
+  }
 
-        #result-screen h1 {
-            color: var(--primary);
-            font-size: 4em;
-            margin: 15px 0;
-        }
+  /* Dialogue Stage */
+  .dlg-line {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+    display: grid;
+    grid-template-columns: 66px 1fr;
+    gap: 12px;
+    transition: 0.16s;
+  }
+  .dlg-line.active-turn { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .dlg-line.muted-turn { background: var(--warm-soft); border-color: var(--warm-border); }
+  .speaker-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .avatar { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; font-weight: 800; font-size: 15px; }
+  .avatar.A { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+  .avatar.B { background: var(--indigo-soft); color: var(--indigo); border: 1px solid rgba(55,48,163,.3); }
+  .speaker-name { font-size: 11px; font-weight: 700; color: var(--ink-3); text-align: center; }
 
-        #result-screen button {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1.2em;
-            margin-top: 25px;
-        }
+  /* Settings Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px; z-index: 200;
+  }
+  .modal {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 18px; width: 100%; max-width: 620px;
+    max-height: 86vh; overflow-y: auto; box-shadow: var(--shadow-lg);
+    padding: 18px 20px;
+  }
+  .modal-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+  }
+  .modal-head h2 { margin: 0; font-size: 16px; }
+  .modal-sec {
+    padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px dashed var(--border);
+  }
+  .modal-sec:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .modal-sec h3 { margin: 0 0 6px; font-size: 13.5px; color: var(--ink); }
+  .modal-sec p { margin: 0 0 10px; font-size: 12.5px; color: var(--ink-2); }
+  .dropzone {
+    border: 2px dashed var(--border-strong); border-radius: 12px;
+    padding: 18px 14px; text-align: center; background: var(--bg);
+    cursor: pointer; transition: 0.14s;
+  }
+  .dropzone.drag { border-color: var(--accent); background: var(--accent-soft); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form-row { display: grid; gap: 5px; margin-bottom: 8px; }
+  .form-row label { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+  .text-in {
+    width: 100%; padding: 7px 10px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--bg); font-size: 13px;
+  }
 
-        @media (max-width: 600px) {
-            .container {
-                margin: 10px;
-                padding: 20px;
-            }
+  /* Toast & Mobile Dock */
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(16px);
+    background: var(--ink); color: var(--surface); padding: 9px 16px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 600; opacity: 0; pointer-events: none; transition: 0.2s;
+    z-index: 999; box-shadow: var(--shadow-md); max-width: 90vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-            .nav button {
-                padding: 8px 15px;
-                font-size: 0.9em;
-            }
-        }
-    </style>
+  .mobile-dock {
+    display: none; position: fixed; left: 0; right: 0; bottom: 0;
+    background: var(--surface); border-top: 1px solid var(--border);
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    z-index: 60; box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+    justify-content: space-around; gap: 6px;
+  }
+  .mobile-dock .btn { flex: 1; justify-content: center; padding: 9px 6px; font-size: 12.5px; }
+
+  .mono { font-family: var(--mono); }
+  .hidden { display: none !important; }
+
+  @media (max-width: 900px) {
+    .workspace { grid-template-columns: 1fr; }
+    .sidebar { position: static; max-height: none; }
+    .side-scroll { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 4px; }
+    .side-item { min-width: 190px; margin-bottom: 0; }
+  }
+  @media (max-width: 720px) {
+    .app { padding: 12px 12px 24px; }
+    .card { padding: 15px 14px; }
+    .chunk-btn.weak { font-size: 16px; }
+    .chunk-btn.stress, .chunk-btn.link { font-size: 19px; }
+    .chunk-btn.nuclear { font-size: 21px; }
+    .dlg-line { grid-template-columns: 1fr; }
+    .speaker-col { flex-direction: row; justify-content: flex-start; gap: 8px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .mobile-dock { display: flex; }
+    .toast { bottom: 76px; }
+    .kbd { display: none; }
+  }
+</style>
 </head>
-
 <body>
-
-    <div class="header">
-        <h2>🎯 成考政治冲刺：保60分必刷100题</h2>
+<div class="app">
+  <!-- Minimal Single-Row Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">GA</div>
+      <div>
+        <h1>美式发音跟读台</h1>
+        <div class="sub">12 核心高频句 + 2 情景对话 · 双轨真美音</div>
+      </div>
     </div>
 
-    <div class="nav">
-        <button id="btn-seq" class="active" onclick="switchMode('seq')">顺序刷题(全100题)</button>
-        <button id="btn-mock" onclick="switchMode('mock')">随机模考(抽40题)</button>
-        <button id="btn-mistakes" onclick="switchMode('mistakes')">错题本(<span id="mistake-count">0</span>)</button>
+    <div class="top-right">
+      <div class="stat-pill"><span class="dot"></span><strong id="statMastered">0/22</strong></div>
+      <div class="stat-pill" title="已加载真美音 MP3 数量"><span class="dot accent" id="statAudioDot"></span>MP3 <strong id="statAudioCount">0/22</strong></div>
+      <div class="layer-toggle" id="layerToggle" title="切换显示层级 (快捷键 V)">
+        <button class="layer-btn active" data-layer="lean">精练</button>
+        <button class="layer-btn" data-layer="blind">盲听</button>
+        <button class="layer-btn" data-layer="full">全维</button>
+      </div>
+      <button class="icon-btn" id="btnTheme" title="切换深浅色">☾</button>
+      <button class="icon-btn" id="btnOpenSettings" title="音频升级、加句与设置">⚙ 设置</button>
+    </div>
+  </header>
+
+  <!-- Unified Single-Page Workspace -->
+  <div class="workspace">
+    <!-- Left Unified Sidebar -->
+    <aside class="sidebar">
+      <div class="side-tools">
+        <select class="side-select" id="selFilter" title="按发音规则筛选核心句">
+          <option value="all">全部核心 (12)</option>
+          <option value="weak">弱读与缩略</option>
+          <option value="ending">词尾与省音</option>
+          <option value="link">连读同化</option>
+          <option value="sound">关键音色</option>
+          <option value="intonation">语调与否定</option>
+        </select>
+        <button class="side-warmup-btn" id="btnWarmup" title="优先抽取 3 句生疏句热身">热身3句</button>
+      </div>
+      <div id="sidebarList"></div>
+    </aside>
+
+    <!-- Right Focused Stage -->
+    <div>
+      <!-- Slim Context-Aware Control Strip -->
+      <div class="slim-bar" id="slimBar">
+        <div class="ctrl-group">
+          <span class="ctrl-label">语速</span>
+          <select class="mini-select" id="selRate" title="开启 preservesPitch 降速不变调">
+            <option value="0.65">0.65×</option>
+            <option value="0.75">0.75×</option>
+            <option value="0.85">0.85×</option>
+            <option value="1" selected>1.00×</option>
+            <option value="1.15">1.15×</option>
+          </select>
+
+          <span class="ctrl-label">意群循环</span>
+          <select class="mini-select" id="selChunkLoop">
+            <option value="1" selected>1次</option>
+            <option value="3">3次</option>
+            <option value="99">无限</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group" id="sentenceOnlyCtrls">
+          <button class="toggle-pill" id="btnEcho" title="播完自动留白倒计时跟读 (快捷键 L)">跟读留白: 关</button>
+          <button class="toggle-pill warm" id="btnBlindMask">遮盖原文</button>
+        </div>
+
+        <div class="ctrl-group hidden" id="dialogueOnlyCtrls">
+          <span class="ctrl-label">角色演练</span>
+          <select class="mini-select" id="selRoleMute">
+            <option value="none">双人全播</option>
+            <option value="A">我演 A（静音留白）</option>
+            <option value="B">我演 B（静音留白）</option>
+          </select>
+          <button class="btn btn-primary btn-sm" id="btnPlayDialogue">▶ 连播对话</button>
+          <button class="btn btn-sm" id="btnStopDialogue">停止</button>
+        </div>
+      </div>
+
+      <!-- Main Dynamic Stage (renders either a Sentence Card or a Dialogue Card) -->
+      <main id="mainStage"></main>
+    </div>
+  </div>
+</div>
+
+<!-- Settings / Upgrade / Custom Sentence Modal -->
+<div class="modal-backdrop hidden" id="settingsModal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h2>音频升级 · 加句与偏好设置</h2>
+      <button class="btn btn-sm" id="btnCloseSettings">完成</button>
     </div>
 
-    <div class="container" id="quiz-container">
-        <div class="status-bar">
-            <span id="progress">进度: 1/100</span>
-            <span id="score-display">模式: 顺序练习</span>
-        </div>
-
-        <div class="question" id="question-text">题目加载中...</div>
-
-        <div class="options" id="options-container">
-            <!-- 选项动态生成 -->
-        </div>
-
-        <div class="explanation" id="explanation">
-            <strong>【考点解析】</strong> <span id="exp-text"></span>
-        </div>
-
-        <div class="controls">
-            <button id="btn-prev" onclick="prevQuestion()">上一题</button>
-            <button id="btn-next" onclick="nextQuestion()">下一题</button>
-            <button id="btn-submit" onclick="submitMock()" style="display:none;">交卷打分</button>
-        </div>
+    <div class="modal-sec">
+      <h3>1. 真美音 MP3 批量导入（持久化保存在本地）</h3>
+      <p>优先播放本地导入或脚本内嵌 MP3；未导入的句子自动使用浏览器 <code>en-US</code> TTS 兜底。</p>
+      <div class="dropzone" id="batchDropzone">
+        <strong style="font-size:13.5px;display:block;margin-bottom:3px;">拖入一个或多个 MP3 / WAV / M4A，或点击选择</strong>
+        <span style="font-size:12px;color:var(--ink-3);">按文件名自动匹配 ID（如 <code>s01.mp3</code>、<code>s08.mp3</code>、<code>d1_5.mp3</code>）</span>
+        <input type="file" id="batchFileInput" multiple accept="audio/*" class="hidden" />
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;">
+        <span id="audioDashSummary" style="font-size:12px;color:var(--ink-2);"></span>
+        <button class="btn btn-sm" id="btnClearCustomAudio">清空本地导入音频</button>
+      </div>
     </div>
 
-    <div class="container" id="result-screen">
-        <h2>🎉 模考结束！您的得分 (满分80分)</h2>
-        <h1 id="final-score">0</h1>
-        <p style="font-size:1.1em; color:#555; line-height:1.6;">
-            💡 注：成考单选题共40题，每题2分。只要选择题拿到 <strong>50分以上</strong>，大题认真写满，总分就能稳超及格线！
-        </p>
-        <button onclick="switchMode('mistakes')" style="margin-right: 10px;">巩固错题</button>
-        <button onclick="switchMode('mock')" style="background:#444;">再考一次</button>
+    <div class="modal-sec">
+      <h3>2. 播放与跟读偏好</h3>
+      <div class="form-grid">
+        <div class="form-row">
+          <label>留白停顿时长倍数</label>
+          <select class="text-in" id="selEchoRatio">
+            <option value="1.2">1.2× 原句时长</option>
+            <option value="1.35" selected>1.35× 原句时长（推荐）</option>
+            <option value="1.6">1.6× 原句时长</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>播完自动切下一句</label>
+          <button class="btn btn-sm" id="btnAutoNext" style="justify-content:center;height:36px;">自动切下一句: 关</button>
+        </div>
+      </div>
+      <div class="form-grid" style="margin-top:4px;">
+        <div class="form-row">
+          <label>兜底男声 (en-US)</label>
+          <select class="text-in" id="selVoiceM"></select>
+        </div>
+        <div class="form-row">
+          <label>兜底女声 (en-US)</label>
+          <select class="text-in" id="selVoiceF"></select>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:4px;">
+        <button class="btn btn-sm" id="btnTestVoiceM">试听男声</button>
+        <button class="btn btn-sm" id="btnTestVoiceF">试听女声</button>
+      </div>
     </div>
 
-    <script>
-        // 黄金100题库：完全基于《2026年成考专升本政治黄金考点汇编》严谨提取
-        const database = [
-            // --- 第一部分：马哲原理 (1-30) ---
-            { q: "全部哲学，特别是近代哲学的重大的基本问题是？", o: ["物质和意识的关系问题", "人与自然的关系问题", "主观与客观的关系问题", "思维与存在的关系问题"], a: 3, e: "恩格斯明确指出：全部哲学，特别是近代哲学的重大的基本问题，是思维和存在的关系问题。" },
-            { q: "划分唯物主义和唯心主义的唯一标准是？", o: ["是否承认世界的可知性", "对思维和存在何者为第一性问题的不同回答", "是否承认世界的运动", "是否承认物质的统一性"], a: 1, e: "思维和存在谁是第一性（即谁决定谁），是划分唯物主义和唯心主义的根本/唯一标准。" },
-            { q: "马克思主义哲学最显著的特征是？", o: ["科学性", "革命性", "实践性", "阶级性"], a: 2, e: "马哲有四个特征，其中实践性是首要的、最基本的、最显著的特征。" },
-            { q: "物质的唯一特性是？", o: ["运动性", "客观实在性", "可知性", "时空广延性"], a: 1, e: "列宁的物质定义指出，物质是不依赖于意识又能为意识所反映的客观实在。其唯一特性就是客观实在性。" },
-            { q: "物质的根本属性是？", o: ["静止", "客观实在性", "运动", "发展"], a: 2, e: "客观实在性是唯一特性，而运动是物质的根本属性和基本存在形式。" },
-            { q: "唯物辩证法的实质和核心是？", o: ["质量互变规律", "否定之否定规律", "对立统一规律", "联系和发展规律"], a: 2, e: "对立统一规律（即矛盾规律）是唯物辩证法的实质和核心，它揭示了事物发展的内在动力。" },
-            { q: "事物发展的动力和源泉是？", o: ["矛盾", "运动", "联系", "实践"], a: 0, e: "辩证法认为，矛盾是普遍存在的，矛盾（即对立统一）是推动事物发展的动力和源泉。" },
-            { q: "区分量变和质变的根本标志是？", o: ["事物变化是否迅速", "事物变化是否显著", "事物的变化是否超出度的范围", "事物变化是否有新事物产生"], a: 2, e: "量变和质变的界限在于“度”。超出度的范围就是质变，在度的范围内就是量变。" },
-            { q: "“前途是光明的，道路是曲折的”体现了哪个哲学规律？", o: ["质量互变规律", "否定之否定规律", "对立统一规律", "必然与偶然规律"], a: 1, e: "否定之否定规律揭示了事物发展的趋势和道路是前进性与曲折性的统一。" },
-            { q: "检验真理的唯一标准是？", o: ["马列主义", "大多数人的意见", "客观事物", "实践"], a: 3, e: "马克思主义强调，实践是检验真理的唯一标准。主观和客观不能自己检验自己，只能靠实践这根桥梁。" },
-            { q: "认识的本质是？", o: ["大脑对客观世界的被动接受", "主体在实践基础上对客体的能动反映", "人对先天知识的回忆", "客观精神在人脑中的显现"], a: 1, e: "辩证唯物主义认识论认为，认识是主体在实践基础上对客体的能动反映。" },
-            { q: "社会历史观的基本问题是？", o: ["生产力和生产关系的关系问题", "社会存在与社会意识的关系问题", "经济基础和上层建筑的关系问题", "人与自然的关系问题"], a: 1, e: "社会历史观的基本问题是社会存在与社会意识的关系问题。这也是划分唯物史观和唯心史观的标准。" },
-            { q: "社会发展的根本动力是？", o: ["阶级斗争", "科学技术", "社会基本矛盾", "人民群众"], a: 2, e: "社会基本矛盾（生产力与生产关系、经济基础与上层建筑的矛盾）是社会发展的根本动力。" },
-            { q: "在生产方式中，起决定作用的是？", o: ["生产关系", "劳动者", "生产力", "劳动资料"], a: 2, e: "考纲指出，生产方式是生产力和生产关系的统一。在生产方式的矛盾统一体中，生产力决定着生产关系。" },
-            { q: "阶级社会发展的直接动力是？", o: ["社会基本矛盾", "阶级斗争", "科学技术", "社会改革"], a: 1, e: "在阶级社会中，阶级斗争是社会发展的直接动力。" },
-            { q: "历史的真正创造者是？", o: ["杰出人物", "英雄豪杰", "统治阶级", "人民群众"], a: 3, e: "历史唯物主义认为，人民群众是历史的创造者，是物质财富、精神财富的创造者和社会变革的决定力量。" },
-            { q: "时间和空间是物质运动的？", o: ["根本属性", "存在形式", "唯一特性", "内在本质"], a: 1, e: "时间和空间是物质运动的存在形式。时间具有一维性，空间具有三维性。" },
-            { q: "意识的能动作用最突出的表现在它可以？", o: ["创造客观物质", "改变客观规律", "指导实践改造客观世界", "不受客观条件制约"], a: 2, e: "意识的能动作用表现在目的性、创造性、调控性，最突出的表现是指导实践改造客观世界。" },
-            { q: "上层建筑的核心是？", o: ["政治法律思想", "道德和宗教", "国家政权", "哲学"], a: 2, e: "上层建筑包括思想上层建筑和政治上层建筑。在国家、政党、法律等中，国家政权是核心。" },
-            { q: "真理的绝对性和相对性是？", o: ["两个不同的真理", "同一个真理的两种属性", "真理与谬误的界限", "唯心主义的观点"], a: 1, e: "任何真理都既是绝对的，又是相对的，是绝对性与相对性的统一（同一个真理的两重属性）。" },
-            { q: "对立统一规律提供的人们认识和改造世界的根本方法是？", o: ["阶级分析方法", "矛盾分析方法", "历史分析方法", "系统分析方法"], a: 1, e: "对立统一规律揭示了事物联系的根本内容和动力，提供了根本方法——矛盾分析方法。" },
-            { q: "事物的性质主要由什么决定？", o: ["主要矛盾", "次要矛盾", "矛盾的主要方面", "矛盾的次要方面"], a: 2, e: "事物的性质是由主要矛盾的主要方面所规定的。" },
-            { q: "认识过程的两次飞跃是？", o: ["从感性到理性，从理性到实践", "从实践到认识，从认识到理论", "从物质到精神，从精神到物质", "从具体到抽象，从抽象到具体"], a: 0, e: "认识过程的两次飞跃：第一次是从感性认识到理性认识，第二次是从理性认识到实践。" },
-            { q: "在人类社会发展中起决定作用的因素是？", o: ["地理环境", "人口因素", "生产方式", "阶级斗争"], a: 2, e: "自然环境和人口是必要条件，但物质资料的生产方式才是人类社会存在和发展的基础，起决定作用。" },
-            { q: "整个社会意识的核心是？", o: ["艺术与道德", "宗教与哲学", "自然科学与逻辑学", "社会意识形态（即思想上层建筑）"], a: 3, e: "根据考纲，进入上层建筑并反映经济基础的社会意识形态（也称思想上层建筑），是整个社会意识的核心。" },
-            { q: "正确发挥主观能动性的前提是？", o: ["掌握科学理论", "从一切实际出发，尊重客观规律", "具有坚强的意志", "有丰富的经验"], a: 1, e: "主观能动性的发挥必须建立在尊重客观规律的基础上，前提是从一切实际出发。" },
-            { q: "唯心史观的根本缺陷是？", o: ["承认阶级斗争", "否认社会意识的反作用", "否认人民群众创造历史的决定作用", "否认英雄人物的作用"], a: 2, e: "唯心史观只看精神动因，把历史看成是少数杰出人物创造的，根本缺陷之一就是否认广大人民群众创造历史的决定作用。" },
-            { q: "任何科学真理都不能穷尽对事物的认识，这说明真理具有？", o: ["绝对性", "客观性", "相对性", "全面性"], a: 2, e: "真理的相对性是指人的认识在广度和深度上都是有限度的，是近似性的。" },
-            { q: "“透过现象看本质”说明？", o: ["现象是假象", "现象与本质是对立统一的", "现象不需要研究", "本质是无法认识的"], a: 1, e: "现象是入门的向导，把现象和本质区分并联系起来，体现了对立统一，需要透过现象去认识本质。" },
-            { q: "改革在社会发展中的作用是？", o: ["改变社会根本制度", "解决社会基本矛盾，推动社会进步", "阶级社会发展的直接动力", "取代社会革命"], a: 1, e: "改革可以在一定程度上解决社会基本矛盾，促进生产力发展，推动社会进步。我国的改革是社会主义制度的自我完善。" },
+    <div class="modal-sec">
+      <h3>3. 添加自定义句子（看剧/播客收集的好句）</h3>
+      <div class="form-row">
+        <label>英文原句 *</label>
+        <input class="text-in" id="cText" placeholder="例：I shouldn't have said that out loud." />
+      </div>
+      <div class="form-grid">
+        <div class="form-row">
+          <label>中文意思</label>
+          <input class="text-in" id="cZh" placeholder="可选" />
+        </div>
+        <div class="form-row">
+          <label>音标 / 口语备注</label>
+          <input class="text-in" id="cIpa" placeholder="可选" />
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <select class="mini-select" id="cSpeaker" style="height:34px;">
+          <option value="M">男声 (M)</option>
+          <option value="F">女声 (F)</option>
+        </select>
+        <button class="btn btn-primary btn-sm" id="btnAddCustom" style="height:34px;">添加到左侧列表</button>
+      </div>
+    </div>
 
-            // --- 第二部分：毛泽东思想与中特理论 (31-50) ---
-            { q: "马克思主义中国化时代化的第一个重大理论成果是？", o: ["邓小平理论", "科学发展观", "毛泽东思想", "新时代中国特色社会主义思想"], a: 2, e: "毛泽东思想是马克思主义中国化时代化的第一个重大理论成果。" },
-            { q: "毛泽东思想活的灵魂不包括？", o: ["实事求是", "群众路线", "独立自主", "武装斗争"], a: 3, e: "毛泽东思想活的灵魂是三个：实事求是、群众路线、独立自主。武装斗争是新民主主义革命的三大法宝之一。" },
-            { q: "毛泽东思想的精髓是？", o: ["实事求是", "群众路线", "独立自主", "武装斗争"], a: 0, e: "实事求是是毛泽东思想的基本点，是精髓，也是中国共产党的思想路线。" },
-            { q: "新民主主义革命的核心问题是？", o: ["农民问题", "武装斗争", "无产阶级的领导权", "统一战线"], a: 2, e: "无产阶级的领导是新民主主义革命区别于旧民主主义革命的根本标志，是核心问题。" },
-            { q: "中国革命的首要对象是？", o: ["封建主义", "帝国主义", "官僚资本主义", "民族资本主义"], a: 1, e: "帝国主义是中国革命的首要对象，是中国人民第一个和最凶恶的敌人。" },
-            { q: "新民主主义革命的最基本动力是？", o: ["无产阶级", "农民阶级", "城市小资产阶级", "民族资产阶级"], a: 0, e: "中国无产阶级是革命的领导阶级，是最进步的阶级，是中国革命最基本的动力。农民是主力军。" },
-            { q: "中国革命的三大法宝是？", o: ["统一战线、武装斗争、党的建设", "实事求是、群众路线、独立自主", "理论联系实际、密切联系群众、批评与自我批评", "工人、农民、小资产阶级"], a: 0, e: "毛泽东总结的新民主主义革命三大法宝：统一战线、武装斗争、党的建设。" },
-            { q: "人民军队建军之本、强军之魂是？", o: ["全心全意为人民服务", "坚持中国共产党对军队的绝对领导", "政治工作", "三大纪律八项注意"], a: 1, e: "坚持党对军队的绝对领导是最根本原则，是建军之本、强军之魂。" },
-            { q: "对资本主义工商业社会主义改造采取的创举性方法是？", o: ["无偿没收", "和平赎买", "强行合营", "统购统销"], a: 1, e: "用和平赎买的方法改造资本主义工商业，是中国共产党的一个伟大创举。" },
-            { q: "党在过渡时期总路线的“主体”是？", o: ["农业的社会主义改造", "手工业的改造", "资本主义工商业的改造", "逐步实现社会主义工业化"], a: 3, e: "党在过渡时期的总路线是“一化三改”，“一化”（社会主义工业化）是主体。" },
-            { q: "邓小平理论首要的基本的理论问题是？", o: ["什么是社会主义，怎样建设社会主义", "建设什么样的党，怎样建设党", "实现什么样的发展，怎样发展", "什么是现代化，怎样实现现代化"], a: 0, e: "邓小平理论的首要基本理论问题是“什么是社会主义，怎样建设社会主义”。" },
-            { q: "社会主义的根本任务是？", o: ["消灭剥削", "实现共同富裕", "发展生产力", "消除两极分化"], a: 2, e: "社会主义的本质是解放和发展生产力...其中发展生产力是社会主义的根本任务。" },
-            { q: "邓小平提出“一国两制”构想，其核心是？", o: ["两制并存", "高度自治", "坚持一个中国", "和平统一"], a: 2, e: "坚持一个中国是“和平统一，一国两制”的核心，是发展两岸关系和实现和平统一的基础。" },
-            { q: "“三个代表”重要思想创造性地回答了？", o: ["什么是社会主义", "怎样建设社会主义", "建设什么样的党、怎样建设党", "实现什么样的发展"], a: 2, e: "“三个代表”创造性地回答了“建设什么样的党、怎样建设党”的重大问题。" },
-            { q: "党执政兴国的第一要务是？", o: ["改革", "发展", "稳定", "创新"], a: 1, e: "“三个代表”重要思想指出，必须把发展作为党执政兴国的第一要务。" },
-            { q: "科学发展观的第一要义是？", o: ["以人为本", "发展", "全面协调可持续", "统筹兼顾"], a: 1, e: "科学发展观：第一要义是发展，核心立场是以人为本，基本要求是全面协调可持续，根本方法是统筹兼顾。" },
-            { q: "科学发展观的核心立场是？", o: ["发展", "以人为本", "统筹兼顾", "绿色环保"], a: 1, e: "以人为本是科学发展观的核心立场，坚持全心全意为人民服务。" },
-            { q: "新民主主义革命的根本目的是？", o: ["推翻三座大山", "建立新中国", "从根本上解放被束缚的生产力", "实现共产主义"], a: 2, e: "直接目标是推翻三座大山，根本目的是改变旧的生产关系和上层建筑，从根本上解放被束缚的生产力。" },
-            { q: "标志着社会主义基本制度在我国初步确立的事件是？", o: ["新中国成立", "土地改革完成", "第一届全国人大召开", "1956年社会主义改造基本完成"], a: 3, e: "1956年社会主义改造基本完成，标志着社会主义基本制度确立，我国进入社会主义初级阶段。" },
-            { q: "决定当代中国命运的关键一招是？", o: ["武装斗争", "改革开放", "科技创新", "社会革命"], a: 1, e: "改革开放是决定当代中国命运的关键一招，也是实现中华民族伟大复兴的关键一招。" },
+    <div class="modal-sec">
+      <h3>4. 学习进度备份与快捷键</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <button class="btn btn-sm" id="btnExportData">导出进度 JSON</button>
+        <label class="btn btn-sm" style="margin:0;">导入进度 JSON<input type="file" id="importJsonInput" accept="application/json" class="hidden" /></label>
+      </div>
+      <div style="font-size:12px;color:var(--ink-3);line-height:1.8;">
+        <span class="kbd">Space</span> 播放/停止 ·
+        <span class="kbd">R</span> 录音 ·
+        <span class="kbd">C</span> A/B对比 ·
+        <span class="kbd">S</span> 0.75×慢速 ·
+        <span class="kbd">←/→</span> 上下切句 ·
+        <span class="kbd">V</span> 切换三层视图 ·
+        <span class="kbd">L</span> 跟读留白
+      </div>
+    </div>
+  </div>
+</div>
 
-            // --- 第三部分：习近平新时代思想 (51-100) ---
-            { q: "习近平新时代中国特色社会主义思想创立的时代背景不包括？", o: ["世界百年未有之大变局", "中华民族伟大复兴进入关键时期", "科学社会主义在21世纪的中国焕发新的生机", "和平与发展不再是时代主题"], a: 3, e: "和平与发展仍然是时代主题。大背景主要是百年未有之大变局、民族复兴关键期等。" },
-            { q: "“两个结合”是指把马克思主义基本原理同中国具体实际相结合、同（ ）相结合？", o: ["时代特征", "中华优秀传统文化", "中国历史", "科学社会主义"], a: 1, e: "“两个结合”是马克思主义中国化时代化的最大法宝：同中国具体实际相结合、同中华优秀传统文化相结合。" },
-            { q: "新时代我国社会的主要矛盾是人民日益增长的美好生活需要和（ ）之间的矛盾？", o: ["落后的社会生产", "不平衡不充分的发展", "落后的农业国现实", "社会生产力相对低下"], a: 1, e: "十九大明确指出，新时代社会主要矛盾转化为人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾。" },
-            { q: "中国特色社会主义最本质的特征是？", o: ["人民当家作主", "共同富裕", "中国共产党领导", "全面依法治国"], a: 2, e: "明确中国特色社会主义最本质的特征是中国共产党领导，最大优势也是中国共产党领导。" },
-            { q: "全面深化改革的总目标是完善和发展中国特色社会主义制度，推进（ ）现代化？", o: ["经济体制和政治体制", "国家治理体系和治理能力", "科学技术和国防", "社会治理体系"], a: 1, e: "全面深化改革总目标：完善和发展中国特色社会主义制度、推进国家治理体系和治理能力现代化。" },
-            { q: "引领发展的第一动力是？", o: ["协调", "绿色", "创新", "开放"], a: 2, e: "新发展理念中，创新是引领发展的第一动力。" },
-            { q: "新发展格局是以（ ）为主体、国内国际双循环相互促进？", o: ["国际大循环", "国内大循环", "区域经济", "进出口贸易"], a: 1, e: "构建新发展格局：以国内大循环为主体、国内国际双循环相互促进。" },
-            { q: "中国式现代化的本质要求首要的是？", o: ["实现高质量发展", "坚持中国共产党领导", "丰富人民精神世界", "创造人类文明新形态"], a: 1, e: "本质要求的第一句话就是：坚持中国共产党领导。" },
-            { q: "全面建设社会主义现代化国家的首要任务是？", o: ["高质量发展", "科技自立自强", "共同富裕", "绿色发展"], a: 0, e: "高质量发展是全面建设社会主义现代化国家的首要任务，是执政兴国的第一要务。" },
-            { q: "社会主义民主政治的本质属性是？", o: ["人民当家作主", "全过程人民民主", "民主集中制", "多党合作"], a: 1, e: "全过程人民民主是社会主义民主政治的本质属性，是最广泛、最真实、最管用的民主。" },
-            { q: "跳出历史周期率的“第二个答案”是？", o: ["人民监督", "自我革命", "依法治国", "从严治党"], a: 1, e: "毛泽东给出的第一个答案是让人民监督政府。习近平给出了第二个答案是党的自我革命。" },
-            { q: "全面从严治党，基础在全面，关键在严，要害在（ ）？", o: ["管", "治", "惩", "教"], a: 1, e: "全面从严治党，基础在全面，关键在严，要害在治。" },
-            { q: "新时代党的建设的统领是？", o: ["思想建设", "组织建设", "政治建设", "作风建设"], a: 2, e: "党的政治建设是党的根本性建设，新时代党的建设必须以党的政治建设为统领。" },
-            { q: "我国的根本政治制度是？", o: ["人民民主专政", "人民代表大会制度", "多党合作和政治协商制度", "民族区域自治制度"], a: 1, e: "我国的政体（根本政治制度）是人民代表大会制度。" },
-            { q: "实现中华民族伟大复兴的中国梦，本质是国家富强、民族振兴和（ ）？", o: ["经济腾飞", "世界和平", "人民幸福", "社会稳定"], a: 2, e: "中国梦的本质是国家富强、民族振兴、人民幸福。" },
-            { q: "中国特色社会主义事业总体布局是？", o: ["四个全面", "五位一体", "三步走", "两个一百年"], a: 1, e: "总体布局是“五位一体”（经济、政治、文化、社会、生态），战略布局是“四个全面”。" },
-            { q: "统筹发展和安全，解决动力问题的是发展，解决保障问题的是？", o: ["安全", "法治", "改革", "创新"], a: 0, e: "发展解决动力问题，安全解决保障问题。发展是最大的安全。" },
-            { q: "总体国家安全观的首要任务（根本）是？", o: ["维护经济安全", "维护人民安全", "维护政治安全", "维护国土安全"], a: 2, e: "考纲明确：必须把维护政治安全作为应对各领域安全风险挑战的首要任务。政治安全是国家安全的根本。" },
-            { q: "中国特色大国外交的底色和新时代中国外交的基本原则是坚持走（ ）？", o: ["结盟道路", "霸权道路", "和平发展道路", "单边主义道路"], a: 2, e: "坚持走和平发展道路是新时代中国外交的基本原则。" },
-            { q: "反腐败斗争要一体推进不敢腐、不能腐和（ ）？", o: ["不愿腐", "不想腐", "不敢贪", "不易腐"], a: 1, e: "坚持不敢腐（震慑）、不能腐（制度约束）、不想腐（思想觉悟）一体推进。" },
-            { q: "解决台湾问题、实现祖国完全统一的最佳方式是？", o: ["武力统一", "和平统一、一国两制", "维持现状", "两岸协商"], a: 1, e: "“和平统一、一国两制”是实现两岸统一的最佳方式，但决不承诺放弃使用武力。" },
-            { q: "生态文明建设的核心理念是？", o: ["人定胜天", "先污染后治理", "绿水青山就是金山银山", "无为而治"], a: 2, e: "“绿水青山就是金山银山”是生态文明建设的核心理念。" },
-            { q: "全面依法治国的总抓手是？", o: ["建设中国特色社会主义法治体系", "依宪治国", "严格执法", "全民守法"], a: 0, e: "建设中国特色社会主义法治体系是全面推进依法治国的总抓手。" },
-            { q: "中国共产党的根本政治立场是？", o: ["人民立场", "无产阶级立场", "国家立场", "民族立场"], a: 0, e: "江山就是人民，人民就是江山。人民立场是中国共产党的根本政治立场。" },
-            { q: "最大的民生工程是？", o: ["教育", "住房", "就业", "医疗"], a: 2, e: "就业是最基本的民生，是最大的民生工程、民心工程。" },
-            { q: "共建“一带一路”追求的是发展，崇尚的是（ ）？", o: ["竞争", "主导", "共赢", "垄断"], a: 2, e: "共建“一带一路”追求的是发展，崇尚的是共赢，传递的是希望。" },
-            { q: "全面建设社会主义现代化国家的基础性、战略性支撑是？", o: ["农业、农村、农民", "教育、科技、人才", "改革、发展、稳定", "国防、军队、安全"], a: 1, e: "二十大报告重磅论断：教育、科技、人才是全面建设社会主义现代化国家的基础性、战略性支撑。" },
-            { q: "文化自信是一个国家、一个民族发展中最基本、最深沉、（ ）的力量？", o: ["最广泛", "最持久", "最直接", "最革命"], a: 1, e: "文化自信是更基础、更广泛、更深厚、最持久的力量。" },
-            { q: "中国式现代化的重要特征和中国特色社会主义的本质要求是？", o: ["共同富裕", "高速增长", "科技创新", "社会治理"], a: 0, e: "共同富裕是中国特色社会主义的本质要求，是中国式现代化的重要特征。" },
-            { q: "人类命运共同体理念的核心是建设持久和平、普遍安全、共同繁荣、开放包容和（ ）的世界？", o: ["高速发展", "清洁美丽", "消除贫困", "多元竞争"], a: 1, e: "建设清洁美丽的世界是构建人类命运共同体的五大核心内涵之一。" },
-            { q: "贯彻新时代党的组织路线，要以（ ）为重点？", o: ["组织体系建设", "干部队伍建设", "人才工作", "纪律建设"], a: 0, e: "考纲明确：贯彻新时代党的组织路线，以组织体系建设为重点，建设高素质专业化干部队伍。" },
-            { q: "加强和创新社会治理的核心是？", o: ["政府主导", "维护人民群众根本利益", "多元参与", "法治建设"], a: 1, e: "社会治理以维护人民群众根本利益为核心，打造共建共治共享的格局。" },
-            { q: "社会主义法治的最根本保证是？", o: ["人民当家作主", "党的领导", "科学立法", "公正司法"], a: 1, e: "党的领导是中国特色社会主义最本质的特征，也是法治的最根本保证。" },
-            { q: "打赢关键核心技术攻坚战，首要任务是？", o: ["增加科研经费", "加快实现“卡脖子”关键核心技术突破", "引进国外技术", "培养大学生"], a: 1, e: "首要任务是加快实现“卡脖子”关键核心技术突破，把科技命脉掌握在自己手中。" },
-            { q: "民族团结是我国各族人民的生命线，（ ）是民族团结之本。", o: ["经济发展", "中华民族共同体意识", "社会稳定", "文化认同"], a: 1, e: "考纲明确指出：中华民族共同体意识是民族团结之本。" },
-            { q: "在意识形态领域，必须坚持（ ）的根本制度？", o: ["马克思主义指导地位", "百花齐放", "西方文化融合", "传统文化主导"], a: 0, e: "坚持马克思主义在意识形态领域指导地位的根本制度是文化建设的有力保障。" },
-            { q: "立党为公、执政为民的本质要求是？", o: ["经济建设", "增进民生福祉", "科技创新", "国防建设"], a: 1, e: "增进民生福祉是坚持立党为公、执政为民的本质要求，是发展的根本目的。" },
-            { q: "面对世界新动荡变革期，中国方案是？", o: ["结盟对抗", "脱钩断链", "推动构建人类命运共同体", "贸易保护"], a: 2, e: "推动构建人类命运共同体是中国应对百年变局、解决人类问题的中国方案。" },
-            { q: "新时代强军目标的灵魂是？", o: ["能打胜仗", "作风优良", "听党指挥", "科技强军"], a: 2, e: "听党指挥是灵魂，能打胜仗是核心，作风优良是保证。" },
-            { q: "我国的国体是？", o: ["人民民主专政", "人民代表大会制度", "基层群众自治", "政治协商制度"], a: 0, e: "国体是工人阶级领导的、以工农联盟为基础的人民民主专政；政体是人民代表大会制度。" },
-            { q: "全面依法治国必须坚持依法治国和（ ）相结合？", o: ["以德治国", "以言代法", "严刑峻法", "人治"], a: 0, e: "坚持依法治国和以德治国相结合是中国特色社会主义法治道路的基本原则之一。" },
-            { q: "我国社会保障体系的根本出发点和落脚点是？", o: ["经济增长", "社会稳定", "促进社会公平、增进民生福祉", "减轻企业负担"], a: 2, e: "我国社保体系把增进民生福祉、促进社会公平作为根本出发点和落脚点。" },
-            { q: "构建高水平社会主义市场经济体制的关键是处理好？", o: ["国内和国际的关系", "政府和市场的关系", "生产和分配的关系", "工业和农业的关系"], a: 1, e: "关键是处理好政府和市场的关系，使市场在资源配置中起决定性作用，更好发挥政府作用。" },
-            { q: "“一国两制”的最高原则是？", o: ["高度自治", "保持资本主义制度不变", "维护国家主权、安全、发展利益", "港人治港"], a: 2, e: "维护国家主权、安全、发展利益是“一国两制”方针的最高原则。" },
-            { q: "中国共产党区别于其他政党的显著标志是？", o: ["理论联系实际", "密切联系群众", "勇于自我革命", "批评与自我批评"], a: 2, e: "勇于自我革命是中国共产党区别于其他政党的显著标志，也是最大优势。" },
-            { q: "实现碳达峰碳中和是一场广泛而深刻的？", o: ["技术变革", "经济社会系统性变革", "国际外交博弈", "能源短缺危机"], a: 1, e: "推进“双碳”工作是一场广泛而深刻的经济社会系统性变革。" },
-            { q: "爱国统一战线的关键是坚持？", o: ["求同存异", "消灭阶级", "同化思想", "武装斗争"], a: 0, e: "统战工作的关键是要坚持求同存异，找到最大公约数，画出最大同心圆。" },
-            { q: "国家治理体系和治理能力现代化的关键是？", o: ["经济体制改革", "党的领导制度建设", "法治体系建设", "社会保障建设"], a: 1, e: "考纲指出：党的领导制度体系是中国特色社会主义制度体系的核心，是治理体系现代化的关键。" },
-            { q: "实施乡村振兴战略的总目标是？", o: ["农业农村现代化", "产业兴旺", "农民增收", "城乡一体化"], a: 0, e: "考纲明确规定：实施乡村振兴战略的总目标是农业农村现代化。总方针是坚持农业农村优先发展。" },
-            { q: "新时代中国特色社会主义思想，是中华文化和中国精神的（ ）？", o: ["历史缩影", "时代精华", "完美复刻", "西方演化"], a: 1, e: "习近平新时代中国特色社会主义思想是中华文化和中国精神的时代精华。" }
-        ];
+<!-- Mobile Bottom Dock -->
+<div class="mobile-dock" id="mobileDock">
+  <button class="btn btn-primary" id="mPlay">播放</button>
+  <button class="btn" id="mSlow">0.75×</button>
+  <button class="btn btn-rec" id="mRec">录音</button>
+  <button class="btn btn-ab" id="mAB">对比</button>
+  <button class="btn" id="mNext">下句</button>
+</div>
 
-        let currentMode = 'seq';
-        let currentQuestionIndex = 0;
-        let score = 0;
-        let mistakes = new Set();
-        let mockQuestions = [];
+<div class="toast" id="toast"></div>
 
-        const questionText = document.getElementById('question-text');
-        const optionsContainer = document.getElementById('options-container');
-        const expBox = document.getElementById('explanation');
-        const expText = document.getElementById('exp-text');
-        const progressText = document.getElementById('progress');
-        const scoreDisplay = document.getElementById('score-display');
-        const btnNext = document.getElementById('btn-next');
-        const btnPrev = document.getElementById('btn-prev');
-        const btnSubmit = document.getElementById('btn-submit');
-        const quizContainer = document.getElementById('quiz-container');
-        const resultScreen = document.getElementById('result-screen');
-        const mistakeCountText = document.getElementById('mistake-count');
+<!-- Embedded Base64 Audio Pack Slot (auto-populated by build_audio_pack.py) -->
+<script>
+window.__AUDIO_PACK__ = /*__AUDIO_PACK_START__*/{}/*__AUDIO_PACK_END__*/;
+</script>
 
-        function switchMode(mode) {
-            currentMode = mode;
-            document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
-            document.getElementById('btn-' + mode).classList.add('active');
+<script>
+const CORE_ITEMS = [{"id":"s01","kind":"sentence","num":"01","category":"weak","title":"基础节奏 · 弱读 /ə/ · 闪音 · 陈述句降调","speaker":"M","voiceEdge":"en-US-AndrewMultilingualNeural","rateEdge":"-4%","display":"I want to get a cup of water for the trip.","ttsText":"I wanna get a cup of water for the trip.","elevenPrompt":"[casual, natural pace] I wanna get a cup of water for the TRIP.","elevenNote":"确保 want to 读成自然的 /wɑːnə/，get a / water 为轻快闪音，句尾 trip 果断降调。","ipa":"/aɪ ˈwɑːnə ˈɡɛɾə ˈkʌpəv ˈwɔːɾər fər ðə ˈtrɪp/","rhythm":"I  WANT-tə  |  GET-ə  |  CUP-əv  |  WAW-dər  |  fər-ðə ↘TRIP","ruleTags":["弱读 /ə/","闪音 /ɾ/","辅元连读","陈述句降调"],"zh":"我想为这趟出行弄杯水。","contour":{"label":"陈述句降调（末词落低）","points":[[6,48],[18,28],[34,36],[50,30],[68,38],[82,24],[94,82]],"focus":[{"x":82,"y":24,"label":"TRIP ↘"}]},"chunks":[{"text":"I","style":"weak","ipa":"/aɪ/","tags":["起拍"],"tip":"轻起拍，不要给主语过多时长，音高保持中偏低。"},{"text":"want to","style":"stress","ipa":"/ˈwɑːnə/","tags":["重读","缩略 wanna"],"tip":"核心拍点落在 want；休闲美音里 want to 合并成 /ˈwɑːnə/，稳重表达时也不要把第一个 /t/ 单独爆破。"},{"text":"get a","style":"link","ipa":"/ˈɡɛɾə/","tags":["重读","闪音 /ɾ/","辅元连读"],"tip":"/t/ 夹在两个元音之间，舌尖轻弹一下上齿龈形成美音闪音 /ɾ/，连成一串。"},{"text":"cup of","style":"link","ipa":"/ˈkʌpəv/","tags":["重读","弱读 /ə/","辅元连读"],"tip":"of 从强读 /ɒv/ 弱化为 /əv/，并与 cup 的 /p/ 拼在一起；后接 w 时 /v/ 轻触下唇带过即可。"},{"text":"water","style":"stress","ipa":"/ˈwɔːɾər/","tags":["重读","闪音 /ɾ/","卷舌"],"tip":"美音词中 /t/ 闪音化为 /ɾ/，部分地区元音偏 /ɑː/；词尾 /ər/ 放松带出轻微卷舌。"},{"text":"for the","style":"weak","ipa":"/fər ðə/","tags":["弱读 /ə/"],"tip":"两个功能词都尽量轻快贴着下一拍滑过去，the 在辅音 t 前读 /ðə/。"},{"text":"trip.","style":"nuclear","arrow":"↘","ipa":"/ˈtrɪp/","tags":["调核降调","松短 /ɪ/","/tr/ 轻擦"],"tip":"整句调核：轻微抬高后利落降到底。保持 /ɪ/ 放松短促，别拖成 /iː/，也别带着试探感在句尾上挑。"}],"checks":["to / a / of / for / the 五个小词有没有全部弱化轻带？","get a 与 water 的 t 听起来是轻弹的闪音，而非生硬爆破吗？","句末 trip 是否同时保持短松 /ɪ/ 和干脆的降调？"]},{"id":"s02","kind":"sentence","num":"02","category":"ending","title":"-s/-es 三种读音 · /ɪ/ vs /iː/ · 列举语调","speaker":"F","voiceEdge":"en-US-AvaMultilingualNeural","rateEdge":"-4%","display":"He checks his emails, washes the dishes, and brings back three bags.","ttsText":"He checks his emails, washes the dishes, and brings back three bags.","elevenPrompt":"[natural, crisp conversational pace] He checks his emails, washes the dishes, [pause] and brings back THREE bags.","elevenNote":"前两项 emails、dishes 用自然未完微升调，最后一项 bags 稳稳落下。","ipa":"/hi ˈtʃɛksɪz ˈiːmeɪlz | ˈwɑːʃɪz ðə ˈdɪʃɪz | ən ˈbrɪŋz ˈbæk ˈθriː ˈbæɡz/","rhythm":"he CHECK-siz ↗E-mailz  |  WASH-iz ðə ↗DISH-iz  |  ən BRINGZ BACK THREE ↘BAGZ","ruleTags":["-s/-es 三音","省 h 连读","/ɪ/ vs /iː/","列举语调"],"zh":"他查收邮件、洗完盘子，然后带回了三个袋子。","contour":{"label":"列举三件套：↗, ↗, ↘","points":[[5,56],[16,42],[28,62],[36,24],[48,54],[60,22],[74,48],[84,30],[95,84]],"focus":[{"x":36,"y":24,"label":"emails ↗"},{"x":60,"y":22,"label":"dishes ↗"},{"x":84,"y":30,"label":"bags ↘"}]},"chunks":[{"text":"He","style":"weak","ipa":"/hi/","tags":["紧长 /iː/"],"tip":"轻起拍，元音偏紧但不必拉得太重。"},{"text":"checks his","style":"link","ipa":"/ˈtʃɛksɪz/","tags":["-s /s/","省 h 连读","松短 /ɪ/"],"tip":"checks 以清辅音 /k/ 结尾读 /s/（不加音节）；非重读 his 脱落 /h/，直接拼成 /ˈtʃɛksɪz/。"},{"text":"emails,","style":"stress","arrow":"↗","ipa":"/ˈiːmeɪlz/","tags":["-s /z/","紧长 /iː/","列举升调"],"tip":"l 为浊辅音，-s 读 /z/；E- 音节先落在中低处，再顺着 -mails 轻轻上扬提示还没说完。"},{"text":"washes","style":"stress","ipa":"/ˈwɑːʃɪz/","tags":["-es /ɪz/ (+1音节)"],"tip":"嘶嘶音 /ʃ/ 后必须加音节读 /ɪz/（美音常偏 /əz/），两个音节节奏匀称。"},{"text":"the","style":"weak","ipa":"/ðə/","tags":["弱读 /ə/"],"tip":"辅音前轻弱带过。"},{"text":"dishes,","style":"stress","arrow":"↗","ipa":"/ˈdɪʃɪz/","tags":["-es /ɪz/ (+1音节)","松短 /ɪ/","列举升调"],"tip":"同样加音节 /ɪz/；第一音节是放松短促的 /ɪ/，从 dish 到 -es 顺势上扬。"},{"text":"and","style":"weak","ipa":"/ən/","tags":["弱读 /ə/","省 d"],"tip":"弱读成 /ən/，省去词尾 /d/，贴紧下一个动词。"},{"text":"brings","style":"stress","ipa":"/ˈbrɪŋz/","tags":["-s /z/","后鼻音 /ŋ/"],"tip":"先稳住后鼻音 /ŋ/ 再轻振出浊音 /z/，注意元音是松短 /ɪ/。"},{"text":"back","style":"stress","ipa":"/ˈbæk/","tags":["前低 /æ/","清音截短"],"tip":"下巴打开拉低发 /æ/，和前面 checks 的 /ɛ/ 拉开开度；清辅音 /k/ 让元音显得干脆短促。"},{"text":"three","style":"stress","ipa":"/ˈθriː/","tags":["咬舌 /θ/","紧长 /iː/"],"tip":"舌尖轻触上下门牙缝送气（不要死咬），随即迅速后撤卷舌发 /r/，接紧长音 /iː/。"},{"text":"bags.","style":"nuclear","arrow":"↘","ipa":"/ˈbæɡz/","tags":["-s /z/","浊音拉长 /æ/","收尾降调"],"tip":"浊辅音 /ɡ/ 前的 /æ/ 比 back 里的更长一点，-s 读 /z/，整句稳稳降调收束。"}],"checks":["emails / brings / bags 的 -s 是否浊化为 /z/，且只有 washes / dishes 多出音节？","he / emails / three 的紧长 /iː/ 和 his / dishes / brings 的松短 /ɪ/ 拉开了吗？","列举语调是不是做到了前两项微升、最后 bags 果断收降？"]},{"id":"s03","kind":"sentence","num":"03","category":"ending","title":"-ed 三种读音 · 省音与无声除阻 · /æ/ vs /ɛ/","speaker":"M","voiceEdge":"en-US-AndrewMultilingualNeural","rateEdge":"-4%","display":"Last night I packed my bag, called my friend, and waited for a cab.","ttsText":"Last night I packed my bag, called my friend, and waited for a cab.","elevenPrompt":"[natural storytelling] Last night, I packed my bag, called my friend, [pause] and waited for a CAB.","elevenNote":"packed、called 保持单音节不拖出多余元音；waited 自然闪音为两音节。","ipa":"/ˌlæs ˈnaɪɾaɪ ˈpækt maɪ ˈbæɡ | ˈkɔːld maɪ ˈfrɛnd | ən ˈweɪɾɪd fərə ˈkæb/","rhythm":"LAS ↗NIGHT  |  aɪ PACK(t) my ↗BAG  |  CALL(d) my ↗FRIEND  |  ən WAY-did fər-ə ↘CAB","ruleTags":["-ed 三音","省音","无声除阻","/æ/ vs /ɛ/"],"zh":"昨晚我收拾好包、给朋友打了电话，然后等着打车。","contour":{"label":"时间状语微升 + 列举 ↗, ↗, ↘","points":[[6,50],[17,32],[28,50],[39,24],[52,46],[62,22],[74,48],[84,30],[95,84]],"focus":[{"x":17,"y":32,"label":"night ↗"},{"x":39,"y":24,"label":"bag ↗"},{"x":62,"y":22,"label":"friend ↗"},{"x":84,"y":30,"label":"cab ↘"}]},"chunks":[{"text":"Last","style":"stress","ipa":"/læs/","tags":["省 /t/","前低 /æ/"],"tip":"/t/ 夹在 /s/ 和 /n/ 之间，自然省掉直接滑进 night。"},{"text":"night I","style":"link","arrow":"↗","ipa":"/ˈnaɪɾaɪ/","tags":["闪音连读","状语衔接"],"tip":"若一口气连读，night 词尾 /t/ 闪音连向 I；若在 night 后轻微停顿换气，则收住 /t/ 不弹闪音。"},{"text":"packed","style":"stress","ipa":"/ˈpækt/","tags":["-ed /t/","单音节","无声除阻"],"tip":"清辅音 /k/ 后读 /t/（共 1 音节）。后面紧跟鼻音 my 时，舌尖到位停半拍即可，切勿爆破成 pack-te。"},{"text":"my bag,","style":"stress","arrow":"↗","ipa":"/maɪ ˈbæɡ/","tags":["前低 /æ/","列举升调"],"tip":"bag 嘴张大发 /æ/，微升调提示动作还没列举完。"},{"text":"called","style":"stress","ipa":"/ˈkɔːld/","tags":["-ed /d/","单音节","暗 L"],"tip":"浊音 /l/ 后读 /d/（共 1 音节），同样在 my 前做到位停顿即可，别加出多余元音。"},{"text":"my friend,","style":"stress","arrow":"↗","ipa":"/maɪ ˈfrɛnd/","tags":["中前 /ɛ/","列举升调"],"tip":"和前面的 packed / bag 对比：friend 里的 /ɛ/ 嘴型小一号，微微上扬挂住语气。"},{"text":"and","style":"weak","ipa":"/ən/","tags":["弱读 /ə/"],"tip":"轻带过。"},{"text":"waited","style":"stress","ipa":"/ˈweɪɾɪd/","tags":["-ed /ɪd/ (+1音节)","闪音 /ɾ/"],"tip":"词尾原本就是 /t/，碰撞后加音节读 /ɪd/，且中间 /t/ 在美音中变成轻快闪音 /ɾ/。"},{"text":"for a","style":"weak","ipa":"/fərə/","tags":["弱读 /ə/","连读"],"tip":"直接连成轻快两拍 /fərə/。"},{"text":"cab.","style":"nuclear","arrow":"↘","ipa":"/ˈkæb/","tags":["前低 /æ/","浊音结尾","收尾降调"],"tip":"下巴再次拉开读 /æ/，浊音 /b/ 收尾，干脆降落。"}],"checks":["last night 省掉了中间的 t 吗？","packed my / called my 都是利落单音节，没有多念出 -te / -de 尾巴吗？","packed / bag / cab 的 /æ/ 和 friend 的 /ɛ/ 开合度有没有分清？"]},{"id":"s04","kind":"sentence","num":"04","category":"link","title":"融合同化 /d+j/ /t+j/ · would have · 一般疑问与反问","speaker":"F","voiceEdge":"en-US-AvaMultilingualNeural","rateEdge":"-4%","display":"Did you tell him I would have called? Don't you think that's better?","ttsText":"Did you tell him I would have called? Don't you think that's better?","elevenPrompt":"[questioning, warm] Did you tell him I would've called? [pause] Don't you think that's BETTER?","elevenNote":"前句 Yes/No 问句从 called 明显上扬；后句既可温和上扬征求认同，也可试着降调反诘。","ipa":"/ˈdɪdʒə ˈtɛlɪm aɪ wʊdəv ˈkɔːld | ˈdoʊntʃə ˈθɪŋk ðæts ˈbɛɾər/","rhythm":"DID-jə TELL-im aɪ wʊd-əv ↗CALLD  |  DON'T-chə THINK that's ↗BET-ter (或↘)","ruleTags":["融合同化","would have","一般疑问升调","闪音 /ɾ/"],"zh":"你告诉他我本来会打电话的吗？你不觉得那样更好吗？","contour":{"label":"Yes/No 升调 + 征求附和升调","points":[[5,58],[18,52],[34,58],[46,20],[55,58],[68,48],[82,56],[94,20]],"focus":[{"x":46,"y":20,"label":"called ↗"},{"x":94,"y":20,"label":"better ↗"}]},"chunks":[{"text":"Did you","style":"link","ipa":"/ˈdɪdʒə/","tags":["融合同化 /dʒ/","弱读 /ə/"],"tip":"/d/ + /j/ 融合为 /dʒ/，you 弱化为 /jə/，是日常美音里最自然的连读。"},{"text":"tell him","style":"link","ipa":"/ˈtɛlɪm/","tags":["重读","省 h 连读"],"tip":"him 在句中省掉 /h/，直接并入 tell 结尾的 /l/。"},{"text":"I would have","style":"weak","ipa":"/aɪ wʊdəv/","tags":["松短 /ʊ/","弱读缩略"],"tip":"would 元音放松不绷圆；would have 弱读成 /wʊdəv/（在辅音 called 前甚至常缩成 woulda /wʊdə/）。"},{"text":"called?","style":"nuclear","arrow":"↗","ipa":"/ˈkɔːld/","tags":["-ed /d/","Yes/No 升调"],"tip":"前半句保持偏低平稳，到 called 才顺势往上扬起，把话头递给对方。"},{"text":"Don't you","style":"link","ipa":"/ˈdoʊntʃə/","tags":["融合同化 /tʃ/","弱读 /ə/"],"tip":"/t/ + /j/ 融合为 /tʃ/，听起来像 don-chə。"},{"text":"think","style":"stress","ipa":"/ˈθɪŋk/","tags":["咬舌 /θ/","后鼻音 /ŋ/"],"tip":"词首实词清音 /θ/，轻触牙缝送气，不要读成 sink。"},{"text":"that's","style":"stress","ipa":"/ðæts/","tags":["指示代词不弱读","浊音 /ð/"],"tip":"这里指代前面那件事，保留清晰 /æ/（对比第 6 句作连词时的弱读 /ðət/）。"},{"text":"better?","style":"nuclear","arrow":"↗","ipa":"/ˈbɛɾər/","tags":["闪音 /ɾ/","双语调可选"],"tip":"诚恳征求意见时轻升 ↗；若是带“你难道不觉得嘛”的反问断言语气，也可落成降调 ↘。"}],"checks":["Did you (/dɪdʒə/) 和 Don't you (/doʊntʃə/) 是否自然发生了融合同化？","一般疑问句前半句有没有先稳住偏低，到 called 再自然抬高？","would 的 /ʊ/ 够放松吗？think /θ/ 与 that's /ð/ 分开了吗？"]},{"id":"s05","kind":"sentence","num":"05","category":"link","title":"元元滑音 /w/ /j/ · the 与 to 的元音前变体","speaker":"M","voiceEdge":"en-US-AndrewMultilingualNeural","rateEdge":"-4%","display":"Go ahead and see if the apple is ready to eat.","ttsText":"Go ahead and see if the apple is ready to eat.","elevenPrompt":"[friendly, casual] Go ahead and see if the apple is ready to EAT.","elevenNote":"注意滑动衔接要轻柔顺带，不要刻意硬塞 /w/ 或 /j/ 音节；句尾 eat 拉紧长音 /iː/。","ipa":"/ˌɡoʊ.wəˈhɛdən ˈsiː.jɪf ði.ˈjæpəlɪz ˈrɛdi tu.ˈwiːt/","rhythm":"go-wə-↗HEAD-ən  |  SEE-yif  |  ði-YAP-əl-iz  |  RE-dy tu-↘WEET","ruleTags":["滑音 /w/ /j/","the/to 变体","辅元连读","两段式语调"],"zh":"去吧，看看那个苹果是不是可以吃了。","contour":{"label":"未完前半句微升/平 + 句末降调","points":[[6,50],[18,32],[28,44],[42,36],[58,28],[74,40],[86,28],[95,84]],"focus":[{"x":18,"y":32,"label":"ahead ↗/→"},{"x":86,"y":28,"label":"eat ↘"}]},"chunks":[{"text":"Go ahead","style":"link","arrow":"↗","ipa":"/ˌɡoʊ.wəˈhɛd/","tags":["圆唇滑音 /w/","未完衔接"],"tip":"从圆唇 /oʊ/ 移向 /ə/ 时唇部自然带出轻巧的 /w/，不要用力念出独立 wah。"},{"text":"and","style":"weak","ipa":"/ən/","tags":["弱读 /ə/","辅元连读"],"tip":"直接接上 ahead 词尾 /d/，连读成 /əˈhɛdən/。"},{"text":"see if","style":"link","ipa":"/ˈsiː.jɪf/","tags":["展唇滑音 /j/","/iː/ vs /ɪ/"],"tip":"展唇 /iː/ 滑向松短 /ɪ/ 时自然擦出轻柔 /j/。"},{"text":"the apple","style":"link","ipa":"/ði.ˈjæpəl/","tags":["元音前 /ði/","滑音 /j/","暗 L"],"tip":"遇到元音开头的 apple，the 改读 /ði/，并顺势带出微弱 /j/ 滑入 /ˈæpəl/。"},{"text":"is","style":"link","ipa":"/ɪz/","tags":["辅元连读","浊音 /z/"],"tip":"紧贴 apple 的 /l/ 连成 /ˈæpəlɪz/。"},{"text":"ready","style":"stress","ipa":"/ˈrɛdi/","tags":["中前 /ɛ/","重音在首"],"tip":"舌尖不碰上颚发 /r/，轻快落回 /di/。"},{"text":"to eat.","style":"nuclear","arrow":"↘","ipa":"/tu.ˈwiːt/","tags":["元音前 /tu/","滑音 /w/","紧长 /iː/ 降调"],"tip":"to 在元音前保留 /tu/，过渡时轻带 /w/；eat 保持紧长 /iː/ 并稳稳降调，别缩成 it。"}],"checks":["the apple 读成了 /ði/（而非 /ðə/），to eat 保留了 /tu/（而非 /tə/）吗？","/w/ 与 /j/ 听起来是顺滑桥梁，而不是生硬多塞进去的辅音吗？","结尾降调的 eat 有没有守住紧长音 /iː/，没有缩成 it？"]},{"id":"s06","kind":"sentence","num":"06","category":"intonation","title":"情感峰值 ↗↘ · 调核移位改意 · /v/ vs /w/ · th 三位","speaker":"F","voiceEdge":"en-US-AvaMultilingualNeural","rateEdge":"-4%","display":"I really love that we can visit my mother next month.","ttsText":"I really love that we can visit my mother next month.","elevenPrompt":"[warmly, genuine smile] I really LOVE that we can visit my mother next month.","elevenNote":"love 给一个温暖的情感小尖峰（先升后落）；连词 that 与肯定 can 都要轻快弱读。","ipa":"/aɪ ˈrɪli ˈlʌv ðət wi kən ˈvɪzɪt maɪ ˈmʌðər nɛks ˈmʌnθ/","rhythm":"I RI-ly ↗↘LOVE  |  ðət wi kən VI-zit  |  my MU-ðər  |  neks ↘MUNTH","ruleTags":["情感峰 ↗↘","调核移位","/v/ vs /w/","th 规律"],"zh":"我真的很开心我们下个月能去看我妈妈。","contour":{"label":"情感峰 + 调核移位演示","points":[[5,58],[15,44],[26,18],[35,54],[48,46],[60,38],[74,34],[85,26],[95,84]],"focus":[{"x":26,"y":18,"label":"LOVE ↗↘"},{"x":85,"y":26,"label":"month ↘"}],"altFocuses":[{"label":"中性默认 (month)","meaning":"平静陈述整件事，末尾 month 落降调。","word":"month"},{"label":"强调对象 (mother)","meaning":"“去看我妈妈（而不是别人）”，最高峰挪到 mother。","word":"mother"},{"label":"强调时间 (next)","meaning":"“是下个月（而不是这周）”，最高峰挪到 next。","word":"next"}]},"chunks":[{"text":"I really","style":"stress","ipa":"/aɪ ˈrɪli/","tags":["/r/ vs /l/","松短 /ɪ/"],"tip":"really 前 /r/ 舌尖悬空、后 /l/ 顶住上齿龈，连续切换别粘连。"},{"text":"love","style":"nuclear","arrow":"↗↘","ipa":"/ˈlʌv/","tags":["情感峰 ↗↘","/ʌ/","唇齿 /v/"],"tip":"嘴唇轻触上齿发振动的 /v/，并先小幅抬高再落回中位，带出真实情绪。"},{"text":"that","style":"weak","ipa":"/ðət/","tags":["连词弱读","虚词首 /ð/"],"tip":"作宾语从句连词时弱读为 /ðət/（区别于第 4 句的指示代词 /ðæts/）。"},{"text":"we can","style":"weak","ipa":"/wi kən/","tags":["/w/ 圆唇","肯定 can 弱读"],"tip":"we 双唇收圆不碰牙；肯定句里的 can 通常弱读为 /kən/（只有强调或短答才读 /kæn/）。"},{"text":"visit","style":"stress","ipa":"/ˈvɪzɪt/","tags":["唇齿 /v/","双松短 /ɪ/"],"tip":"紧接圆唇 we 后立刻切换为上齿碰下唇的 /v/，防读成 wizit。"},{"text":"my mother","style":"stress","ipa":"/maɪ ˈmʌðər/","tags":["词中 /ð/","/ʌ/"],"tip":"mother 词中元音之间的 th 读浊音 /ð/；若把最高音挪到这里，就表示“是去看妈妈而非别人”。"},{"text":"next","style":"stress","ipa":"/nɛks/","tags":["省 /t/","中前 /ɛ/"],"tip":"/t/ 夹在 /s/ 和 /m/ 之间，自然省掉读 /nɛks/。"},{"text":"month.","style":"nuclear","arrow":"↘","ipa":"/ˈmʌnθ/","tags":["词尾 /θ/","/ʌ/","收尾降调"],"tip":"名词词尾 th 多读清音 /θ/，同时完成整句最终降调；全句 love / mother / month 都是放松的 /ʌ/。"}],"checks":["连词 that (/ðət/) 和肯定 can (/kən/) 有没有轻快弱化？","love / visit 的 /v/ 与中间 we 的 /w/ 分清楚了吗？","that(/ð/) → mother(/ð/) → month(/θ/) 三处 th 位置规律读对了吗？"]},{"id":"s07","kind":"sentence","num":"07","category":"weak","title":"高频缩略与辅音清化 · gotta / gonna / have to / used to","speaker":"M","voiceEdge":"en-US-AndrewMultilingualNeural","rateEdge":"-4%","display":"You've got to try this; I'm going to have to go soon, though I used to stay all day.","ttsText":"You gotta try this. I'm gonna have to go soon, though I used to stay all day.","elevenPrompt":"[casual, relaxed conversational] You gotta try this; [pause] I'm gonna have to go soon, though I used to stay all day.","elevenNote":"这是口语高频块专项：让 gotta / gonna / hafta / yoosta 全都在自然语速里滑出来。","ipa":"/ju ˈɡɑːɾə ˈtraɪ ðɪs | aɪm ˈɡʌnə ˈhæftə ˈɡoʊ suːn | ðoʊ aɪ ˈjuːstə ˈsteɪ ɔːl ˈdeɪ/","rhythm":"you GOT-tə TRY this  |  I'm GUN-nə HAF-tə GO ↘SOON  |  though I YOOS-tə STAY all ↘DAY","ruleTags":["gotta/gonna","辅音清化","used to","高频缩略"],"zh":"你一定要试试这个；我待会儿就得走了，虽然我以前常常待一整天。","contour":{"label":"两段自然陈述 + 让步转折","points":[[6,48],[18,28],[30,68],[42,50],[54,32],[66,64],[78,44],[88,30],[96,82]],"focus":[{"x":18,"y":28,"label":"try ↘"},{"x":54,"y":32,"label":"soon ↘"},{"x":88,"y":30,"label":"day ↘"}]},"chunks":[{"text":"You've got to","style":"link","ipa":"/ju ˈɡɑːɾə/","tags":["缩略 gotta","闪音 /ɾ/"],"tip":"口语里 you've 常极轻甚至省掉 /v/，got to 缩读成 /ˈɡɑːɾə/，注意中间是闪音。"},{"text":"try this;","style":"stress","arrow":"↘","ipa":"/ˈtraɪ ðɪs/","tags":["/tr/ 轻擦","虚词 /ð/"],"tip":"try 的 /tr/ 带轻擦感（近 /tʃr/），this 词首读浊音 /ð/。"},{"text":"I'm going to","style":"weak","ipa":"/aɪm ˈɡʌnə/","tags":["缩略 gonna","弱读 /ə/"],"tip":"表计划/打算时 going to 几乎总缩读为 gonna /ˈɡʌnə/（但表“去某地”时如 going to work 不缩成 gonna work）。"},{"text":"have to","style":"link","ipa":"/ˈhæftə/","tags":["辅音清化 /v→f/"],"tip":"关键规律！受后面清音 /t/ 影响，have 里的浊音 /v/ 被同化清化成 /f/，读 /ˈhæftə/（不是 /hævtə/）。"},{"text":"go soon,","style":"stress","arrow":"↘","ipa":"/ˈɡoʊ suːn/","tags":["双元音 /oʊ/","紧长 /uː/"],"tip":"go 圆唇收紧，soon 用紧长 /uː/，语义小段落下。"},{"text":"though I","style":"weak","ipa":"/ðoʊ aɪ/","tags":["虚词 /ð/","滑音 /w/"],"tip":"从 /oʊ/ 滑入 /aɪ/ 顺带轻微 /w/ 过渡。"},{"text":"used to","style":"link","ipa":"/ˈjuːstə/","tags":["辅音清化 /z→s/","省略一 t"],"tip":"同样受清音 /t/ 影响，used 的 /z/ 清化成 /s/，并与 to 的 /t/ 合并成 /ˈjuːstə/（不同于“被用来” /juːzd tə/）。"},{"text":"stay all day.","style":"nuclear","arrow":"↘","ipa":"/ˈsteɪ ɔːl ˈdeɪ/","tags":["暗 L","收尾降调"],"tip":"all 的暗 L 稳住舌根后抬，day 果断收降。"}],"checks":["have to 读出 /f/（/ˈhæftə/）、used to 读出 /s/（/ˈjuːstə/）了吗？","gonna 和 gotta 有没有轻松滑出，而非一字一顿念 going to / got to？","try 的 /tr/ 是否带出了一点自然的轻擦感？"]},{"id":"s08","kind":"sentence","num":"08","category":"intonation","title":"否定辨音 can vs can't · 喉塞音 /ʔ/ (button/mountain)","speaker":"F","voiceEdge":"en-US-AvaMultilingualNeural","rateEdge":"-4%","display":"I can press the button, but I can't climb that mountain today—I didn't sleep.","ttsText":"I can press the button, but I CAN'T climb that mountain today. I didn't sleep.","elevenPrompt":"[emphatic contrast] I can press the button, [pause] but I [emphasized] CAN'T climb that mountain today. [sighs] I didn't sleep.","elevenNote":"突出 unstressed can /kən/ 与 stressed CAN'T /ˈkænt/ 的鲜明对比；button 与 mountain 用自然美音喉塞停顿。","ipa":"/aɪ kən ˈprɛs ðə ˈbʌʔn̩ | bʌɾaɪ ˈkænt ˈklaɪm ðæʔ ˈmaʊnʔn̩ təˈdeɪ | aɪ ˈdɪdn̩t ˈsliːp/","rhythm":"I kən PRESS ðə BUʔ-n  |  bʌ-daɪ ↗↘CAN'T CLIMB ðæʔ MOUNʔ-n tə-↘DAY  |  I DID-n't ↘SLEEP","ruleTags":["can vs can't","喉塞音 /ʔ/","成音节 /n̩/","否定重读"],"zh":"我能按这个按钮，但我今天爬不动那座山了——我没睡觉。","contour":{"label":"否定词高能重读 + 叹气降调","points":[[5,56],[16,44],[26,38],[38,52],[48,14],[58,36],[68,30],[78,70],[88,42],[96,86]],"focus":[{"x":48,"y":14,"label":"CAN'T 强重读"},{"x":78,"y":70,"label":"today ↘"},{"x":96,"y":86,"label":"sleep ↘"}]},"chunks":[{"text":"I can","style":"weak","ipa":"/aɪ kən/","tags":["肯定弱读 /ə/"],"tip":"美音辨别肯定/否定的核心不是末尾 t，而是这里！肯定 can 极轻、元音塌成 /ə/，节奏短。"},{"text":"press the","style":"stress","ipa":"/ˈprɛs ðə/","tags":["中前 /ɛ/","弱读"],"tip":"重音落在 press，紧接轻带 the。"},{"text":"button,","style":"stress","arrow":"↗","ipa":"/ˈbʌʔn̩/","tags":["喉塞音 /ʔ/","成音节 /n̩/"],"tip":"美音经典特征：喉咙处像说 uh-oh 那样轻“卡”一下形成喉塞音 /ʔ/，鼻音 /n̩/ 直接成音节，不发爆破 t。"},{"text":"but I","style":"link","ipa":"/bʌɾaɪ/","tags":["闪音连读"],"tip":"but 词尾 /t/ 夹在两个元音间轻弹成闪音连上 I。"},{"text":"can't","style":"nuclear","arrow":"↗↘","ipa":"/ˈkænt/","tags":["否定强重读","前低 /æ/","喉塞收尾可选"],"tip":"重读拉长！元音是张大清晰的 /æ/，即使快语速把末尾 /t/ 吞成喉塞 /ʔ/，老外也一耳朵能听出是否定。"},{"text":"climb that","style":"stress","ipa":"/ˈklaɪm ðæʔ/","tags":["静音 b","词尾喉塞 /ʔ/"],"tip":"climb 词尾 b 不发音；that 在辅音 m 前，词尾 t 常只做喉塞停顿不爆破。"},{"text":"mountain","style":"stress","ipa":"/ˈmaʊnʔn̩/","tags":["喉塞音 /ʔ/","成音节 /n̩/"],"tip":"舌尖先留在鼻音位上，声门短暂一闭再放出成音节 /n̩/，听起来像 moun-ʔn。"},{"text":"today—","style":"stress","arrow":"↘","ipa":"/təˈdeɪ/","tags":["首音节弱读 /ə/"],"tip":"第一音节弱读 /tə/，重音在 day 并落下。"},{"text":"I didn't sleep.","style":"nuclear","arrow":"↘","ipa":"/aɪ ˈdɪdn̩t ˈsliːp/","tags":["否定缩略","成音节 /n̩/","收尾降调"],"tip":"didn't 词尾常弱化甚至喉塞化，重音同样稳住并接到紧长 /iː/ 的 sleep 上。"}],"checks":["can (/kən/ 轻快) 和 can't (/ˈkænt/ 重亮) 是否光靠元音和节奏就一听分明？","button 与 mountain 有没有做出自然的声门轻卡（喉塞停顿），而非生硬的 /tən/？","climb 没有误读出词尾 b 吧？"]},{"id":"s09","kind":"sentence","num":"09","category":"intonation","title":"Wh- 特殊疑问降调 · 选择疑问语调 ↗, ↗, ↘","speaker":"M","voiceEdge":"en-US-AndrewMultilingualNeural","rateEdge":"-4%","display":"Where do you want to meet—at the cafe, the park, or the station?","ttsText":"Where do you wanna meet? At the cafe, the park, or the station?","elevenPrompt":"[casual, questioning] Where do you wanna meet? [pause] At the cafe, the park, or the station?","elevenNote":"Where...? 一定要用自然的降调（不要按中文习惯尾音上挑！）；后面三选一用 ↗, ↗, ↘。","ipa":"/ˈwɛr də jə ˈwɑːnə ˈmiːt | æt ðə kæˈfeɪ | ðə ˈpɑːrk | ər ðə ˈsteɪʃən/","rhythm":"WHERE də-jə WAN-nə ↘MEET  |  at ðə ca-↗FE  |  ðə ↗PARK  |  ər ðə ↘STA-tion","ruleTags":["Wh- 疑问降调","选择疑问 ↗↗↘","or 弱读","wanna"],"zh":"你想在哪里见面——在咖啡店、公园，还是车站？","contour":{"label":"Wh- 降调 + 选择疑问 ↗, ↗, ↘","points":[[6,30],[18,46],[29,34],[39,78],[49,54],[58,22],[68,48],[74,20],[84,48],[90,28],[97,86]],"focus":[{"x":39,"y":78,"label":"meet ↘"},{"x":58,"y":22,"label":"cafe ↗"},{"x":74,"y":20,"label":"park ↗"},{"x":90,"y":28,"label":"station ↘"}]},"chunks":[{"text":"Where","style":"stress","ipa":"/ˈwɛr/","tags":["Wh- 词起高"],"tip":"Wh- 疑问句从高处顺势往下走，语气干脆自然。"},{"text":"do you","style":"weak","ipa":"/də jə/","tags":["双弱读 /ə/"],"tip":"快语速里经常轻快地压成 /də jə/ 或更紧凑的 /dʒə/。"},{"text":"want to","style":"weak","ipa":"/ˈwɑːnə/","tags":["缩略 wanna"],"tip":"日常口语自然滑成 wanna。"},{"text":"meet—","style":"nuclear","arrow":"↘","ipa":"/ˈmiːt/","tags":["Wh- 句尾降调","紧长 /iː/"],"tip":"重要避坑：中文学习者最爱把特殊疑问句尾音挑高，但地道美音的 Where...? 通常是降调收尾。"},{"text":"at the cafe,","style":"stress","arrow":"↗","ipa":"/æt ðə kæˈfeɪ/","tags":["重音在尾","选择升调"],"tip":"cafe 在美音中常重读第二音节 -FE，并顺势上扬。"},{"text":"the park,","style":"stress","arrow":"↗","ipa":"/ðə ˈpɑːrk/","tags":["选项升调","卷舌 /ɑːr/"],"tip":"第二选项保持明确升调，告诉对方选项还没报完。"},{"text":"or the","style":"weak","ipa":"/ər ðə/","tags":["弱读 /ər/"],"tip":"选择句里的 or 通常轻快弱化为 /ər/。"},{"text":"station?","style":"nuclear","arrow":"↘","ipa":"/ˈsteɪʃən/","tags":["末项降调","封闭选择"],"tip":"如果只在这三者里选一个，末项必须落降调 ↘（若问句末上扬，就变成了开放式“这些地方都行吗？”）。"}],"checks":["Where do you want to meet? 结尾稳稳降下来了吗（没有误上挑）？","cafe↗、park↗、station↘ 的“两升一降”阶梯感清晰吗？","or the 是否弱读成了轻快的 /ər ðə/？"]},{"id":"s10","kind":"sentence","num":"10","category":"intonation","title":"反义疑问双义 · 降升调 ↘↗ 潜台词 (but...)","speaker":"F","voiceEdge":"en-US-AvaMultilingualNeural","rateEdge":"-4%","display":"It's pretty cold, isn't it? The food was good, though.","ttsText":"It's pretty cold, isn't it? The food was good, though.","elevenPrompt":"[conversational] It's pretty cold, isn't it? [pause] [understated, hesitant] The food was GOOD, though.","elevenNote":"前句用期待附和的降调反义疑问；后句在 good 上做出犹豫的降升调，流露出“但其他一般”的潜台词。","ipa":"/ɪts ˈprɪɾi ˈkoʊld | ˈɪzn̩t ɪt | ðə ˈfuːd wəz ˈɡʊd | ðoʊ/","rhythm":"it's PRI-dy COLD  |  ↘IS-n't it  |  ðə FOOD wəz ↘↗GOOD, though","ruleTags":["反义疑问","降升调 ↘↗","闪音 /ɾ/","/ʊ/ vs /uː/"],"zh":"今天挺冷的，不是吗？不过饭倒是挺好吃的（言外之意：别的方面一般）。","contour":{"label":"期待附和 ↘ + 潜台词降升 ↘↗","points":[[6,50],[18,36],[30,28],[40,46],[52,82],[60,52],[70,38],[79,68],[88,36],[96,46]],"focus":[{"x":40,"y":46,"label":"isn't it ↘"},{"x":79,"y":68,"label":"good ↘↗"}],"altFocuses":[{"label":"期待附和 (isn't it ↘)","meaning":"自己已经觉得很冷，只想拉对方点头赞同，降调收尾。","word":"isn't it"},{"label":"真不确定 (isn't it ↗)","meaning":"真想核实一下“是不是挺冷？”，结尾改成上扬 ↗。","word":"isn't it"}]},"chunks":[{"text":"It's pretty","style":"stress","ipa":"/ɪts ˈprɪɾi/","tags":["闪音 /ɾ/","松短 /ɪ/"],"tip":"美音里 pretty 的 tt 必弹成轻快闪音 /ˈprɪɾi/。"},{"text":"cold,","style":"stress","ipa":"/ˈkoʊld/","tags":["暗 L","双元音 /oʊ/"],"tip":"元音滑向圆唇 /u/ 的同时舌根后缩准备暗 L。"},{"text":"isn't it?","style":"nuclear","arrow":"↘","ipa":"/ˈɪzn̩t ɪt/","tags":["反义疑问","期待附和降调","成音节 /n̩/"],"tip":"确定对方会赞同时用降调 ↘；若真的不确定、求对方回答，就改读升调 ↗。"},{"text":"The food","style":"stress","ipa":"/ðə ˈfuːd/","tags":["紧长 /uː/"],"tip":"嘴唇收圆拉紧发 /uː/，和后面 good 的 /ʊ/ 正好形成鲜明对比。"},{"text":"was","style":"weak","ipa":"/wəz/","tags":["弱读 /ə/"],"tip":"非重读 was 轻弱塌缩为 /wəz/。"},{"text":"good,","style":"nuclear","arrow":"↘↗","ipa":"/ˈɡʊd/","tags":["降升调 ↘↗","松短 /ʊ/"],"tip":"先从高落低再微挑起 ↘↗，传递“食物确实不错，但环境/价格/服务嘛……”的弦外之音；元音放松短促。"},{"text":"though.","style":"weak","ipa":"/ðoʊ/","tags":["虚词 /ð/","尾巴轻承"],"tip":"跟着 good 的微升尾巴轻巧带出即可。"}],"checks":["试着把 isn't it? 分别用降调（期待附和）和升调（真不确定）各读一遍了吗？","food (/uː/ 紧长) 和 good (/ʊ/ 松短) 的唇部紧张度分开了吗？","good, though 有没有带出轻微“话里有话”的 ↘↗ 弯折？"]},{"id":"s11","kind":"sentence","num":"11","category":"sound","title":"美音音色专项 · /ɜːr/ · 暗 L · want vs won't · 浊音拉长","speaker":"M","voiceEdge":"en-US-AndrewMultilingualNeural","rateEdge":"-5%","display":"The girl won't take cool milk back to work; she wants a good bag.","ttsText":"The girl won't take cool milk back to work; she wants a good bag.","elevenPrompt":"[clear, deliberate natural pace] The girl won't take cool milk back to work; [pause] she wants a good BAG.","elevenNote":"专攻美音核心音色：girl/work 饱满 /ɜːr/，won't vs wants，cool vs good，back 短 vs bag 长。","ipa":"/ðə ˈɡɜːrɫ ˈwoʊnt ˈteɪk ˈkuːɫ ˈmɪɫk ˈbæk tə ˈwɜːrk | ʃi ˈwɑːnts ə ˈɡʊd ˈbæɡ/","rhythm":"ðə GIRL WON'T take COOL MILK BACK tə ↘WORK  |  ʃi WANTS ə GOOD ↘BAG","ruleTags":["重读 /ɜːr/","暗 L /ɫ/","won't vs want","浊音拉长"],"zh":"那女孩不肯把凉牛奶带回单位；她想要一个好包。","contour":{"label":"高密度音色对比句（双降调）","points":[[5,54],[14,34],[24,26],[35,42],[44,32],[53,38],[64,46],[72,78],[81,46],[90,34],[96,84]],"focus":[{"x":24,"y":26,"label":"won't"},{"x":72,"y":78,"label":"work ↘"},{"x":90,"y":34,"label":"bag ↘"}]},"chunks":[{"text":"The girl","style":"stress","ipa":"/ðə ˈɡɜːrɫ/","tags":["重读 /ɜːr/","暗 L /ɫ/"],"tip":"美音核心组合：先卷舌或拱舌发出饱满 /ɜːr/，紧接着舌根微后抬、舌尖轻点上齿龈过渡成暗 L，别念成 ger-o。"},{"text":"won't","style":"stress","ipa":"/ˈwoʊnt/","tags":["vs wants","双元音 /oʊ/"],"tip":"关键对比！won't 是圆唇双元音 /oʊ/（常带轻微鼻化喉塞）；绝对不要和 wants 的开阔 /ɑː/ 混淆。"},{"text":"take","style":"stress","ipa":"/ˈteɪk/","tags":["双元音 /eɪ/"],"tip":"干净滑动到 /ɪ/。"},{"text":"cool","style":"stress","ipa":"/ˈkuːɫ/","tags":["紧长 /uː/","暗 L /ɫ/"],"tip":"圆唇拉紧 /uː/，收在后部共鸣的暗 L 上，和后面的 good /ʊ/ 拉开对比。"},{"text":"milk","style":"stress","ipa":"/ˈmɪɫk/","tags":["暗 L /ɫ/","防吞成 miok"],"tip":"保持舌尖轻靠上齿龈后段、舌根微沉完成暗 L，再轻快切到 /k/，避免变成“妙克”。"},{"text":"back","style":"stress","ipa":"/ˈbæk/","tags":["清音截短 /æ/"],"tip":"后面是清辅音 /k/，/æ/ 被明显截短，听起来脆而利落（对比句尾 bag）。"},{"text":"to work;","style":"nuclear","arrow":"↘","ipa":"/tə ˈwɜːrk/","tags":["重读 /ɜːr/","唇形圆转"],"tip":"双唇先收圆发 /w/，立即展平进入饱满的 /ɜːr/，千万不要读成 walk /wɔːk/。"},{"text":"she wants a","style":"link","ipa":"/ʃi ˈwɑːnts ə/","tags":["vs won't","连读"],"tip":"下巴打开、双唇放松不拢圆发 /ɑː/，和前半句 won't /woʊnt/ 拉开 180° 反差。"},{"text":"good","style":"stress","ipa":"/ˈɡʊd/","tags":["松短 /ʊ/"],"tip":"比 cool 明显更松更短，双唇微拢即可。"},{"text":"bag.","style":"nuclear","arrow":"↘","ipa":"/ˈbæɡ/","tags":["浊音拉长 /æː/","收尾降调"],"tip":"浊辅音 /ɡ/ 前的元音明显比 back 里的更长一点，顺势完成降调收尾。"}],"checks":["girl / work 都是饱满卷舌的 /ɜːr/，没有把 work 读成 walk 吧？","won't (/oʊ/) 与 wants (/ɑː/)、cool (/uː/) 与 good (/ʊ/) 的反差明显吗？","感受到了 back（短促）与 bag（拉长）由词尾清浊决定的时长差吗？"]},{"id":"s12","kind":"sentence","num":"12","category":"link","title":"进阶同化 /s+j/ /z+j/ · n 后弱 t · /tr/ /dr/ · 重音移位","speaker":"F","voiceEdge":"en-US-AvaMultilingualNeural","rateEdge":"-4%","display":"I miss you as you drive to the train—here's twenty minutes to record our first record.","ttsText":"I miss you as you drive to the train. Here's twenty minutes to record our first record.","elevenPrompt":"[warm, natural pace] I miss you as you drive to the train. [pause] Here's twenty minutes to reCORD our first REcord.","elevenNote":"听清两个 record 的重音倒转（动词在后 reCORD / 名词在前 REcord），以及 miss you / as you 的顺滑同化。","ipa":"/aɪ ˈmɪʃə ˈæʒə ˈdʒraɪv tə ðə ˈtʃreɪn | ˈhɪrz ˈtwɛni ˈmɪnɪts tə rɪˈkɔːrd ɑːr ˈfɜːrst ˈrɛkərd/","rhythm":"I MI-shə A-zhə JRAIV tə ðə ↘CHRAIN  |  here's TWEN-ny MIN-its tə re-CORD our first ↘RE-cord","ruleTags":["/s,z+j/ 同化","n 后省 t","/tr/ /dr/ 轻擦","重音移位"],"zh":"你开车去火车站时我就想你了——这是二十分钟时间，用来录制我们的第一张唱片。","contour":{"label":"连读同化 + 动词/名词重音倒转","points":[[5,56],[16,38],[28,44],[39,34],[48,76],[58,46],[67,38],[77,26],[88,24],[96,84]],"focus":[{"x":48,"y":76,"label":"train ↘"},{"x":77,"y":26,"label":"reCORD(动)"},{"x":88,"y":24,"label":"REcord(名)↘"}]},"chunks":[{"text":"I miss you","style":"link","ipa":"/aɪ ˈmɪʃə/","tags":["融合同化 /s+j→ʃ/"],"tip":"自然语流里 /s/ + /j/ 融合成 /ʃ/，you 弱化为 /ə/，听起来像 mi-shə。"},{"text":"as you","style":"link","ipa":"/ˈæʒə/","tags":["融合同化 /z+j→ʒ/"],"tip":"浊音版本：/z/ + /j/ 融合成 /ʒ/（类似 measure 中间的音），顺滑连读成 a-zhə。"},{"text":"drive","style":"stress","ipa":"/ˈdʒraɪv/","tags":["/dr/ 轻擦化"],"tip":"舌尖提前准备 /r/，导致 /d/ 自然带出轻柔 /dʒ/ 摩擦感，听起来接近 jrive。"},{"text":"to the","style":"weak","ipa":"/tə ðə/","tags":["双弱读 /ə/"],"tip":"极轻带过。"},{"text":"train—","style":"nuclear","arrow":"↘","ipa":"/ˈtʃreɪn/","tags":["/tr/ 轻擦化","降调"],"tip":"清音版本：/tr/ 自然接近 /tʃr/（像 chrain），并非口语懒惰，而是地道美音默认发音。"},{"text":"here's twenty","style":"stress","ipa":"/ˈhɪrz ˈtwɛni/","tags":["n 后弱/省 t"],"tip":"美音在 n 后面紧跟非重读元音时常省掉 /t/（如 twenty /ˈtwɛni/、internet /ˈɪnərnɛt/）。"},{"text":"minutes","style":"stress","ipa":"/ˈmɪnɪts/","tags":["-s /s/","松短 /ɪ/"],"tip":"两个音节都是松短 /ɪ/，结尾清音 /s/。"},{"text":"to record","style":"stress","ipa":"/tə rɪˈkɔːrd/","tags":["动词重音在后"],"tip":"关键规律（名动重音移位）：作动词“录制”时，首音节弱读 /rɪ-/，重音落在第二音节 /ˈkɔːrd/！"},{"text":"our first","style":"stress","ipa":"/ɑːr ˈfɜːrst/","tags":["重读 /ɜːr/"],"tip":"first 注意饱满 /ɜːr/，结尾 /t/ 在 r 前极轻。"},{"text":"record.","style":"nuclear","arrow":"↘","ipa":"/ˈrɛkərd/","tags":["名词重音在前","收尾降调"],"tip":"作名词“唱片/记录”时，重音跳回第一音节 /ˈrɛ-/，第二音节塌缩成轻弱 /kərd/！同类还有 PREsent/preSENT、OBject/obJECT。"}],"checks":["miss you (/ʃ/) 与 as you (/ʒ/) 的融合同化听起来自然连贯吗？","drive (/dʒr/) 与 train (/tʃr/) 是否放松带出了轻擦化？","动词 reCORD（重后）与名词 REcord（重前）的重音位置切换清楚了吗？"]},{"id":"d1_1","kind":"dialogue","dialogueId":"d1","turn":1,"role":"A","speaker":"M","speakerName":"Alex (A)","voiceEdge":"en-US-AndrewMultilingualNeural","rateEdge":"-2%","display":"Hey, what are you going to do this Saturday?","ttsText":"Hey, what are you gonna do this Saturday?","elevenPrompt":"[friendly, casual] Hey, what are you gonna do this Saturday?","elevenNote":"Wh- 疑问句收降，Saturday 闪音自然轻快。","ipa":"/heɪ | ˈwʌɾər jə ˈɡʌnə ˈduː ðɪs ˈsæɾərdeɪ/","rhythm":"HEY  |  WHAT-ər-jə GUN-nə DO this ↘SAT-ər-day","ruleTags":["Wh- 降调","gonna","闪音 /ɾ/"],"zh":"嘿，这周六你打算干嘛？","contour":{"label":"轻松开场 + Wh- 疑问降调","points":[[8,42],[24,30],[44,44],[62,36],[80,32],[94,82]],"focus":[{"x":80,"y":32,"label":"Saturday ↘"}]},"chunks":[{"text":"Hey,","style":"stress","ipa":"/heɪ/","tags":["招呼起拍"],"tip":"轻松扬起一点点吸引注意。"},{"text":"what are you","style":"link","ipa":"/ˈwʌɾər jə/","tags":["闪音 /ɾ/","弱读"],"tip":"连成一串极轻的 /ˈwʌɾər jə/（超快口语甚至缩成 whatcha）。"},{"text":"going to","style":"weak","ipa":"/ˈɡʌnə/","tags":["缩略 gonna"],"tip":"口语自然缩读为 gonna。"},{"text":"do this","style":"stress","ipa":"/ˈduː ðɪs/","tags":["紧长 /uː/"],"tip":"核心动作词给一点力度。"},{"text":"Saturday?","style":"nuclear","arrow":"↘","ipa":"/ˈsæɾərdeɪ/","tags":["闪音 /ɾ/","Wh- 降调"],"tip":"t 弹成闪音，结尾保持 Wh- 问句典型的自然降调。"}],"checks":["what are you gonna 是否连成一串流畅节拍？","Saturday 闪音自然、句尾利落降调了吗？"]},{"id":"d1_2","kind":"dialogue","dialogueId":"d1","turn":2,"role":"B","speaker":"F","speakerName":"Maya (B)","voiceEdge":"en-US-AvaMultilingualNeural","rateEdge":"-2%","display":"Let me check. I can't go in the morning, but I'm free at two.","ttsText":"Let me check. I CAN'T go in the morning, but I'm free at two.","elevenPrompt":"[natural, checking phone] Let me check. [pause] I CAN'T go in the morning, but I'm free at TWO.","elevenNote":"突出对比重音：morning 对比 two，同时 can't 清晰重读。","ipa":"/ˈlɛmi ˈtʃɛk | aɪ ˈkænt ˈɡoʊ ɪn ðə ˈmɔːrnɪŋ | bʌɾaɪm ˈfriː æt ˈtuː/","rhythm":"LEM-me ↘CHECK  |  I CAN'T go in ðə ↗MOR-ning  |  bʌ-daɪm FREE at ↘TWO","ruleTags":["let me","can't 重读","对比重音","闪音 /ɾ/"],"zh":"我看看啊。我早上不行，但两点有空。","contour":{"label":"对比焦点转移：morning ↗ vs two ↘","points":[[6,44],[18,78],[32,20],[48,40],[58,28],[70,50],[82,36],[95,84]],"focus":[{"x":32,"y":20,"label":"CAN'T"},{"x":58,"y":28,"label":"morning ↗"},{"x":95,"y":84,"label":"two ↘"}]},"chunks":[{"text":"Let me","style":"link","ipa":"/ˈlɛmi/","tags":["缩略 lemme"],"tip":"自然省略 t 并入 m，读成轻快 /ˈlɛmi/。"},{"text":"check.","style":"stress","arrow":"↘","ipa":"/ˈtʃɛk/","tags":["中前 /ɛ/"],"tip":"短促落下。"},{"text":"I can't","style":"nuclear","ipa":"/aɪ ˈkænt/","tags":["否定重读","前低 /æ/"],"tip":"元音清晰张大，传达明确否定。"},{"text":"go in the morning,","style":"stress","arrow":"↗","ipa":"/ˈɡoʊ ɪn ðə ˈmɔːrnɪŋ/","tags":["对比升调"],"tip":"“早上”作为反面对比先微扬挂住，引出后半句真正有空的时间。"},{"text":"but I'm","style":"link","ipa":"/bʌɾaɪm/","tags":["闪音连读"],"tip":"t 闪音连入 I'm。"},{"text":"free at two.","style":"nuclear","arrow":"↘","ipa":"/ˈfriː æt ˈtuː/","tags":["焦点降调"],"tip":"接住对方的 Saturday，信息焦点落在新信息 two 上。"}],"checks":["Let me 有没有顺口缩成 /ˈlɛmi/？","morning ↗ 与 two ↘ 的对比衔接自然吗？"]},{"id":"d1_3","kind":"dialogue","dialogueId":"d1","turn":3,"role":"A","speaker":"M","speakerName":"Alex (A)","voiceEdge":"en-US-AndrewMultilingualNeural","rateEdge":"-2%","display":"Great! Do you want coffee, tea, or lunch?","ttsText":"Great! Do you want coffee, tea, or lunch?","elevenPrompt":"[upbeat, friendly] Great! Do you want coffee, tea, or lunch?","elevenNote":"标准三选一选择疑问句：coffee ↗, tea ↗, lunch ↘。","ipa":"/ɡreɪt | də jə ˈwɑːnt ˈkɔːfi | ˈtiː | ər ˈlʌntʃ/","rhythm":"↘GREAT  |  də-jə want ↗COF-fee, ↗TEA, ər ↘LUNCH","ruleTags":["选择疑问 ↗↗↘","do you 弱读","or 弱读"],"zh":"太好了！你想喝咖啡、喝茶，还是吃午饭？","contour":{"label":"兴奋回应 + 选择疑问 ↗, ↗, ↘","points":[[6,24],[18,74],[34,54],[48,24],[64,20],[78,52],[94,84]],"focus":[{"x":48,"y":24,"label":"coffee ↗"},{"x":64,"y":20,"label":"tea ↗"},{"x":94,"y":84,"label":"lunch ↘"}]},"chunks":[{"text":"Great!","style":"stress","arrow":"↘","ipa":"/ɡreɪt/","tags":["干脆回应"],"tip":"轻快有力地落下。"},{"text":"Do you want","style":"weak","ipa":"/də jə ˈwɑːnt/","tags":["弱读","无声除阻"],"tip":"Do you 轻滑为 /də jə/，want 词尾 t 可极轻。"},{"text":"coffee,","style":"stress","arrow":"↗","ipa":"/ˈkɔːfi/","tags":["选项升调"],"tip":"第一项顺势上扬。"},{"text":"tea,","style":"stress","arrow":"↗","ipa":"/ˈtiː/","tags":["选项升调","紧长 /iː/"],"tip":"第二项继续扬起。"},{"text":"or lunch?","style":"nuclear","arrow":"↘","ipa":"/ər ˈlʌntʃ/","tags":["弱读 or","末项降调"],"tip":"or 弱成 /ər/，lunch 干净降调收束。"}],"checks":["Do you 是否轻快弱读，不搶选项重音？","coffee↗、tea↗、lunch↘ 三拍梯次分明吗？"]},{"id":"d1_4","kind":"dialogue","dialogueId":"d1","turn":4,"role":"B","speaker":"F","speakerName":"Maya (B)","voiceEdge":"en-US-AvaMultilingualNeural","rateEdge":"-2%","display":"Coffee works. Give me a ride, though—my car still has to be fixed.","ttsText":"Coffee works. Give me a ride, though. My car still has to be fixed.","elevenPrompt":"[casual, slightly wry] Coffee works. Give me a ride, though. [pause] My car still has to be fixed.","elevenNote":"注意 give me → gimme、has to → hasta 清化、fixed → /fɪkst/ 单音节。","ipa":"/ˈkɔːfi ˈwɜːrks | ˈɡɪmi ə ˈraɪd ðoʊ | maɪ ˈkɑːr stɪl ˈhæstə bi ˈfɪkst/","rhythm":"COF-fee ↘WORKS  |  GIM-me ə ↘RIDE, though  |  my CAR still HAS-tə bi ↘FIXED","ruleTags":["give me","has to 清化","-ed /t/","重读 /ɜːr/"],"zh":"喝咖啡就行。不过你得捎我一程——我车还在等修呢。","contour":{"label":"接话确认 + 解释降调","points":[[8,42],[22,78],[36,42],[50,62],[64,40],[78,36],[95,84]],"focus":[{"x":22,"y":78,"label":"works ↘"},{"x":95,"y":84,"label":"fixed ↘"}]},"chunks":[{"text":"Coffee works.","style":"stress","arrow":"↘","ipa":"/ˈkɔːfi ˈwɜːrks/","tags":["重读 /ɜːr/","接话聚焦"],"tip":"coffee 是已知旧信息微轻，焦点给 works（饱满 /ɜːr/）。"},{"text":"Give me a","style":"link","ipa":"/ˈɡɪmi ə/","tags":["缩略 gimme"],"tip":"口语高频连读成 /ˈɡɪmi ə/。"},{"text":"ride, though—","style":"stress","arrow":"↘","ipa":"/ˈraɪd ðoʊ/","tags":["浊音结尾","虚词 /ð/"],"tip":"ride 后微顿转出原因。"},{"text":"my car still","style":"stress","ipa":"/maɪ ˈkɑːr stɪl/","tags":["卷舌 /ɑːr/","暗 L"],"tip":"自然拉起后半句节奏。"},{"text":"has to","style":"link","ipa":"/ˈhæstə/","tags":["辅音清化 /z→s/"],"tip":"与 have to 同理：/z/ 被 /t/ 清化成 /s/，读 /ˈhæstə/。"},{"text":"be fixed.","style":"nuclear","arrow":"↘","ipa":"/bi ˈfɪkst/","tags":["-ed /t/ (单音节)"],"tip":"fix 结尾 /ks/ 为清辅音，-ed 读 /t/ 且不加音节，收尾降落。"}],"checks":["has to 读出 /ˈhæstə/ 清化了吗？","fixed 保持单音节 /fɪkst/ 吗？"]},{"id":"d1_5","kind":"dialogue","dialogueId":"d1","turn":5,"role":"A","speaker":"M","speakerName":"Alex (A)","voiceEdge":"en-US-AndrewMultilingualNeural","rateEdge":"-2%","display":"You'll be ready by two, won't you?","ttsText":"You'll be ready by two, won't you?","elevenPrompt":"[checking playfully, questioning] You'll be ready by two, won't you?","elevenNote":"这是真的向对方确认的反义疑问句，won't you 结尾上扬 ↗。","ipa":"/juːl bi ˈrɛdi baɪ ˈtuː | ˈwoʊntʃə/","rhythm":"you'll be RE-dy by ↘TWO  |  ↗WON'T-chə","ruleTags":["不确定反义疑问 ↗","融合同化 /tʃ/","won't /oʊ/"],"zh":"你两点前能准备好吧？","contour":{"label":"真确认反义疑问：尾音上扬 ↗","points":[[8,52],[26,42],[44,48],[58,64],[74,56],[94,18]],"focus":[{"x":94,"y":18,"label":"won't you ↗"}]},"chunks":[{"text":"You'll be","style":"weak","ipa":"/juːl bi/","tags":["暗 L","弱读"],"tip":"轻起拍滑入。"},{"text":"ready by","style":"stress","ipa":"/ˈrɛdi baɪ/","tags":["中前 /ɛ/"],"tip":"平稳带过。"},{"text":"two,","style":"stress","arrow":"↘","ipa":"/ˈtuː/","tags":["已知焦点"],"tip":"重复之前约好的两点，微微压稳。"},{"text":"won't you?","style":"nuclear","arrow":"↗","ipa":"/ˈwoʊntʃə/","tags":["融合同化 /tʃ/","确认升调 ↗"],"tip":"/t/ + /j/ 合并为 /tʃ/；因为真想向对方核实确认，结尾明显上扬 ↗（对比 S10 的附和降调）。"}],"checks":["won't you 自然同化成 /ˈwoʊntʃə/ 了吗？","句尾有明显上扬、体现“向你确认”的语气吗？"]},{"id":"d2_1","kind":"dialogue","dialogueId":"d2","turn":1,"role":"A","speaker":"F","speakerName":"Maya (A)","voiceEdge":"en-US-AvaMultilingualNeural","rateEdge":"-2%","display":"Didn't you finish the presentation last night?","ttsText":"Didn't you finish the presentation last night?","elevenPrompt":"[curious, slightly surprised] Didn't you finish the presentation last night?","elevenNote":"否定一般疑问句上扬 ↗；didn't you 融合成 /ˈdɪdntʃə/，last night 省 t。","ipa":"/ˈdɪdntʃə ˈfɪnɪʃ ðə ˌprɛzənˈteɪʃən ˌlæs ˈnaɪt/","rhythm":"DID-n't-chə FIN-ish ðə pre-zen-TA-tion las ↗NIGHT","ruleTags":["融合同化 /tʃ/","省音","Yes/No 升调 ↗"],"zh":"你昨晚没做完那个演示文稿吗？","contour":{"label":"惊讶确认一般疑问句：↗","points":[[8,48],[26,42],[44,50],[62,38],[78,52],[94,18]],"focus":[{"x":94,"y":18,"label":"last night ↗"}]},"chunks":[{"text":"Didn't you","style":"link","ipa":"/ˈdɪdntʃə/","tags":["融合同化 /t+j→tʃ/"],"tip":"高频口语连读，/t/ + /j/ 顺滑成 /tʃ/，you 弱成 /ə/。"},{"text":"finish the","style":"stress","ipa":"/ˈfɪnɪʃ ðə/","tags":["双松短 /ɪ/"],"tip":"轻快连接。"},{"text":"presentation","style":"stress","ipa":"/ˌprɛzənˈteɪʃən/","tags":["主重音在 -ta-"],"tip":"美音最常见第一音节读 /prɛ-/，主重音落在 /ˈteɪ/。"},{"text":"last night?","style":"nuclear","arrow":"↗","ipa":"/ˌlæs ˈnaɪt/","tags":["省 /t/","升调 ↗"],"tip":"last 的 /t/ 省掉，然后稳稳上扬收问。"}],"checks":["Didn't you 融合自然吗？","last night 省掉了 t 并顺利上扬吗？"]},{"id":"d2_2","kind":"dialogue","dialogueId":"d2","turn":2,"role":"B","speaker":"M","speakerName":"Alex (B)","voiceEdge":"en-US-AndrewMultilingualNeural","rateEdge":"-2%","display":"Not really. The internet kept cutting out, so I couldn't upload it.","ttsText":"Not really. The internet kept cutting out, so I couldn't upload it.","elevenPrompt":"[slightly frustrated, natural] Not really. [pause] The internet kept cutting out, so I couldn't upload it.","elevenNote":"注意短答 Not really、internet 弱化 t、cutting 闪音、upload it 辅元连读。","ipa":"/ˈnɑːt ˈrɪli | ði ˈɪnərnɛt ˈkɛpt ˈkʌɾɪŋ ˈaʊt | soʊ aɪ ˈkʊdn̩t ˈʌploʊdɪt/","rhythm":"not ↘RE-ly  |  ði IN-ər-net kept CU-ding ↗OUT  |  so I COUL-dn't UP-load-it ↘","ruleTags":["省略短答","n 后省 t","闪音 /ɾ/","辅元连读"],"zh":"不太算。网一直断，所以我没传上去。","contour":{"label":"短答降调 + 原因衔接 + 结尾降落","points":[[8,42],[20,76],[36,38],[50,32],[62,52],[76,38],[94,84]],"focus":[{"x":20,"y":76,"label":"really ↘"},{"x":50,"y":32,"label":"out ↗"},{"x":94,"y":84,"label":"upload it ↘"}]},"chunks":[{"text":"Not really.","style":"stress","arrow":"↘","ipa":"/ˈnɑːt ˈrɪli/","tags":["地道短答","/r/ vs /l/"],"tip":"接住对方是非问句的极常用委婉否定短答，重音落 really。"},{"text":"The internet","style":"link","ipa":"/ði ˈɪnərnɛt/","tags":["元音前 /ði/","n 后省 t"],"tip":"the 在元音前读 /ði/；internet 中间 t 在快语速美音里常省成 /ˈɪnərnɛt/。"},{"text":"kept cutting out,","style":"stress","arrow":"↗","ipa":"/ˈkɛpt ˈkʌɾɪŋ ˈaʊt/","tags":["闪音 /ɾ/","未完衔接"],"tip":"cutting 的 tt 弹成闪音 /ˈkʌɾɪŋ/，微停连到结果。"},{"text":"so I couldn't","style":"stress","ipa":"/soʊ aɪ ˈkʊdn̩t/","tags":["松短 /ʊ/","成音节 /n̩/"],"tip":"couldn't 元音放松短促，带出否定重量。"},{"text":"upload it.","style":"nuclear","arrow":"↘","ipa":"/ˈʌploʊdɪt/","tags":["辅元连读","降调"],"tip":"d 并入 it 连成 /ˈʌploʊdɪt/（重音可在 up- 或 -load，句尾降落）。"}],"checks":["The internet 读出 /ði/ 和轻弱 t 了吗？","cutting 闪音与 upload it 连读顺畅吗？"]},{"id":"d2_3","kind":"dialogue","dialogueId":"d2","turn":3,"role":"A","speaker":"F","speakerName":"Maya (A)","voiceEdge":"en-US-AvaMultilingualNeural","rateEdge":"-2%","display":"Oh, I did too! My router wouldn't even turn on.","ttsText":"Oh, I did too! My router wouldn't even turn on.","elevenPrompt":"[sympathetic, surprised] Oh, I did TOO! [pause] My router wouldn't even turn ON.","elevenNote":"接话短答：突出 I 与 TOO 的强烈共鸣，router 闪音，turn on 连读。","ipa":"/oʊ | aɪ ˈdɪd ˈtuː | maɪ ˈraʊɾər ˈwʊdn̩t ˈiːvən ˈtɜːrn ˈɑːn/","rhythm":"OH  |  I did ↗↘TOO  |  my ROU-dər WOUL-dn't e-ven TURN ↘ON","ruleTags":["接话重音","闪音 /ɾ/","辅元连读","重读 /ɜːr/"],"zh":"噢，我也是！我的路由器连开机都开不了。","contour":{"label":"共鸣高涨 ↗↘ + 吐槽降调","points":[[8,36],[20,30],[32,16],[42,68],[56,36],[72,42],[84,30],[95,84]],"focus":[{"x":32,"y":16,"label":"TOO ↗↘"},{"x":95,"y":84,"label":"on ↘"}]},"chunks":[{"text":"Oh, I did too!","style":"nuclear","arrow":"↗↘","ipa":"/oʊ | aɪ ˈdɪd ˈtuː/","tags":["共鸣短答","升降峰"],"tip":"接话时重音落在 did / too 上呼应对方遭遇，带出感同身受的语气起伏。"},{"text":"My router","style":"stress","ipa":"/maɪ ˈraʊɾər/","tags":["闪音 /ɾ/","卷舌"],"tip":"美音里 router 读 /ˈraʊɾər/（不同于英音 /ˈruːtə/），中间闪音。"},{"text":"wouldn't even","style":"stress","ipa":"/ˈwʊdn̩t ˈiːvən/","tags":["松短 /ʊ/","紧长 /iː/"],"tip":"放松 /ʊ/ 切换到紧长 /iː/，表达“居然连……都不行”。"},{"text":"turn on.","style":"nuclear","arrow":"↘","ipa":"/ˈtɜːrn ˈɑːn/","tags":["重读 /ɜːr/","辅元连读"],"tip":"turn 饱满 /ɜːr/，词尾 n 自然连入 on 形成 /ˈtɜːrnɑːn/，收降。"}],"checks":["I did too! 的接话重音与共鸣感自然吗？","router 读成美音 /ˈraʊɾər/ 并连读了 turn on 吗？"]},{"id":"d2_4","kind":"dialogue","dialogueId":"d2","turn":4,"role":"B","speaker":"M","speakerName":"Alex (B)","voiceEdge":"en-US-AndrewMultilingualNeural","rateEdge":"-2%","display":"At least we saved the backup. You still want me to record it?","ttsText":"At least we saved the backup. You still want me to record it?","elevenPrompt":"[relieved, then casual questioning] At least we saved the backup. [pause] You still want me to reCORD it?","elevenNote":"saved 保持单音节 /seɪvd/；口语省略句尾上扬 ↗；动词 record 重音在后并连读 it。","ipa":"/ət ˈliːst wi ˈseɪvd ðə ˈbækʌp | ju ˈstɪl ˈwɑːnt mi tə rɪˈkɔːrdɪt/","rhythm":"ət LEAST wi SAVED ðə ↘BACK-up  |  you still WANT me tə re-↗CORD-it","ruleTags":["-ed /d/","省略一般疑问 ↗","动词 reCORD","辅元连读"],"zh":"至少咱们还存了备份。你还要我把它录下来吗？","contour":{"label":"松口气陈述 + 省略疑问升调 ↗","points":[[6,48],[18,32],[32,40],[46,74],[58,54],[72,46],[84,38],[95,18]],"focus":[{"x":46,"y":74,"label":"backup ↘"},{"x":95,"y":18,"label":"record it ↗"}]},"chunks":[{"text":"At least","style":"weak","ipa":"/ət ˈliːst/","tags":["弱读 /ə/","紧长 /iː/"],"tip":"at 弱成 /ət/，焦点放在 least。"},{"text":"we saved","style":"stress","ipa":"/wi ˈseɪvd/","tags":["-ed /d/ (单音节)"],"tip":"浊音 /v/ 后读 /d/，绝对不要多念成 save-de。"},{"text":"the backup.","style":"stress","arrow":"↘","ipa":"/ðə ˈbækʌp/","tags":["前低 /æ/","复合名词重前"],"tip":"重音在 back，稳稳收降。"},{"text":"You still want me to","style":"weak","ipa":"/ju ˈstɪl ˈwɑːnt mi tə/","tags":["口语省 Do","弱读 to"],"tip":"真实口语常省掉句首 Do，靠语调上扬表达疑问；to 弱读 /tə/。"},{"text":"record it?","style":"nuclear","arrow":"↗","ipa":"/rɪˈkɔːrdɪt/","tags":["动词重后","辅元连读","疑问升调"],"tip":"动词重音在第二音节 /ˈkɔːrd/，紧接连读 it，尾音顺势上扬 ↗。"}],"checks":["saved 读成利落单音节 /seɪvd/ 了吗？","省略 Do 的疑问句靠 record it ↗ 明确上扬了吗？"]},{"id":"d2_5","kind":"dialogue","dialogueId":"d2","turn":5,"role":"A","speaker":"F","speakerName":"Maya (A)","voiceEdge":"en-US-AvaMultilingualNeural","rateEdge":"-2%","display":"Yeah, I do—it's better than starting over, though.","ttsText":"Yeah, I do. It's better than starting over, though.","elevenPrompt":"[agreeing, lighthearted shrug] Yeah, I DO. [pause] It's better than starting over, though.","elevenNote":"强调肯定短答 I DO；两个美音闪音 better / starting；句尾保留轻微转折韵味。","ipa":"/ˈjæ | aɪ ˈduː | ɪts ˈbɛɾər ðən ˈstɑːrɾɪŋ ˈoʊvər ðoʊ/","rhythm":"yeah, I ↘DO  |  it's BE-dər ðən STAR-ding ↘↗O-vər, though","ruleTags":["强调短答","双闪音 /ɾ/","弱读 than","降升余韵"],"zh":"嗯，要录——总比从头开始强嘛。","contour":{"label":"坚定短答 + 轻松转折降升余韵","points":[[8,42],[20,30],[30,74],[46,40],[60,34],[74,64],[86,38],[96,48]],"focus":[{"x":20,"y":30,"label":"I DO ↘"},{"x":74,"y":64,"label":"over ↘↗"}]},"chunks":[{"text":"Yeah, I do—","style":"nuclear","arrow":"↘","ipa":"/ˈjæ | aɪ ˈduː/","tags":["肯定短答"],"tip":"接住对方问题，重音落在 do 上干脆拍板。"},{"text":"it's better","style":"stress","ipa":"/ɪts ˈbɛɾər/","tags":["闪音 /ɾ/","卷舌"],"tip":"经典闪音 /ˈbɛɾər/。"},{"text":"than","style":"weak","ipa":"/ðən/","tags":["弱读 /ə/","虚词 /ð/"],"tip":"比较结构里的 than 通常弱化为 /ðən/。"},{"text":"starting","style":"stress","ipa":"/ˈstɑːrɾɪŋ/","tags":["卷舌后闪音 /ɾ/"],"tip":"美音里 /r/ + /t/ 在元音前同样常弹成闪音 /ˈstɑːrɾɪŋ/。"},{"text":"over, though.","style":"nuclear","arrow":"↘↗","ipa":"/ˈoʊvər ðoʊ/","tags":["轻降升余韵"],"tip":"带出“虽然麻烦点，但也还行”的轻松收尾感。"}],"checks":["than 弱读成 /ðən/ 了吗？","better 和 starting 的两处闪音都很轻快吗？"]}];
 
-            quizContainer.style.display = 'block';
-            resultScreen.style.display = 'none';
-            btnSubmit.style.display = 'none';
-            currentQuestionIndex = 0;
-            score = 0;
+const DIALOGUE_META = {
+  d1: {
+    id: "d1",
+    code: "D1",
+    title: "周末约咖啡",
+    desc: "Wh- 疑问降调 · 选择疑问 ↗↗↘ · 不确定反义疑问 ↗ · gonna / let me / give me / has to 清化 · 对比焦点转移"
+  },
+  d2: {
+    id: "d2",
+    code: "D2",
+    title: "下班复盘",
+    desc: "省略短答 (Not really / I did too! / I do) · didn't you 同化 · internet 省 t · 动词 reCORD · 降升余韵"
+  }
+};
 
-            if (mode === 'seq') {
-                scoreDisplay.innerText = "模式: 顺序全刷";
-            } else if (mode === 'mock') {
-                scoreDisplay.innerText = "模式: 随机模考 | 当前得分: 0";
-                btnSubmit.style.display = 'block';
-                mockQuestions = [...database].sort(() => 0.5 - Math.random()).slice(0, 40);
-            } else if (mode === 'mistakes') {
-                if (mistakes.size === 0) {
-                    alert("太棒了！当前错题本为空，无需复习！");
-                    switchMode('seq');
-                    return;
-                }
-                scoreDisplay.innerText = "模式: 错题重刷";
-                mockQuestions = Array.from(mistakes).map(index => database[index]);
-            }
+/* ================= STATE ================= */
+const LS_KEY = "ga_trainer_clean_v2";
+const defaultState = {
+  theme: window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
+  mode: "sentence", // sentence | dialogue
+  activeId: "s01",
+  activeDlg: "d1",
+  layer: "lean", // lean | blind | full
+  blindMaskEnabled: false,
+  blindRevealed: false,
+  filter: "all",
+  warmupActive: false,
+  warmupIds: [],
+  roleMute: "none",
+  rate: 1.0,
+  chunkLoop: 1,
+  echoEnabled: false,
+  echoRatio: 1.35,
+  autoNext: false,
+  voiceM: "",
+  voiceF: "",
+  statuses: {},
+  checks: {},
+  customItems: []
+};
 
-            loadQuestion();
+let state = loadState();
+function loadState() {
+  try {
+    const raw = localStorage.getItem(LS_KEY) || localStorage.getItem("ga_trainer_pro_v2");
+    if (!raw) return { ...defaultState };
+    return { ...defaultState, ...JSON.parse(raw) };
+  } catch {
+    return { ...defaultState };
+  }
+}
+function saveState() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch {}
+}
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
+}
+
+function getAllItems() {
+  return [...CORE_ITEMS, ...(state.customItems || [])];
+}
+function getItemById(id) {
+  return getAllItems().find(x => x.id === id) || CORE_ITEMS[0];
+}
+function getFilteredCoreSentences() {
+  const singles = CORE_ITEMS.filter(x => x.kind === "sentence");
+  if (state.warmupActive) {
+    if (!state.warmupIds.length) pickWarmupIds();
+    const set = new Set(state.warmupIds);
+    return singles.filter(x => set.has(x.id));
+  }
+  if (state.filter === "all") return singles;
+  return singles.filter(x => x.category === state.filter);
+}
+function getNavigableSingleList() {
+  return [...getFilteredCoreSentences(), ...(state.customItems || [])];
+}
+function pickWarmupIds() {
+  const singles = CORE_ITEMS.filter(x => x.kind === "sentence");
+  const score = it => {
+    const st = state.statuses[it.id];
+    if (st === "new") return 0 + Math.random() * 0.2;
+    if (!st) return 1 + Math.random() * 0.2;
+    if (st === "mid") return 2 + Math.random() * 0.2;
+    return 3 + Math.random() * 0.2;
+  };
+  state.warmupIds = [...singles].sort((a, b) => score(a) - score(b)).slice(0, 3).map(x => x.id);
+  saveState();
+}
+
+/* ================= INDEXEDDB LOCAL MP3 ================= */
+const IDB_NAME = "ga_trainer_audio_db";
+const IDB_STORE = "overrides";
+let idbPromise = null;
+const customAudioMap = new Map();
+const embeddedUrlMap = new Map();
+
+function openIDB() {
+  if (idbPromise) return idbPromise;
+  idbPromise = new Promise((resolve) => {
+    if (!("indexedDB" in window)) return resolve(null);
+    try {
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+    } catch { resolve(null); }
+  });
+  return idbPromise;
+}
+
+async function idbPutAudio(id, blob, name) {
+  const db = await openIDB();
+  if (!db) return;
+  return new Promise((res) => {
+    const tx = db.transaction(IDB_STORE, "readwrite");
+    tx.objectStore(IDB_STORE).put({ blob, name, ts: Date.now() }, id);
+    tx.oncomplete = () => res();
+    tx.onerror = () => res();
+  });
+}
+
+async function idbDeleteAllAudio() {
+  const db = await openIDB();
+  if (!db) return;
+  return new Promise((res) => {
+    const tx = db.transaction(IDB_STORE, "readwrite");
+    tx.objectStore(IDB_STORE).clear();
+    tx.oncomplete = () => res();
+    tx.onerror = () => res();
+  });
+}
+
+async function idbLoadAllAudio() {
+  const db = await openIDB();
+  if (!db) return;
+  return new Promise((res) => {
+    const tx = db.transaction(IDB_STORE, "readonly");
+    const req = tx.objectStore(IDB_STORE).openCursor();
+    req.onsuccess = (e) => {
+      const cur = e.target.result;
+      if (!cur) return res();
+      const val = cur.value;
+      if (val && val.blob) {
+        customAudioMap.set(cur.key, { url: URL.createObjectURL(val.blob), blob: val.blob, name: val.name || (cur.key + ".mp3"), duration: 0 });
+      }
+      cur.continue();
+    };
+    req.onerror = () => res();
+  });
+}
+
+function getEmbeddedTrack(id) {
+  const pack = window.__AUDIO_PACK__ || {};
+  const entry = pack[id];
+  if (!entry || !entry.b64) return null;
+  if (embeddedUrlMap.has(id)) return embeddedUrlMap.get(id);
+  try {
+    const bin = atob(entry.b64);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    const blob = new Blob([arr], { type: entry.mime || "audio/mpeg" });
+    const rec = {
+      url: URL.createObjectURL(blob),
+      duration: entry.duration || 0,
+      source: entry.source || "edge-tts",
+      voice: entry.voice || "Embedded Neural",
+      words: Array.isArray(entry.words) ? entry.words : []
+    };
+    embeddedUrlMap.set(id, rec);
+    return rec;
+  } catch {
+    return null;
+  }
+}
+
+function getAudioSourceInfo(id) {
+  if (customAudioMap.has(id)) {
+    const c = customAudioMap.get(id);
+    return { type: "custom", label: "本地 MP3", url: c.url, name: c.name, words: [], duration: c.duration || 0 };
+  }
+  const emb = getEmbeddedTrack(id);
+  if (emb) {
+    return {
+      type: "embedded",
+      label: emb.source === "custom-mp3" ? "内嵌精修 MP3" : "内嵌美音 MP3",
+      url: emb.url,
+      words: emb.words,
+      duration: emb.duration || 0,
+      voice: emb.voice
+    };
+  }
+  return { type: "tts", label: "浏览器美音 TTS", url: null, words: [], duration: 0 };
+}
+
+/* ================= TTS FALLBACK ================= */
+let allVoices = [];
+function loadVoices() {
+  if (!("speechSynthesis" in window)) return;
+  allVoices = window.speechSynthesis.getVoices() || [];
+  const enUs = allVoices.filter(v => (v.lang || "").toLowerCase().startsWith("en-us"));
+  const list = enUs.length ? enUs : allVoices.filter(v => (v.lang || "").toLowerCase().startsWith("en"));
+  const rank = (v, fem) => {
+    const n = (v.name || "").toLowerCase();
+    let sc = (v.lang || "").toLowerCase() === "en-us" ? 30 : 0;
+    if (n.includes("natural") || n.includes("neural") || n.includes("online")) sc += 25;
+    if (n.includes("andrew") || n.includes("ava") || n.includes("brian") || n.includes("emma")) sc += 22;
+    if (n.includes("samantha") || n.includes("aria") || n.includes("guy") || n.includes("jenny")) sc += 16;
+    if (n.includes("google us english")) sc += 12;
+    if (fem && (n.includes("ava") || n.includes("emma") || n.includes("aria") || n.includes("jenny") || n.includes("samantha") || n.includes("female") || n.includes("zira"))) sc += 14;
+    if (!fem && (n.includes("andrew") || n.includes("brian") || n.includes("guy") || n.includes("davis") || n.includes("male") || n.includes("david"))) sc += 14;
+    return sc;
+  };
+  if (!state.voiceM && list.length) state.voiceM = [...list].sort((a,b) => rank(b,false)-rank(a,false))[0].name;
+  if (!state.voiceF && list.length) state.voiceF = [...list].sort((a,b) => rank(b,true)-rank(a,true))[0].name;
+
+  const mSel = document.getElementById("selVoiceM");
+  const fSel = document.getElementById("selVoiceF");
+  if (!mSel || !fSel) return;
+  const opts = list.length
+    ? list.map(v => `<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join("")
+    : `<option value="">未检测到 en-US 音色</option>`;
+  mSel.innerHTML = opts;
+  fSel.innerHTML = opts;
+  if (state.voiceM) mSel.value = state.voiceM;
+  if (state.voiceF) fSel.value = state.voiceF;
+}
+if ("speechSynthesis" in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+function pickVoiceForSpeaker(speaker) {
+  const target = speaker === "F" ? state.voiceF : state.voiceM;
+  return allVoices.find(v => v.name === target)
+    || allVoices.find(v => (v.lang || "").toLowerCase() === "en-us")
+    || allVoices.find(v => (v.lang || "").toLowerCase().startsWith("en"))
+    || null;
+}
+
+/* ================= CHUNK TIMESTAMP ALIGNMENT ================= */
+const ALIAS_GROUPS = [
+  ["want to", "wanna"], ["going to", "gonna"], ["you've got to", "you gotta"],
+  ["got to", "gotta"], ["let me", "lemme"], ["give me", "gimme"], ["would have", "would've"]
+];
+function normTok(w) { return String(w || "").toLowerCase().replace(/[^a-z0-9']/g, ""); }
+function expandChunkWords(txt) {
+  let s = String(txt || "").toLowerCase();
+  for (const [k, v] of ALIAS_GROUPS) if (s.includes(k)) s = s.replace(k, v);
+  return s.split(/\s+/).map(normTok).filter(Boolean);
+}
+
+function getChunkRanges(item, info, realDuration) {
+  const chunks = item.chunks || [];
+  if (!chunks.length) return [];
+  const dur = realDuration || info.duration || 0;
+
+  if (info.words && info.words.length > 0) {
+    const wArr = info.words.map(w => ({ ...w, norm: normTok(w.text) })).filter(w => w.norm);
+    let cursor = 0;
+    const rawRanges = chunks.map(ch => {
+      const tokens = expandChunkWords(ch.text);
+      if (!tokens.length) return null;
+      let startIdx = -1, endIdx = -1;
+      const startProbe = cursor;
+      for (const t of tokens) {
+        let found = -1;
+        for (let k = cursor; k < Math.min(wArr.length, cursor + 5); k++) {
+          if (wArr[k].norm === t || wArr[k].norm.replace(/'/g,"") === t.replace(/'/g,"")
+              || (t === "wanna" && (wArr[k].norm === "want" || wArr[k].norm === "wanna"))
+              || (t === "gonna" && (wArr[k].norm === "going" || wArr[k].norm === "gonna"))
+              || (t === "gotta" && (wArr[k].norm === "got" || wArr[k].norm === "gotta"))) {
+            found = k; break;
+          }
         }
-
-        function loadQuestion() {
-            expBox.style.display = 'none';
-            optionsContainer.innerHTML = '';
-
-            let qData, total;
-            if (currentMode === 'seq') {
-                qData = database[currentQuestionIndex];
-                total = database.length;
-            } else {
-                qData = mockQuestions[currentQuestionIndex];
-                total = mockQuestions.length;
-            }
-
-            progressText.innerText = `进度: ${currentQuestionIndex + 1} / ${total}`;
-            questionText.innerText = `${currentQuestionIndex + 1}. ${qData.q}`;
-
-            qData.o.forEach((opt, index) => {
-                const div = document.createElement('div');
-                div.className = 'option';
-                div.innerText = `${String.fromCharCode(65 + index)}. ${opt}`;
-                div.onclick = () => selectOption(div, index, qData);
-                optionsContainer.appendChild(div);
-            });
-
-            btnPrev.disabled = currentQuestionIndex === 0;
-            btnNext.disabled = currentQuestionIndex === total - 1;
+        if (found !== -1) {
+          if (startIdx === -1) startIdx = found;
+          endIdx = found;
+          cursor = found + 1;
         }
+      }
+      if (startIdx !== -1 && endIdx !== -1) {
+        return {
+          start: Math.max(0, wArr[startIdx].start - 0.03),
+          end: Math.min(dur > 0 ? dur : 999, wArr[endIdx].end + 0.07),
+          exact: true
+        };
+      }
+      cursor = startProbe;
+      return null;
+    });
+    if (rawRanges.every(Boolean)) return rawRanges;
+  }
 
-        function selectOption(elem, selectedIndex, qData) {
-            if (optionsContainer.querySelector('.correct') || optionsContainer.querySelector('.wrong')) return;
+  if (dur > 0) {
+    const weights = chunks.map(ch => {
+      const base = Math.max(2, ch.text.replace(/[^a-zA-Z]/g, "").length);
+      return ch.style === "weak" ? base * 0.72 : (ch.style === "nuclear" ? base * 1.18 : base);
+    });
+    const sum = weights.reduce((a, b) => a + b, 0);
+    let acc = 0.04;
+    const usable = Math.max(0.4, dur - 0.12);
+    return weights.map(w => {
+      const span = (w / sum) * usable;
+      const start = acc;
+      acc += span;
+      return { start: Math.max(0, start - 0.02), end: Math.min(dur, acc + 0.05), exact: false };
+    });
+  }
+  return [];
+}
 
-            const options = optionsContainer.children;
-            const isCorrect = selectedIndex === qData.a;
+/* ================= PLAYBACK ENGINE ================= */
+const player = new Audio();
+let rafId = 0;
+let echoTimer = 0;
+let playbackToken = 0;
+let activePlayMode = "idle";
+let activePlayId = null;
+let selectedChunkRef = null; // { id, idx }
+let activeAltFocusIdx = 0;
+let dialogueCancel = false;
+let currentSliceEnd = null;
 
-            if (isCorrect) {
-                elem.classList.add('correct');
-                if (currentMode === 'mock') {
-                    score += 2;
-                    scoreDisplay.innerText = `模式: 随机模考 | 当前得分: ${score}`;
-                }
-            } else {
-                elem.classList.add('wrong');
-                options[qData.a].classList.add('correct');
+function setPitchSafeRate(el, r) {
+  el.playbackRate = r;
+  try { el.preservesPitch = true; } catch {}
+  try { el.mozPreservesPitch = true; } catch {}
+  try { el.webkitPreservesPitch = true; } catch {}
+}
 
-                // 错题收录
-                let originalIndex = database.indexOf(qData);
-                mistakes.add(originalIndex);
-                mistakeCountText.innerText = mistakes.size;
-            }
+function stopAllPlayback() {
+  playbackToken++;
+  dialogueCancel = true;
+  currentSliceEnd = null;
+  if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+  if (echoTimer) { clearInterval(echoTimer); echoTimer = 0; }
+  try { player.pause(); } catch {}
+  try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch {}
+  try { if (recAudioEl) recAudioEl.pause(); } catch {}
+  activePlayMode = "idle";
+  activePlayId = null;
+  updateProgressUI(0, 0, false);
+  hideEchoBanners();
+  document.querySelectorAll(".chunk-btn.playing").forEach(el => el.classList.remove("playing"));
+  document.querySelectorAll(".dlg-line.active-turn, .dlg-line.muted-turn").forEach(el => el.classList.remove("active-turn", "muted-turn"));
+  updatePlayBtns(false);
+}
 
-            expText.innerText = qData.e;
-            expBox.style.display = 'block';
-        }
+function updatePlayBtns(isPlaying) {
+  const m = document.getElementById("mPlay");
+  if (m) m.textContent = isPlaying ? "停止" : "播放";
+  const mainB = document.getElementById("btnPlayMain");
+  if (mainB) mainB.innerHTML = isPlaying ? '■ 停止 <span class="kbd">Space</span>' : '▶ 播放整句 <span class="kbd">Space</span>';
+}
 
-        function nextQuestion() {
-            let total = (currentMode === 'seq') ? database.length : mockQuestions.length;
-            if (currentQuestionIndex < total - 1) {
-                currentQuestionIndex++;
-                loadQuestion();
-            }
-        }
+function hideEchoBanners() {
+  const b1 = document.getElementById("echoBanner");
+  const b2 = document.getElementById("dlgEchoBanner");
+  if (b1) b1.classList.remove("show");
+  if (b2) b2.classList.remove("show");
+}
 
-        function prevQuestion() {
-            if (currentQuestionIndex > 0) {
-                currentQuestionIndex--;
-                loadQuestion();
-            }
-        }
+function updateProgressUI(cur, dur, isEcho) {
+  const fill = document.getElementById("progFill");
+  const timeEl = document.getElementById("progTime");
+  if (!fill || !timeEl) return;
+  const pct = dur > 0 ? Math.min(100, (cur / dur) * 100) : 0;
+  fill.style.width = pct.toFixed(1) + "%";
+  fill.classList.toggle("echo", !!isEcho);
+  timeEl.textContent = `${cur.toFixed(1)}s / ${dur > 0 ? dur.toFixed(1) + "s" : "--"}`;
+}
 
-        function submitMock() {
-            if (!confirm("确定要交卷吗？未做的题目不得分哦！")) return;
-            quizContainer.style.display = 'none';
-            resultScreen.style.display = 'block';
-            document.getElementById('final-score').innerText = score + " 分";
-            document.getElementById('final-score').style.color = (score >= 50) ? "#4caf50" : "#f44336";
-        }
+function playItemPromise(item, opts = {}) {
+  const token = opts.token ?? playbackToken;
+  const rate = opts.rate ?? state.rate;
+  const info = getAudioSourceInfo(item.id);
 
-        // 启动
-        loadQuestion();
-    </script>
+  if (info.url) {
+    return new Promise((resolve) => {
+      if (token !== playbackToken) return resolve(false);
+      const isSameSrc = player.currentSrc === info.url || player.getAttribute("data-url") === info.url;
+      if (!isSameSrc) {
+        player.onloadedmetadata = null;
+        player.src = info.url;
+        player.setAttribute("data-url", info.url);
+      }
+      setPitchSafeRate(player, rate);
+
+      const startAt = opts.start ?? 0;
+      const startPlayback = () => {
+        if (token !== playbackToken) return resolve(false);
+        const dur = isFinite(player.duration) ? player.duration : (info.duration || 0);
+        if (info.type === "custom" && customAudioMap.has(item.id)) customAudioMap.get(item.id).duration = dur;
+        try { player.currentTime = Math.min(Math.max(0, startAt), Math.max(0, dur - 0.05)); } catch {}
+        setPitchSafeRate(player, rate);
+        currentSliceEnd = typeof opts.end === "number" ? Math.min(dur || opts.end, opts.end) : null;
+
+        const tick = () => {
+          if (token !== playbackToken) return;
+          const ct = player.currentTime || 0;
+          if (!opts.suppressProgress) {
+            if (currentSliceEnd !== null) updateProgressUI(Math.max(0, ct - startAt), Math.max(0.1, currentSliceEnd - startAt), false);
+            else updateProgressUI(ct, dur, false);
+          }
+          if (currentSliceEnd !== null && ct >= currentSliceEnd) {
+            player.pause();
+            currentSliceEnd = null;
+            resolve(true);
+            return;
+          }
+          if (!player.paused && !player.ended) rafId = requestAnimationFrame(tick);
+        };
+
+        player.onended = () => {
+          if (token !== playbackToken) return resolve(false);
+          if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+          if (!opts.suppressProgress) updateProgressUI(dur, dur, false);
+          resolve(true);
+        };
+        player.onerror = () => resolve(false);
+        player.play().then(() => { rafId = requestAnimationFrame(tick); }).catch(() => {
+          showToast("音频播放被拦截，请再点一次播放。");
+          resolve(false);
+        });
+      };
+
+      if (isSameSrc && player.readyState >= 1) startPlayback();
+      else player.onloadedmetadata = () => { player.onloadedmetadata = null; startPlayback(); };
+    });
+  }
+
+  return speakTextPromise(opts.textOverride || item.ttsText || item.display, item.speaker || "M", rate, token, opts.suppressProgress);
+}
+
+function speakTextPromise(text, speaker = "M", rate = state.rate, token = playbackToken, suppressProgress = false) {
+  return new Promise((resolve) => {
+    if (!("speechSynthesis" in window)) {
+      showToast("当前浏览器不支持语音合成，请在「设置」中导入 MP3。");
+      return resolve(false);
+    }
+    if (token !== playbackToken) return resolve(false);
+    try { window.speechSynthesis.cancel(); } catch {}
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "en-US";
+    utter.rate = Math.max(0.55, Math.min(1.3, rate));
+    const v = pickVoiceForSpeaker(speaker);
+    if (v) utter.voice = v;
+
+    const estDur = Math.max(1.0, (text.split(/\s+/).length * 0.40) / rate);
+    const t0 = performance.now();
+    const tick = () => {
+      if (token !== playbackToken) return;
+      const elapsed = (performance.now() - t0) / 1000;
+      if (!suppressProgress) updateProgressUI(Math.min(estDur, elapsed), estDur, false);
+      if (elapsed < estDur && activePlayMode !== "idle") rafId = requestAnimationFrame(tick);
+    };
+    utter.onstart = () => { rafId = requestAnimationFrame(tick); };
+    utter.onend = () => {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      if (!suppressProgress) updateProgressUI(estDur, estDur, false);
+      resolve(token === playbackToken);
+    };
+    utter.onerror = () => resolve(false);
+    window.speechSynthesis.speak(utter);
+  });
+}
+
+function runCountdown(seconds, bannerEl, textEl, secEl, label, token) {
+  return new Promise((resolve) => {
+    if (token !== playbackToken) return resolve(false);
+    const total = Math.max(1.2, seconds);
+    const t0 = performance.now();
+    if (bannerEl) { bannerEl.classList.add("show"); textEl.textContent = label; }
+    echoTimer = setInterval(() => {
+      if (token !== playbackToken) { clearInterval(echoTimer); echoTimer = 0; return resolve(false); }
+      const elapsed = (performance.now() - t0) / 1000;
+      const rem = Math.max(0, total - elapsed);
+      if (secEl) secEl.textContent = rem.toFixed(1) + "s";
+      updateProgressUI(elapsed, total, true);
+      if (rem <= 0) {
+        clearInterval(echoTimer); echoTimer = 0;
+        if (bannerEl) bannerEl.classList.remove("show");
+        resolve(true);
+      }
+    }, 80);
+  });
+}
+
+async function playFullSentence(id, allowChain = true) {
+  if (activePlayMode === "sentence" && activePlayId === id) {
+    stopAllPlayback();
+    return;
+  }
+  stopAllPlayback();
+  const token = ++playbackToken;
+  const item = getItemById(id);
+  activePlayMode = "sentence";
+  activePlayId = id;
+  updatePlayBtns(true);
+
+  const tStart = performance.now();
+  const ok = await playItemPromise(item, { token, suppressProgress: state.mode === "dialogue" });
+  if (!ok || token !== playbackToken) {
+    if (token === playbackToken) stopAllPlayback();
+    return;
+  }
+  const actualDur = Math.max(1.4, (performance.now() - tStart) / 1000);
+
+  if (allowChain && state.echoEnabled && state.mode === "sentence") {
+    const done = await runCountdown(
+      actualDur * state.echoRatio,
+      document.getElementById("echoBanner"),
+      document.getElementById("echoText"),
+      document.getElementById("echoSec"),
+      "跟读留白 — 请开口复述刚才这句",
+      token
+    );
+    if (!done || token !== playbackToken) return;
+  }
+
+  if (allowChain && state.autoNext && state.mode === "sentence") {
+    const list = getNavigableSingleList();
+    const idx = list.findIndex(x => x.id === id);
+    if (idx !== -1 && idx + 1 < list.length) {
+      state.activeId = list[idx + 1].id;
+      selectedChunkRef = null;
+      activeAltFocusIdx = 0;
+      state.blindRevealed = false;
+      saveState();
+      renderAll();
+      playFullSentence(state.activeId, true);
+      return;
+    }
+  }
+  if (token === playbackToken) stopAllPlayback();
+}
+
+async function playChunkSlice(id, chunkIdx) {
+  stopAllPlayback();
+  const token = ++playbackToken;
+  const item = getItemById(id);
+  const chunk = item.chunks[chunkIdx];
+  if (!chunk) return;
+  selectedChunkRef = { id, idx: chunkIdx };
+  renderMainStage();
+
+  const btnEl = document.querySelector(`.chunk-btn[data-cid="${id}"][data-cidx="${chunkIdx}"]`);
+  if (btnEl) btnEl.classList.add("playing");
+
+  activePlayMode = "chunk";
+  activePlayId = id;
+  updatePlayBtns(true);
+
+  const info = getAudioSourceInfo(id);
+  let dur = info.duration || 0;
+  if (info.url && !dur) {
+    dur = await new Promise((res) => {
+      const tmp = new Audio(info.url);
+      tmp.onloadedmetadata = () => res(isFinite(tmp.duration) ? tmp.duration : 0);
+      tmp.onerror = () => res(0);
+    });
+    if (info.type === "custom" && customAudioMap.has(id)) customAudioMap.get(id).duration = dur;
+    if (info.type === "embedded" && embeddedUrlMap.has(id)) embeddedUrlMap.get(id).duration = dur;
+  }
+
+  const ranges = info.url ? getChunkRanges(item, info, dur) : [];
+  const slice = ranges[chunkIdx] || null;
+  const maxLoops = state.chunkLoop === 99 ? 999 : state.chunkLoop;
+
+  for (let i = 0; i < maxLoops; i++) {
+    if (token !== playbackToken) break;
+    let ok = false;
+    if (info.url && slice) ok = await playItemPromise(item, { token, start: slice.start, end: slice.end, suppressProgress: state.mode === "dialogue" });
+    else ok = await speakTextPromise(chunk.text, item.speaker || "M", state.rate, token, state.mode === "dialogue");
+    if (!ok || token !== playbackToken) break;
+    if (i + 1 < maxLoops) await new Promise(r => setTimeout(r, 320));
+  }
+  if (btnEl) btnEl.classList.remove("playing");
+  if (token === playbackToken) stopAllPlayback();
+}
+
+/* ================= MIC RECORDING & A/B COMPARE ================= */
+let mediaRecorder = null;
+let micStream = null;
+let recChunks = [];
+let recTimer = 0;
+let recSeconds = 0;
+let recAudioEl = null;
+const recordingsMap = new Map();
+
+async function toggleRecord(id) {
+  if (mediaRecorder && mediaRecorder.state === "recording") {
+    mediaRecorder.stop();
+    return;
+  }
+  stopAllPlayback();
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    showToast("当前环境不支持麦克风录音。");
+    return;
+  }
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const cands = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"];
+    const chosen = cands.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || "";
+    mediaRecorder = chosen ? new MediaRecorder(micStream, { mimeType: chosen }) : new MediaRecorder(micStream);
+    recChunks = [];
+    recSeconds = 0;
+
+    mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
+    mediaRecorder.onstop = () => {
+      clearInterval(recTimer);
+      if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+      const blob = new Blob(recChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+      if (recordingsMap.has(id)) URL.revokeObjectURL(recordingsMap.get(id).url);
+      recordingsMap.set(id, { url: URL.createObjectURL(blob), blob, dur: recSeconds });
+      updateRecButtons(false);
+      showToast(`已录下 ${recSeconds.toFixed(1)}s，点「A/B 对比」回听！`);
+      renderMainStage();
+    };
+
+    mediaRecorder.start();
+    updateRecButtons(true);
+    recTimer = setInterval(() => {
+      recSeconds += 0.1;
+      const b = document.getElementById("btnRecMain");
+      if (b) b.innerHTML = `● 停止 (${recSeconds.toFixed(1)}s) <span class="kbd">R</span>`;
+      const mb = document.getElementById("mRec");
+      if (mb) mb.textContent = `${recSeconds.toFixed(0)}s`;
+    }, 100);
+  } catch {
+    showToast("无法开启麦克风，请检查浏览器权限。");
+  }
+}
+
+function updateRecButtons(isRec) {
+  const b = document.getElementById("btnRecMain");
+  const mb = document.getElementById("mRec");
+  if (b) {
+    b.classList.toggle("recording", isRec);
+    b.innerHTML = isRec ? `● 停止 (0.0s) <span class="kbd">R</span>` : `● 录音 <span class="kbd">R</span>`;
+  }
+  if (mb) {
+    mb.classList.toggle("recording", isRec);
+    mb.textContent = isRec ? "停止" : "录音";
+  }
+}
+
+async function playABCompare(id) {
+  const rec = recordingsMap.get(id);
+  if (!rec) { showToast("请先点「录音」读一遍这句，再来对比。"); return; }
+  stopAllPlayback();
+  const token = ++playbackToken;
+  activePlayMode = "ab";
+  activePlayId = id;
+  updatePlayBtns(true);
+
+  showToast("A：原音示范 →");
+  const ok1 = await playItemPromise(getItemById(id), { token, suppressProgress: state.mode === "dialogue" });
+  if (!ok1 || token !== playbackToken) return stopAllPlayback();
+  await new Promise(r => setTimeout(r, 420));
+  if (token !== playbackToken) return;
+
+  showToast("B：你的录音 ←");
+  await new Promise((res) => {
+    recAudioEl = new Audio(rec.url);
+    recAudioEl.onended = () => res(true);
+    recAudioEl.onerror = () => res(false);
+    recAudioEl.play().catch(() => res(false));
+  });
+  if (token === playbackToken) stopAllPlayback();
+}
+
+/* ================= DIALOGUE CONTINUOUS PLAYER ================= */
+async function playDialogueSequence() {
+  stopAllPlayback();
+  const token = ++playbackToken;
+  dialogueCancel = false;
+  activePlayMode = "dialogue";
+  updatePlayBtns(true);
+
+  const lines = CORE_ITEMS.filter(x => x.kind === "dialogue" && x.dialogueId === state.activeDlg);
+  for (const line of lines) {
+    if (dialogueCancel || token !== playbackToken) break;
+    const el = document.querySelector(`.dlg-line[data-id="${line.id}"]`);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    if (state.roleMute === line.role) {
+      if (el) el.classList.add("muted-turn");
+      const est = Math.max(2.2, (line.display.split(/\s+/).length * 0.44) / state.rate) * state.echoRatio;
+      const done = await runCountdown(
+        est,
+        document.getElementById("dlgEchoBanner"),
+        document.getElementById("dlgEchoText"),
+        document.getElementById("dlgEchoSec"),
+        `轮到你演 ${line.speakerName}：请开口接话`,
+        token
+      );
+      if (el) el.classList.remove("muted-turn");
+      if (!done || token !== playbackToken) break;
+    } else {
+      if (el) el.classList.add("active-turn");
+      const ok = await playItemPromise(line, { token, suppressProgress: true });
+      if (el) el.classList.remove("active-turn");
+      if (!ok || token !== playbackToken) break;
+      await new Promise(r => setTimeout(r, 380));
+    }
+  }
+  if (token === playbackToken) stopAllPlayback();
+}
+
+/* ================= RENDERING ================= */
+function updateStats() {
+  const mastered = CORE_ITEMS.filter(x => state.statuses[x.id] === "ok").length;
+  const withMp3 = CORE_ITEMS.filter(x => getAudioSourceInfo(x.id).type !== "tts").length;
+  document.getElementById("statMastered").textContent = `${mastered}/${CORE_ITEMS.length}`;
+  document.getElementById("statAudioCount").textContent = `${withMp3}/${CORE_ITEMS.length}`;
+  const dot = document.getElementById("statAudioDot");
+  dot.classList.toggle("warn", withMp3 === 0);
+  dot.classList.toggle("accent", withMp3 > 0);
+  const dash = document.getElementById("audioDashSummary");
+  if (dash) dash.textContent = `已加载 ${withMp3}/22 条真美音 MP3`;
+}
+
+function buildContourSVG(contour, altIdx = 0) {
+  if (!contour || !contour.points || !contour.points.length) return "";
+  let pts = contour.points;
+  let focus = contour.focus || [];
+  if (altIdx > 0 && contour.altFocuses && contour.altFocuses[altIdx]) {
+    const af = contour.altFocuses[altIdx];
+    if (af.word === "mother") {
+      pts = [[5,58],[18,48],[34,42],[50,42],[68,16],[78,60],[88,68],[96,84]];
+      focus = [{ x: 68, y: 16, label: "MOTHer ↗↘" }];
+    } else if (af.word === "next") {
+      pts = [[5,58],[18,48],[36,44],[58,42],[77,16],[88,62],[96,84]];
+      focus = [{ x: 77, y: 16, label: "NEXT ↗↘" }];
+    } else if (af.word === "isn't it") {
+      pts = [[6,50],[18,36],[30,28],[40,56],[52,18],[60,52],[70,38],[79,68],[88,36],[96,46]];
+      focus = [{ x: 52, y: 18, label: "isn't it ↗ (真确认)" }, { x: 79, y: 68, label: "good ↘↗" }];
+    }
+  }
+  const coords = pts.map(([x, y]) => [x * 5.6, y * 0.68 + 8]);
+  let d = `M ${coords[0][0].toFixed(1)} ${coords[0][1].toFixed(1)}`;
+  for (let i = 1; i < coords.length; i++) {
+    const [px, py] = coords[i - 1];
+    const [cx, cy] = coords[i];
+    const mx = ((px + cx) / 2).toFixed(1);
+    d += ` C ${mx} ${py.toFixed(1)}, ${mx} ${cy.toFixed(1)}, ${cx.toFixed(1)} ${cy.toFixed(1)}`;
+  }
+  const dots = focus.map(f => {
+    const fx = f.x * 5.6, fy = f.y * 0.68 + 8;
+    const ty = fy < 26 ? fy + 16 : fy - 9;
+    return `<circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="4.5" fill="var(--warm)" stroke="var(--surface)" stroke-width="1.5"/>
+            <text x="${Math.min(520, Math.max(40, fx)).toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warm)">${esc(f.label)}</text>`;
+  }).join("");
+  return `<svg class="contour-svg" viewBox="0 0 560 76" preserveAspectRatio="xMidYMid meet">
+    <line x1="20" y1="42" x2="540" y2="42" stroke="var(--border)" stroke-dasharray="4 4" stroke-width="1"/>
+    <path d="${d}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    ${dots}
+  </svg>`;
+}
+
+function buildChunkPopoverHtml(item, chunkIdx) {
+  const ch = item.chunks[chunkIdx];
+  if (!ch) return "";
+  const info = getAudioSourceInfo(item.id);
+  const tags = (ch.tags || []).map(t => `<span class="pop-tag">${esc(t)}</span>`).join("");
+  let timeInfo = "";
+  if (info.url) {
+    const ranges = getChunkRanges(item, info, info.duration);
+    const r = ranges[chunkIdx];
+    if (r) timeInfo = `<div class="pop-time">${r.exact ? "精准 WordBoundary 切片" : "按比例切片"}：${r.start.toFixed(2)}s – ${r.end.toFixed(2)}s</div>`;
+  } else {
+    timeInfo = `<div class="pop-time">当前为浏览器 TTS 回退；打包或导入 MP3 后自动切换为整句自然语流切片。</div>`;
+  }
+  return `
+    <div class="chunk-popover">
+      <div class="pop-top">
+        <div><span class="pop-word">${esc(ch.text)}</span><span class="pop-ipa">${esc(ch.ipa || "")}</span></div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sm btn-primary" id="btnPopReplay">再听此块</button>
+          <button class="btn btn-sm" id="btnPopClose">收起</button>
+        </div>
+      </div>
+      <div class="pop-tags">${tags}</div>
+      <p class="pop-tip">${esc(ch.tip || "")}</p>
+      ${timeInfo}
+    </div>
+  `;
+}
+
+function renderSidebar() {
+  const singles = getFilteredCoreSentences();
+  const customs = state.customItems || [];
+
+  const renderSingleBtn = (it) => {
+    const st = state.statuses[it.id];
+    const stBadge = st === "ok" ? `<span class="mini-badge ok">稳</span>` : (st === "mid" ? `<span class="mini-badge mid">顺</span>` : (st === "new" ? `<span class="mini-badge new">生</span>` : ""));
+    const audioBadge = getAudioSourceInfo(it.id).type !== "tts" ? `<span class="mini-badge mp3">MP3</span>` : "";
+    const active = state.mode === "sentence" && state.activeId === it.id;
+    return `
+      <button class="side-item ${active ? "active" : ""}" data-sid="${it.id}">
+        <span class="side-num">${esc(it.num || "DIY")}</span>
+        <div class="side-text">
+          <div class="side-title">${esc(it.display)}</div>
+          <div class="side-sub">${stBadge}${audioBadge}<span>${esc((it.ruleTags || []).slice(0,2).join(" · ") || it.zh || "")}</span></div>
+        </div>
+      </button>
+    `;
+  };
+
+  const renderDlgBtn = (dlgId) => {
+    const meta = DIALOGUE_META[dlgId];
+    const lines = CORE_ITEMS.filter(x => x.kind === "dialogue" && x.dialogueId === dlgId);
+    const doneCnt = lines.filter(x => state.statuses[x.id] === "ok").length;
+    const mp3Cnt = lines.filter(x => getAudioSourceInfo(x.id).type !== "tts").length;
+    const active = state.mode === "dialogue" && state.activeDlg === dlgId;
+    return `
+      <button class="side-item dlg ${active ? "active" : ""}" data-dlg="${dlgId}">
+        <span class="side-num">${meta.code}</span>
+        <div class="side-text">
+          <div class="side-title">${esc(meta.title)}</div>
+          <div class="side-sub">
+            ${doneCnt === lines.length ? `<span class="mini-badge ok">稳</span>` : `<span>${doneCnt}/${lines.length}</span>`}
+            ${mp3Cnt === lines.length ? `<span class="mini-badge mp3">MP3</span>` : ""}
+            <span>5句实战接话</span>
+          </div>
+        </div>
+      </button>
+    `;
+  };
+
+  let html = `
+    <div class="side-group-label"><span>${state.warmupActive ? "今日热身 (3 句)" : "核心句子"}</span><span>${singles.length}</span></div>
+    <div class="side-scroll">${singles.map(renderSingleBtn).join("")}</div>
+    <div class="side-group-label" style="margin-top:8px;"><span>情景短对话</span><span>2</span></div>
+    <div class="side-scroll">${renderDlgBtn("d1")}${renderDlgBtn("d2")}</div>
+  `;
+
+  if (customs.length) {
+    html += `
+      <div class="side-group-label" style="margin-top:8px;"><span>我的加句</span><span>${customs.length}</span></div>
+      <div class="side-scroll">${customs.map(renderSingleBtn).join("")}</div>
+    `;
+  }
+
+  const wrap = document.getElementById("sidebarList");
+  wrap.innerHTML = html;
+
+  wrap.querySelectorAll("[data-sid]").forEach(btn => {
+    btn.onclick = () => {
+      stopAllPlayback();
+      state.mode = "sentence";
+      state.activeId = btn.dataset.sid;
+      selectedChunkRef = null;
+      activeAltFocusIdx = 0;
+      state.blindRevealed = false;
+      saveState();
+      renderAll();
+    };
+  });
+  wrap.querySelectorAll("[data-dlg]").forEach(btn => {
+    btn.onclick = () => {
+      stopAllPlayback();
+      state.mode = "dialogue";
+      state.activeDlg = btn.dataset.dlg;
+      selectedChunkRef = null;
+      saveState();
+      renderAll();
+    };
+  });
+}
+
+function renderMainStage() {
+  const isDlg = state.mode === "dialogue";
+  document.getElementById("sentenceOnlyCtrls").classList.toggle("hidden", isDlg);
+  document.getElementById("dialogueOnlyCtrls").classList.toggle("hidden", !isDlg);
+  if (isDlg) renderDialogueStage();
+  else renderSentenceStage();
+}
+
+function renderSentenceStage() {
+  const list = getNavigableSingleList();
+  if (!list.some(x => x.id === state.activeId) && list.length) {
+    state.activeId = list[0].id;
+  }
+  const item = getItemById(state.activeId);
+  const info = getAudioSourceInfo(item.id);
+  const st = state.statuses[item.id] || "";
+  const rec = recordingsMap.get(item.id);
+  const layer = state.layer;
+  const idxInList = list.findIndex(x => x.id === item.id);
+  const curChecks = state.checks[item.id] || {};
+  const selIdx = (selectedChunkRef && selectedChunkRef.id === item.id) ? selectedChunkRef.idx : null;
+
+  let sentenceInner = "";
+  if (layer === "blind") {
+    sentenceInner = `<div class="clean-text">${esc(item.display)}</div>`;
+  } else {
+    sentenceInner = `<div class="chunks-flow">` + (item.chunks || []).map((ch, i) => `
+      <button class="chunk-btn ${esc(ch.style || "stress")} ${selIdx === i ? "selected" : ""}" data-cid="${item.id}" data-cidx="${i}" title="点击精听此意群并展开解析">${esc(ch.text)}${ch.arrow ? `<span class="chunk-arrow">${esc(ch.arrow)}</span>` : ""}</button>
+    `).join("") + `</div>`;
+  }
+
+  const blindOverlay = (state.blindMaskEnabled && !state.blindRevealed)
+    ? `<div class="blind-curtain" id="blindCurtain"><strong>盲听遮罩已开 · 先靠耳朵抓重音和升降调</strong><span>点此揭晓原文，或直接按 Space 播放</span></div>`
+    : "";
+
+  const ipaSection = (layer === "full") ? `
+    <div class="ipa-box">
+      ${item.ipa ? `<div class="ipa-str">${esc(item.ipa)}</div>` : ""}
+      ${item.rhythm ? `<div class="rhythm-str">拍感：${esc(item.rhythm)}</div>` : ""}
+    </div>
+  ` : (layer === "lean" && item.ipa ? `<div class="ipa-box"><div class="ipa-str" style="font-size:12.5px;opacity:.9;">${esc(item.ipa)}</div></div>` : "");
+
+  const altFocusHtml = (item.contour && item.contour.altFocuses && layer !== "blind") ? `
+    <div class="alt-focus-row">
+      <span style="font-size:11px;color:var(--ink-3);align-self:center;font-weight:700;">调核/语调切换：</span>
+      ${item.contour.altFocuses.map((af, i) => `<button class="alt-focus-btn ${activeAltFocusIdx === i ? "active" : ""}" data-afidx="${i}">${esc(af.label)}</button>`).join("")}
+      <div class="alt-focus-desc">${esc((item.contour.altFocuses[activeAltFocusIdx] || {}).meaning || "")}</div>
+    </div>
+  ` : "";
+
+  const contourHtml = (item.contour && layer !== "blind") ? `
+    <div class="contour-wrap">
+      <div class="contour-head">
+        <span>语调走势：<strong>${esc(item.contour.label)}</strong></span>
+        <span>${item.speaker === "F" ? "女声" : "男声"}</span>
+      </div>
+      ${buildContourSVG(item.contour, activeAltFocusIdx)}
+      ${altFocusHtml}
+    </div>
+  ` : "";
+
+  const popoverHtml = selIdx !== null ? buildChunkPopoverHtml(item, selIdx) : "";
+
+  const fullDrillHtml = (layer === "full" && item.chunks && item.chunks.length) ? `
+    <div style="margin-bottom:14px;">
+      <div style="font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:4px;">逐块发音精解（点击切片听读）</div>
+      <div class="drill-all">
+        ${item.chunks.map((ch, i) => `
+          <div class="drill-tile" data-drill="${i}">
+            <div class="drill-tile-head"><span>${esc(ch.text)} ${esc(ch.arrow || "")}</span><span class="drill-tile-ipa">${esc(ch.ipa || "")}</span></div>
+            <div class="drill-tile-tip">${esc(ch.tip || "")}</div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  ` : "";
+
+  const checksHtml = (item.checks && item.checks.length) ? `
+    <div class="checks-card">
+      <div class="checks-title"><span>定向听觉自查</span><span>${item.checks.filter((_, i) => curChecks[i]).length}/${item.checks.length}</span></div>
+      ${item.checks.map((c, i) => `<label class="check-item"><input type="checkbox" data-chk="${i}" ${curChecks[i] ? "checked" : ""} /><span>${esc(c)}</span></label>`).join("")}
+    </div>
+  ` : "";
+
+  const delBtn = item.kind === "custom" ? `<button class="btn btn-sm" style="color:var(--danger);" id="btnDelCustom">删除</button>` : "";
+
+  const stage = document.getElementById("mainStage");
+  stage.innerHTML = `
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-kicker">
+            <span class="kicker-num">${item.kind === "custom" ? "DIY" : "第 " + esc(item.num) + " 句"}</span>
+            <span class="src-badge ${info.type === "embedded" ? "embedded" : (info.type === "custom" ? "custom" : "")}">${esc(info.label)}</span>
+          </div>
+          <h2 class="card-title">${esc(item.title || "我的收集好句")}</h2>
+        </div>
+        <div class="status-pills">
+          <button class="status-btn new ${st === "new" ? "active" : ""}" data-st="new">生疏</button>
+          <button class="status-btn mid ${st === "mid" ? "active" : ""}" data-st="mid">顺口</button>
+          <button class="status-btn ok ${st === "ok" ? "active" : ""}" data-st="ok">稳了</button>
+        </div>
+      </div>
+
+      <div class="stage">
+        ${blindOverlay}
+        ${sentenceInner}
+        <div class="zh-line">${esc(item.zh || "")}</div>
+        ${ipaSection}
+      </div>
+
+      ${contourHtml}
+      ${popoverHtml}
+
+      <div class="audio-progress-wrap">
+        <div class="progress-bar-bg" id="progTrack"><div class="progress-bar-fill" id="progFill"></div></div>
+        <div class="progress-meta">
+          <span>${layer === "blind" ? "切回「精练」可点击任意意群精听" : "点击句中任意词块可切片听读 + 展开要领"}</span>
+          <span id="progTime">0.0s / ${info.duration > 0 ? info.duration.toFixed(1) + "s" : "--"}</span>
+        </div>
+      </div>
+
+      <div class="echo-banner" id="echoBanner">
+        <span id="echoText">跟读留白中</span>
+        <span id="echoSec" class="mono">0.0s</span>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-primary" id="btnPlayMain">▶ 播放整句 <span class="kbd">Space</span></button>
+        <button class="btn" id="btnSlowMain">慢速 0.75× <span class="kbd">S</span></button>
+        <button class="btn btn-rec" id="btnRecMain">● 录音 <span class="kbd">R</span></button>
+        <button class="btn btn-ab" id="btnABMain" ${rec ? "" : "disabled"}>A/B 对比 <span class="kbd">C</span></button>
+        ${delBtn}
+      </div>
+
+      ${fullDrillHtml}
+      ${checksHtml}
+
+      <div class="card-foot">
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-sm" id="btnPrev" ${idxInList <= 0 ? "disabled" : ""}>← 上一句</button>
+          <button class="btn btn-sm" id="btnNext" ${idxInList >= list.length - 1 ? "disabled" : ""}>下一句 →</button>
+        </div>
+        <label style="cursor:pointer;">
+          <span class="btn btn-sm">替换本句 MP3</span>
+          <input type="file" accept="audio/*" id="singleAudioUpload" class="hidden" />
+        </label>
+      </div>
+    </div>
+  `;
+
+  const curtain = document.getElementById("blindCurtain");
+  if (curtain) curtain.onclick = () => { state.blindRevealed = true; renderSentenceStage(); };
+  stage.querySelectorAll(".chunk-btn").forEach(b => b.onclick = () => playChunkSlice(b.dataset.cid, parseInt(b.dataset.cidx, 10)));
+  stage.querySelectorAll(".drill-tile").forEach(t => t.onclick = () => playChunkSlice(item.id, parseInt(t.dataset.drill, 10)));
+  stage.querySelectorAll(".alt-focus-btn").forEach(b => b.onclick = () => { activeAltFocusIdx = parseInt(b.dataset.afidx, 10); renderSentenceStage(); });
+  stage.querySelectorAll(".status-btn").forEach(b => b.onclick = () => {
+    const val = b.dataset.st;
+    state.statuses[item.id] = state.statuses[item.id] === val ? "" : val;
+    saveState(); updateStats(); renderAll();
+  });
+  stage.querySelectorAll("input[data-chk]").forEach(inp => inp.onchange = () => {
+    if (!state.checks[item.id]) state.checks[item.id] = {};
+    state.checks[item.id][inp.dataset.chk] = inp.checked;
+    saveState();
+    const cnt = item.checks.filter((_, i) => state.checks[item.id][i]).length;
+    stage.querySelector(".checks-title span:last-child").textContent = `${cnt}/${item.checks.length}`;
+  });
+
+  document.getElementById("btnPlayMain").onclick = () => playFullSentence(item.id, true);
+  document.getElementById("btnSlowMain").onclick = () => {
+    state.rate = state.rate === 0.75 ? 1.0 : 0.75;
+    document.getElementById("selRate").value = String(state.rate);
+    saveState();
+    showToast(`语速 ${state.rate.toFixed(2)}×`);
+    playFullSentence(item.id, true);
+  };
+  document.getElementById("btnRecMain").onclick = () => toggleRecord(item.id);
+  document.getElementById("btnABMain").onclick = () => playABCompare(item.id);
+
+  const popR = document.getElementById("btnPopReplay");
+  if (popR) popR.onclick = () => playChunkSlice(item.id, selIdx);
+  const popC = document.getElementById("btnPopClose");
+  if (popC) popC.onclick = () => { selectedChunkRef = null; renderSentenceStage(); };
+
+  const progTrack = document.getElementById("progTrack");
+  if (progTrack) progTrack.onclick = (e) => {
+    const infoCur = getAudioSourceInfo(item.id);
+    if (!infoCur.url || !player.duration || !isFinite(player.duration)) return;
+    const rect = progTrack.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    if (player.getAttribute("data-url") === infoCur.url) {
+      player.currentTime = ratio * player.duration;
+      updateProgressUI(player.currentTime, player.duration, false);
+    }
+  };
+
+  document.getElementById("btnPrev").onclick = () => stepSentence(-1);
+  document.getElementById("btnNext").onclick = () => stepSentence(1);
+
+  const db = document.getElementById("btnDelCustom");
+  if (db) db.onclick = () => {
+    state.customItems = state.customItems.filter(x => x.id !== item.id);
+    state.activeId = "s01";
+    saveState();
+    showToast("已删除自定义句子");
+    renderAll();
+  };
+
+  document.getElementById("singleAudioUpload").onchange = async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    await mountLocalAudioFile(item.id, f);
+    updateStats(); renderAll();
+  };
+}
+
+function renderDialogueStage() {
+  const meta = DIALOGUE_META[state.activeDlg];
+  const lines = CORE_ITEMS.filter(x => x.kind === "dialogue" && x.dialogueId === state.activeDlg);
+  document.getElementById("selRoleMute").value = state.roleMute;
+
+  const linesHtml = lines.map(line => {
+    const info = getAudioSourceInfo(line.id);
+    const st = state.statuses[line.id] || "";
+    const rec = recordingsMap.get(line.id);
+    const selIdx = (selectedChunkRef && selectedChunkRef.id === line.id) ? selectedChunkRef.idx : null;
+
+    const content = state.layer === "blind"
+      ? `<div class="clean-text" style="font-size:19px;">${esc(line.display)}</div>`
+      : `<div class="chunks-flow">` + line.chunks.map((ch, i) => `
+          <button class="chunk-btn ${esc(ch.style)} ${selIdx === i ? "selected" : ""}" data-cid="${line.id}" data-cidx="${i}" style="font-size:${ch.style==="weak"?"15.5px":(ch.style==="nuclear"?"20px":"18px")};">${esc(ch.text)}${ch.arrow ? `<span class="chunk-arrow">${esc(ch.arrow)}</span>` : ""}</button>
+        `).join("") + `</div>`;
+
+    const ipa = state.layer !== "blind" ? `<div class="ipa-str" style="font-size:12px;margin-top:6px;">${esc(line.ipa)}</div>` : "";
+    const rhythm = state.layer === "full" ? `<div class="rhythm-str" style="margin-top:3px;">拍感：${esc(line.rhythm)}</div>` : "";
+    const note = state.layer === "full" ? `<div style="font-size:12px;color:var(--ink-2);margin-top:6px;background:var(--surface-2);padding:7px 10px;border-radius:8px;">要点：${esc(line.elevenNote)}</div>` : "";
+    const pop = selIdx !== null ? buildChunkPopoverHtml(line, selIdx) : "";
+
+    return `
+      <div class="dlg-line" data-id="${line.id}">
+        <div class="speaker-col">
+          <div class="avatar ${line.role}">${line.role}</div>
+          <div class="speaker-name">${esc(line.speakerName)}</div>
+          <span class="src-badge ${info.type==="embedded"?"embedded":(info.type==="custom"?"custom":"")}" style="font-size:10px;padding:1px 6px;">${info.type==="tts"?"TTS":"MP3"}</span>
+        </div>
+        <div>
+          ${content}
+          <div style="font-size:12.5px;color:var(--ink-2);margin-top:4px;">${esc(line.zh)}</div>
+          ${ipa}${rhythm}${note}${pop}
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-primary" data-dplay="${line.id}">▶ 听本句</button>
+              <button class="btn btn-sm btn-rec" data-drec="${line.id}">● 录音</button>
+              <button class="btn btn-sm btn-ab" data-dab="${line.id}" ${rec ? "" : "disabled"}>A/B 对比</button>
+              <label class="btn btn-sm" style="margin:0;cursor:pointer;">换MP3<input type="file" accept="audio/*" data-dup="${line.id}" class="hidden" /></label>
+            </div>
+            <div class="status-pills">
+              <button class="status-btn new ${st==="new"?"active":""}" data-dst="${line.id}|new">生疏</button>
+              <button class="status-btn mid ${st==="mid"?"active":""}" data-dst="${line.id}|mid">顺口</button>
+              <button class="status-btn ok ${st==="ok"?"active":""}" data-dst="${line.id}|ok">稳了</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const stage = document.getElementById("mainStage");
+  stage.innerHTML = `
+    <div class="card">
+      <div class="card-head" style="margin-bottom:10px;">
+        <div>
+          <div class="card-kicker">
+            <span class="kicker-num" style="background:var(--indigo-soft);color:var(--indigo);border-color:rgba(55,48,163,.3);">${meta.code} · 情景短对话</span>
+          </div>
+          <h2 class="card-title">${esc(meta.title)}</h2>
+          <div style="font-size:12px;color:var(--ink-3);margin-top:3px;">${esc(meta.desc)}</div>
+        </div>
+      </div>
+
+      <div class="echo-banner" id="dlgEchoBanner">
+        <span id="dlgEchoText">轮到你开口！</span>
+        <span id="dlgEchoSec" class="mono">0.0s</span>
+      </div>
+
+      ${linesHtml}
+    </div>
+  `;
+
+  stage.querySelectorAll("[data-dplay]").forEach(b => b.onclick = () => playFullSentence(b.dataset.dplay, false));
+  stage.querySelectorAll("[data-drec]").forEach(b => b.onclick = () => toggleRecord(b.dataset.drec));
+  stage.querySelectorAll("[data-dab]").forEach(b => b.onclick = () => playABCompare(b.dataset.dab));
+  stage.querySelectorAll(".chunk-btn").forEach(b => b.onclick = () => playChunkSlice(b.dataset.cid, parseInt(b.dataset.cidx, 10)));
+  stage.querySelectorAll("[data-dst]").forEach(b => b.onclick = () => {
+    const [id, val] = b.dataset.dst.split("|");
+    state.statuses[id] = state.statuses[id] === val ? "" : val;
+    saveState(); updateStats(); renderAll();
+  });
+  stage.querySelectorAll("[data-dup]").forEach(inp => inp.onchange = async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    await mountLocalAudioFile(inp.dataset.dup, f);
+    updateStats(); renderAll();
+  });
+
+  const popR = document.getElementById("btnPopReplay");
+  if (popR && selectedChunkRef) popR.onclick = () => playChunkSlice(selectedChunkRef.id, selectedChunkRef.idx);
+  const popC = document.getElementById("btnPopClose");
+  if (popC) popC.onclick = () => { selectedChunkRef = null; renderDialogueStage(); };
+}
+
+function stepSentence(delta) {
+  const list = getNavigableSingleList();
+  const idx = list.findIndex(x => x.id === state.activeId);
+  const next = idx + delta;
+  if (next >= 0 && next < list.length) {
+    stopAllPlayback();
+    state.mode = "sentence";
+    state.activeId = list[next].id;
+    selectedChunkRef = null;
+    activeAltFocusIdx = 0;
+    state.blindRevealed = false;
+    saveState();
+    renderAll();
+  }
+}
+
+function renderAll() {
+  syncControlsUI();
+  updateStats();
+  renderSidebar();
+  renderMainStage();
+}
+
+function syncControlsUI() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("btnTheme").textContent = state.theme === "dark" ? "☀" : "☾";
+  document.getElementById("selRate").value = String(state.rate);
+  document.getElementById("selChunkLoop").value = String(state.chunkLoop);
+  document.getElementById("selEchoRatio").value = String(state.echoRatio);
+  document.getElementById("selFilter").value = state.filter;
+  document.getElementById("btnWarmup").classList.toggle("active", state.warmupActive);
+
+  const echoBtn = document.getElementById("btnEcho");
+  echoBtn.classList.toggle("active", state.echoEnabled);
+  echoBtn.textContent = `跟读留白: ${state.echoEnabled ? "开" : "关"}`;
+
+  const bmBtn = document.getElementById("btnBlindMask");
+  bmBtn.classList.toggle("active", state.blindMaskEnabled);
+  bmBtn.textContent = state.blindMaskEnabled ? "遮盖原文: 开" : "遮盖原文";
+
+  const anBtn = document.getElementById("btnAutoNext");
+  anBtn.classList.toggle("btn-primary", state.autoNext);
+  anBtn.textContent = `自动切下一句: ${state.autoNext ? "开" : "关"}`;
+
+  document.querySelectorAll("#layerToggle .layer-btn").forEach(b => b.classList.toggle("active", b.dataset.layer === state.layer));
+}
+
+async function mountLocalAudioFile(id, file) {
+  const url = URL.createObjectURL(file);
+  const blob = file.slice(0, file.size, file.type || "audio/mpeg");
+  if (customAudioMap.has(id)) URL.revokeObjectURL(customAudioMap.get(id).url);
+  customAudioMap.set(id, { url, blob, name: file.name, duration: 0 });
+  await idbPutAudio(id, blob, file.name);
+  showToast(`已挂载 ${id} ← ${file.name}`);
+}
+
+async function handleBatchFiles(files) {
+  const allIds = new Set(getAllItems().map(x => x.id));
+  let okCount = 0;
+  for (const f of files) {
+    const stem = f.name.replace(/\.[^.]+$/, "").trim().toLowerCase().replace(/-/g, "_");
+    if (allIds.has(stem)) { await mountLocalAudioFile(stem, f); okCount++; }
+  }
+  renderAll();
+  showToast(okCount ? `成功匹配并挂载 ${okCount} 个音频文件！` : "未匹配到 ID 文件名（请命名为 s01.mp3、d1_2.mp3 等）");
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2500);
+}
+
+/* ================= GLOBAL EVENTS ================= */
+function bindEvents() {
+  document.getElementById("btnTheme").onclick = () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    saveState(); syncControlsUI();
+  };
+
+  document.querySelectorAll("#layerToggle .layer-btn").forEach(b => b.onclick = () => {
+    state.layer = b.dataset.layer;
+    saveState(); syncControlsUI(); renderMainStage();
+  });
+
+  document.getElementById("selFilter").onchange = e => {
+    stopAllPlayback();
+    state.filter = e.target.value;
+    state.warmupActive = false;
+    state.mode = "sentence";
+    saveState(); renderAll();
+  };
+  document.getElementById("btnWarmup").onclick = () => {
+    stopAllPlayback();
+    state.warmupActive = !state.warmupActive;
+    if (state.warmupActive) pickWarmupIds();
+    state.mode = "sentence";
+    saveState(); renderAll();
+  };
+
+  document.getElementById("selRate").onchange = e => { state.rate = parseFloat(e.target.value); saveState(); };
+  document.getElementById("selChunkLoop").onchange = e => { state.chunkLoop = parseInt(e.target.value, 10); saveState(); };
+  document.getElementById("selEchoRatio").onchange = e => { state.echoRatio = parseFloat(e.target.value); saveState(); };
+  document.getElementById("btnEcho").onclick = () => { state.echoEnabled = !state.echoEnabled; saveState(); syncControlsUI(); };
+  document.getElementById("btnAutoNext").onclick = () => { state.autoNext = !state.autoNext; saveState(); syncControlsUI(); };
+  document.getElementById("btnBlindMask").onclick = () => {
+    state.blindMaskEnabled = !state.blindMaskEnabled;
+    state.blindRevealed = false;
+    saveState(); syncControlsUI(); renderMainStage();
+  };
+
+  document.getElementById("selRoleMute").onchange = e => { state.roleMute = e.target.value; saveState(); };
+  document.getElementById("btnPlayDialogue").onclick = playDialogueSequence;
+  document.getElementById("btnStopDialogue").onclick = stopAllPlayback;
+
+  // Settings Modal
+  const modal = document.getElementById("settingsModal");
+  document.getElementById("btnOpenSettings").onclick = () => { updateStats(); modal.classList.remove("hidden"); };
+  document.getElementById("btnCloseSettings").onclick = () => modal.classList.add("hidden");
+  modal.onclick = (e) => { if (e.target === modal) modal.classList.add("hidden"); };
+
+  const dz = document.getElementById("batchDropzone");
+  const fi = document.getElementById("batchFileInput");
+  dz.onclick = () => fi.click();
+  fi.onchange = e => { if (e.target.files.length) handleBatchFiles(e.target.files); };
+  dz.ondragover = e => { e.preventDefault(); dz.classList.add("drag"); };
+  dz.ondragleave = () => dz.classList.remove("drag");
+  dz.ondrop = e => { e.preventDefault(); dz.classList.remove("drag"); if (e.dataTransfer.files.length) handleBatchFiles(e.dataTransfer.files); };
+
+  document.getElementById("btnClearCustomAudio").onclick = async () => {
+    customAudioMap.forEach(v => URL.revokeObjectURL(v.url));
+    customAudioMap.clear();
+    await idbDeleteAllAudio();
+    renderAll();
+    showToast("已清空本地导入音频");
+  };
+
+  document.getElementById("selVoiceM").onchange = e => { state.voiceM = e.target.value; saveState(); };
+  document.getElementById("selVoiceF").onchange = e => { state.voiceF = e.target.value; saveState(); };
+  document.getElementById("btnTestVoiceM").onclick = () => speakTextPromise("I wanna get a cup of water for the trip.", "M", state.rate, ++playbackToken, true);
+  document.getElementById("btnTestVoiceF").onclick = () => speakTextPromise("Don't you think that's better?", "F", state.rate, ++playbackToken, true);
+
+  document.getElementById("btnExportData").onclick = () => {
+    const blob = new Blob([JSON.stringify({ statuses: state.statuses, checks: state.checks, customItems: state.customItems }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "ga_pronunciation_progress.json";
+    a.click();
+    showToast("已导出学习进度 JSON");
+  };
+  document.getElementById("importJsonInput").onchange = async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    try {
+      const p = JSON.parse(await f.text());
+      if (p.statuses) state.statuses = p.statuses;
+      if (p.checks) state.checks = p.checks;
+      if (Array.isArray(p.customItems)) state.customItems = p.customItems;
+      saveState(); renderAll(); showToast("进度导入成功！");
+    } catch { showToast("JSON 格式无效"); }
+  };
+
+  document.getElementById("btnAddCustom").onclick = () => {
+    const txt = document.getElementById("cText").value.trim();
+    if (!txt) return showToast("请输入英文原句");
+    const id = "u_" + Date.now().toString(36);
+    const words = txt.split(/\s+/).filter(Boolean);
+    state.customItems.push({
+      id, kind: "custom", category: "custom", num: "DIY", title: "我的收集好句",
+      speaker: document.getElementById("cSpeaker").value,
+      display: txt, ttsText: txt,
+      ipa: document.getElementById("cIpa").value.trim(),
+      zh: document.getElementById("cZh").value.trim(),
+      ruleTags: ["自定义"],
+      chunks: words.map(w => ({ text: w, style: w.length > 3 ? "stress" : "weak", ipa: "", tags: ["自定义词块"], tip: "点此词块可循环精听。" })),
+      checks: ["整体重音拍点是否自然？", "功能词是否轻带过？"]
+    });
+    state.mode = "sentence";
+    state.activeId = id;
+    saveState();
+    document.getElementById("cText").value = "";
+    document.getElementById("cZh").value = "";
+    document.getElementById("cIpa").value = "";
+    modal.classList.add("hidden");
+    renderAll();
+    showToast("已加入左侧列表！");
+  };
+
+  // Mobile Dock
+  document.getElementById("mPlay").onclick = () => {
+    if (activePlayMode !== "idle") stopAllPlayback();
+    else if (state.mode === "dialogue") playDialogueSequence();
+    else playFullSentence(state.activeId, true);
+  };
+  document.getElementById("mSlow").onclick = () => {
+    state.rate = state.rate === 0.75 ? 1.0 : 0.75;
+    document.getElementById("selRate").value = String(state.rate);
+    saveState();
+    document.getElementById("mSlow").textContent = state.rate === 0.75 ? "1.0×" : "0.75×";
+    showToast(`语速 ${state.rate}×`);
+  };
+  document.getElementById("mRec").onclick = () => {
+    const targetId = state.mode === "sentence" ? state.activeId : (state.activeDlg + "_1");
+    toggleRecord(targetId);
+  };
+  document.getElementById("mAB").onclick = () => {
+    const targetId = state.mode === "sentence" ? state.activeId : (state.activeDlg + "_1");
+    playABCompare(targetId);
+  };
+  document.getElementById("mNext").onclick = () => stepSentence(1);
+
+  // Desktop Shortcuts
+  document.addEventListener("keydown", (e) => {
+    if (!modal.classList.contains("hidden")) {
+      if (e.key === "Escape") modal.classList.add("hidden");
+      return;
+    }
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+    const k = e.key.toLowerCase();
+    if (k === " ") {
+      e.preventDefault();
+      if (activePlayMode !== "idle") stopAllPlayback();
+      else if (state.mode === "sentence") playFullSentence(state.activeId, true);
+      else playDialogueSequence();
+    } else if (k === "r" && state.mode === "sentence") {
+      toggleRecord(state.activeId);
+    } else if (k === "c" && state.mode === "sentence") {
+      playABCompare(state.activeId);
+    } else if (k === "s") {
+      state.rate = state.rate === 0.75 ? 1.0 : 0.75;
+      document.getElementById("selRate").value = String(state.rate);
+      saveState(); showToast(`语速 ${state.rate}×`);
+    } else if (k === "arrowright" && state.mode === "sentence") {
+      stepSentence(1);
+    } else if (k === "arrowleft" && state.mode === "sentence") {
+      stepSentence(-1);
+    } else if (k === "v") {
+      const order = ["lean", "blind", "full"];
+      state.layer = order[(order.indexOf(state.layer) + 1) % order.length];
+      saveState(); syncControlsUI(); renderMainStage();
+    } else if (k === "l" && state.mode === "sentence") {
+      state.echoEnabled = !state.echoEnabled;
+      saveState(); syncControlsUI(); showToast(`跟读留白：${state.echoEnabled ? "开" : "关"}`);
+    }
+  });
+}
+
+(async function init() {
+  await idbLoadAllAudio();
+  bindEvents();
+  renderAll();
+})();
+</script>
 </body>
-
 </html>
