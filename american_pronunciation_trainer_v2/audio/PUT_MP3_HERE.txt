@@ -1,2 +1,0 @@
-将 ElevenLabs 导出的 MP3 命名为 s01.mp3、s04.mp3、d1_5.mp3 等放在此目录，
-然后运行 python build_audio_pack.py --pack-only 打包进单文件 HTML。
